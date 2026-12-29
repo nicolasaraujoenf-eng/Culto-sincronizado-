@@ -66,6 +66,26 @@
     .flex { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
     .between { justify-content: space-between; }
 
+    /* Metrônomo */
+    .metronome-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 4px 8px;
+    }
+    .metronome-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--border);
+      transition: transform 0.05s, background 0.05s;
+    }
+    .metronome-dot.beat-strong { background: var(--yellow); transform: scale(1.35); }
+    .metronome-dot.beat-weak { background: var(--green); transform: scale(1.15); }
+
     /* Temporizador da Pregação */
     .sermon-timer-box { background: var(--card-2); border: 1px solid var(--border); border-radius: 14px; padding: 14px 18px; margin-bottom: 14px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
     .sermon-timer-digits { font-size: 2.5rem; font-weight: 800; font-family: "Courier New", Courier, monospace; letter-spacing: 2px; line-height: 1; color: var(--green); }
@@ -74,7 +94,7 @@
     @keyframes pulse-text { 0%,100% { opacity: 1; } 50% { opacity: 0.45; } }
 
     /* FOLHA A4 VERTICAL CENTRALIZADA + CIFRA COMPACTA */
-    #slide-card {
+    #slide-card, #previa-player-card {
       max-width: 794px;
       width: 100%;
       margin: 0 auto 14px auto;
@@ -260,6 +280,12 @@
         <button class="tab" onclick="switchTab('config', this)">⏰ Horário</button>
       </div>
 
+      <!-- ABAS DA EQUIPE DE PALCO (MÚSICO / CANTOR) -->
+      <div id="team-tabs" class="tabs hidden">
+        <button class="tab active" onclick="switchTeamTab('ao_vivo', this)">▶️ Ao Vivo</button>
+        <button class="tab" onclick="switchTeamTab('previa', this)">📚 Prévia do Culto</button>
+      </div>
+
       <!-- ABA 1: AO VIVO -->
       <section id="tab-palco">
         <div id="slide-card" class="card">
@@ -279,6 +305,15 @@
                 <button class="btn btn-ghost btn-sm" onclick="transposeCurrent(-1)">-½ Tom</button>
                 <strong id="current-key" style="min-width:44px; text-align:center; color:var(--chord); font-size:1.2rem;">G</strong>
                 <button class="btn btn-ghost btn-sm" onclick="transposeCurrent(1)">+½ Tom</button>
+              </div>
+              <!-- METRÔNOMO (EXCLUSIVO MÚSICO / MINISTRO) -->
+              <div id="metronome-controls" class="metronome-box hidden">
+                <span id="metronome-dot" class="metronome-dot"></span>
+                <button class="btn btn-ghost btn-sm" onclick="changeMetroBpm(-2)">-</button>
+                <strong id="metronome-bpm-label" style="min-width:56px; text-align:center; font-size:0.82rem; color:var(--yellow);">72 BPM</strong>
+                <button class="btn btn-ghost btn-sm" onclick="changeMetroBpm(2)">+</button>
+                <button id="btn-metro-sound" class="btn btn-ghost btn-sm" title="Ligar/Desligar som" onclick="toggleMetroSound()">🔇</button>
+                <button id="btn-metro-toggle" class="btn btn-green btn-sm" onclick="toggleMetronome()">▶️ Clique</button>
               </div>
               <button id="btn-pastor-edit" class="btn btn-sky btn-sm hidden" onclick="togglePastorEditor()">✏️ Editar Pregação</button>
             </div>
@@ -341,7 +376,41 @@
         </div>
       </section>
 
-      <!-- VISÃO EXCLUSIVA DA MÍDIA (SOMENTE AGORA E PRÓXIMO) -->
+      <!-- ABA PRÉVIA DO CULTO (EXCLUSIVA MÚSICO / CANTOR - ENSAIO EM CASA) -->
+      <section id="tab-previa" class="hidden">
+        <div class="card" style="max-width:794px; margin:0 auto 14px auto;">
+          <div class="flex between" style="margin-bottom:8px;">
+            <div>
+              <h3>📚 Prévia do Culto (Ensaio em Casa)</h3>
+              <p class="status-sync">Escolha uma música abaixo para estudar. Nada aqui interfere no culto ao vivo.</p>
+            </div>
+          </div>
+          <div id="previa-list"></div>
+        </div>
+
+        <div id="previa-player-card" class="card hidden">
+          <div class="flex between" style="margin-bottom:8px;">
+            <div>
+              <span class="badge" style="background:var(--card-2); color:var(--green); margin-bottom:6px;">MODO ENSAIO</span>
+              <h2 id="previa-title" style="font-size:1.45rem;">—</h2>
+            </div>
+            <div class="flex">
+              <button id="btn-previa-scroll" class="btn btn-green btn-sm" onclick="togglePreviaAutoScroll()">▶️ Rolar Auto</button>
+              <button class="btn btn-ghost btn-sm" onclick="changePreviaScrollSpeed(-0.1)">-</button>
+              <span id="previa-speed-label" style="font-size:0.8rem; color:var(--muted); min-width:34px; text-align:center;">0.5x</span>
+              <button class="btn btn-ghost btn-sm" onclick="changePreviaScrollSpeed(0.1)">+</button>
+            </div>
+          </div>
+
+          <div id="previa-meta" class="slide-meta"></div>
+          <div id="previa-media-embed" class="hidden" style="margin:10px 0;"></div>
+
+          <hr style="border:none; border-top:1px solid var(--border); margin:12px 0;" />
+          <div id="previa-body" class="content-view" style="font-size:22px;"></div>
+        </div>
+      </section>
+
+      <!-- VISÃO EXCLUSIVA DA MÍDIA -->
       <section id="tab-midia" class="hidden">
         <div class="card" style="border-color:var(--accent);">
           <div class="status-sync" style="margin-bottom:4px;">ACONTECENDO AGORA</div>
@@ -483,7 +552,7 @@
           </div>
           <div class="grid-2">
             <div><label>📖 Referência Bíblica (NVI)</label><input id="ed-esc-ref" placeholder="Ex: Salmo 96:1-2" /></div>
-            <div><label>🔗 Link deste momento</label><input id="ed-link" placeholder="https://..." /></div>
+            <div><label>🔗 Link deste momento (Áudio/Vídeo)</label><input id="ed-link" placeholder="https://..." /></div>
           </div>
           <label>Texto / Resumo da Escritura (NVI)</label>
           <input id="ed-esc-txt" placeholder="1 a 2 versículos NVI ou resumo..." />
@@ -794,6 +863,7 @@
       if (currentRole !== "lider") return;
       if (!confirm("Finalizar o culto agora e abrir o relatório de uso do tempo?")) return;
       stopAutoScroll();
+      stopMetronome();
       const nowMs = Date.now();
       pushState({
         endedAtMs: nowMs,
@@ -849,7 +919,9 @@
       document.getElementById("user-label").textContent = name;
 
       const isLeader = role === "lider", isOrg = role === "organizador", isPastor = role === "pastor", isMidia = role === "midia";
+      const isTeam = (role === "musico" || role === "cantor");
       document.getElementById("leader-tabs").classList.toggle("hidden", !isLeader);
+      document.getElementById("team-tabs").classList.toggle("hidden", !isTeam);
       document.getElementById("leader-footer").classList.toggle("hidden", !isLeader);
       document.getElementById("transpose-controls").classList.toggle("hidden", !isLeader);
       document.getElementById("semaforo-box").classList.toggle("hidden", !(isLeader || isOrg || isPastor || isMidia));
@@ -860,6 +932,7 @@
       document.getElementById("btn-top-report").classList.toggle("hidden", !(isPastor || isOrg));
 
       document.getElementById("tab-palco").classList.toggle("hidden", isOrg || isMidia);
+      document.getElementById("tab-previa").classList.add("hidden");
       document.getElementById("tab-organizador").classList.toggle("hidden", !isOrg);
       document.getElementById("tab-midia").classList.toggle("hidden", !isMidia);
       renderAll();
@@ -891,6 +964,8 @@
           renderAll();
         }
       }
+      const previaEl = document.getElementById("previa-body");
+      if (previaEl) previaEl.style.fontSize = Math.max(16, fontSize) + "px";
       const midiaEl = document.getElementById("midia-now-lyrics");
       if (midiaEl) midiaEl.style.fontSize = Math.max(18, fontSize + 4) + "px";
     };
@@ -898,7 +973,7 @@
       if (tabId !== "palco") stopAutoScroll();
       ["palco", "ordem", "relatorio", "biblioteca", "config"].forEach(t => document.getElementById("tab-" + t).classList.add("hidden"));
       document.getElementById("tab-" + tabId).classList.remove("hidden");
-      document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll("#leader-tabs .tab").forEach(b => b.classList.remove("active"));
       if (btn) btn.classList.add("active");
       if (tabId === "relatorio") renderReport();
       else if (tabId === "biblioteca") renderBiblioteca();
@@ -1069,6 +1144,7 @@
           content: it.content || ""
         }));
         stopAutoScroll();
+        stopMetronome();
         pushState({ items: cleanItems, currentIndex: 0, transpose: 0, highlightedStanza: null });
         set(scrollSyncRef, { pct: 0, ts: Date.now() }).catch(() => {});
         alert(`✅ Repertório atualizado com ${cleanItems.length} blocos!`);
@@ -1092,6 +1168,7 @@
     window.loadDefaultOrder = () => {
       if (currentRole !== "lider" || !confirm("Carregar o setlist padrão completo (16 blocos)?")) return;
       stopAutoScroll();
+      stopMetronome();
       pushState({
         items: DEFAULT_ITEMS,
         currentIndex: 0,
@@ -1314,7 +1391,7 @@
       const maxCols = Math.max(36, Math.floor(boxW / charW));
 
       return blocks.map((block, i) => {
-        const isHit = activeIdx === i;
+        const isHit = (idPrefix === "stanza-" || idPrefix === "midia-stanza-") && activeIdx === i;
         const cls = `stanza${isLeader ? " clickable" : ""}${isHit ? " highlighted" : ""}`;
         const onClick = isLeader ? `onclick="toggleStanzaHighlight(${i})"` : "";
         const badge = isHit ? `<div class="stanza-badge">↩️ VOLTAR AQUI</div><br/>` : "";
@@ -1361,6 +1438,7 @@
     window.moveSlide = (delta) => {
       if (currentRole !== "lider") return;
       stopAutoScroll();
+      stopMetronome();
       const newIdx = Math.max(0, Math.min(appState.items.length - 1, appState.currentIndex + delta));
       if (newIdx === appState.currentIndex) return;
       lastAppliedStanzaKey = null;
@@ -1379,6 +1457,7 @@
     window.jumpTo = (i) => {
       if (currentRole !== "lider") return;
       stopAutoScroll();
+      stopMetronome();
       lastAppliedStanzaKey = null;
       lastAppliedMidiaStanzaKey = null;
       window.scrollTo({ top: 0, behavior: "auto" });
@@ -1390,7 +1469,7 @@
         actualDurations: getUpdatedActualDurations(),
         blockEnteredAtMs: (appState.startedAtMs && !appState.endedAtMs) ? Date.now() : null
       });
-      switchTab("palco", document.querySelectorAll(".tab")[0]);
+      switchTab("palco", document.querySelectorAll("#leader-tabs .tab")[0]);
     };
 
     function toMins(hhmm) { const [h, m] = (hhmm || "17:00").split(":").map(Number); return h * 60 + m; }
@@ -1555,9 +1634,7 @@
           const isCantor = currentRole === "cantor", isLeader = currentRole === "lider";
           bodyEl.className = isCantor ? "content-lyrics" : "content-view";
           bodyEl.innerHTML = renderMusicStanzas(cur.content || "", isCantor, appState.transpose || 0, isLeader, "stanza-");
-          if (!isCantor) {
-            requestAnimationFrame(fitChordsToScreen);
-          }
+          if (!isCantor) requestAnimationFrame(fitChordsToScreen);
           const stanzaKey = `${idx}_${appState.highlightedStanza}`;
           if (appState.highlightedStanza !== null && appState.highlightedStanza !== undefined && lastAppliedStanzaKey !== stanzaKey) {
             lastAppliedStanzaKey = stanzaKey;
@@ -1657,8 +1734,10 @@
       document.getElementById("cfg-end").value = appState.endTime;
       updateSermonTimerUI();
       syncAutoScrollForCurrentItem();
+      syncMetronomeUI(cur);
       if (!document.getElementById("tab-relatorio").classList.contains("hidden")) renderReport();
       if (!document.getElementById("tab-biblioteca").classList.contains("hidden")) renderBiblioteca();
+      if (!document.getElementById("tab-previa").classList.contains("hidden")) renderPreviaList();
     }
 
     window.openAddItem = () => {
@@ -1741,7 +1820,10 @@
       if (currentRole === "lider" || currentRole === "organizador" || !snap.exists()) return;
       const pct = Number(snap.val()?.pct) || 0;
       if (currentRole === "musico" || currentRole === "cantor") {
-        window.scrollTo({ top: pct * Math.max(0, document.documentElement.scrollHeight - window.innerHeight), behavior: "auto" });
+        const onLiveTab = !document.getElementById("tab-palco").classList.contains("hidden");
+        if (onLiveTab) {
+          window.scrollTo({ top: pct * Math.max(0, document.documentElement.scrollHeight - window.innerHeight), behavior: "auto" });
+        }
       }
       if (currentRole === "midia") {
         const mediaBox = document.getElementById("midia-now-lyrics-box");
@@ -1780,6 +1862,237 @@
       autoScrollSpeed = Math.max(0.2, Math.min(4.0, Number((autoScrollSpeed + delta).toFixed(1))));
       const lbl = document.getElementById("scroll-speed-label");
       if (lbl) lbl.textContent = autoScrollSpeed.toFixed(1) + "x";
+    };
+
+    // === METRÔNOMO NATIVO (VISUAL + ÁUDIO OPCIONAL) ===
+    let metroRunning = false;
+    let metroSoundOn = false;
+    let metroBpm = 72;
+    let metroBeat = 0;
+    let metroTimer = null;
+    let metroAudioCtx = null;
+
+    function parseBpmFromItem(item) {
+      if (!item || !item.bpm) return 72;
+      const m = String(item.bpm).match(/(\d{2,3})/);
+      const val = m ? Number(m[1]) : 72;
+      return Math.max(40, Math.min(220, val));
+    }
+
+    function playMetroClick(isStrong) {
+      if (!metroSoundOn) return;
+      try {
+        if (!metroAudioCtx) metroAudioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = metroAudioCtx.createOscillator();
+        const gain = metroAudioCtx.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(isStrong ? 1050 : 750, metroAudioCtx.currentTime);
+        gain.gain.setValueAtTime(isStrong ? 0.18 : 0.09, metroAudioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, metroAudioCtx.currentTime + 0.06);
+        osc.connect(gain);
+        gain.connect(metroAudioCtx.destination);
+        osc.start();
+        osc.stop(metroAudioCtx.currentTime + 0.07);
+      } catch (e) {}
+    }
+
+    function fireMetroBeat() {
+      const isStrong = (metroBeat % 4) === 0;
+      metroBeat++;
+      const dot = document.getElementById("metronome-dot");
+      if (dot) {
+        dot.classList.remove("beat-strong", "beat-weak");
+        void dot.offsetWidth;
+        dot.classList.add(isStrong ? "beat-strong" : "beat-weak");
+        setTimeout(() => dot.classList.remove("beat-strong", "beat-weak"), 110);
+      }
+      playMetroClick(isStrong);
+    }
+
+    window.stopMetronome = () => {
+      if (metroTimer) { clearInterval(metroTimer); metroTimer = null; }
+      metroRunning = false;
+      metroBeat = 0;
+      const btn = document.getElementById("btn-metro-toggle");
+      if (btn) { btn.textContent = "▶️ Clique"; btn.className = "btn btn-green btn-sm"; }
+    };
+
+    window.toggleMetronome = () => {
+      if (metroRunning) { stopMetronome(); return; }
+      metroRunning = true;
+      metroBeat = 0;
+      const btn = document.getElementById("btn-metro-toggle");
+      if (btn) { btn.textContent = "⏹️ Parar"; btn.className = "btn btn-red btn-sm"; }
+      fireMetroBeat();
+      metroTimer = setInterval(fireMetroBeat, Math.round(60000 / metroBpm));
+    };
+
+    window.changeMetroBpm = (delta) => {
+      metroBpm = Math.max(40, Math.min(220, metroBpm + delta));
+      const lbl = document.getElementById("metronome-bpm-label");
+      if (lbl) lbl.textContent = `${metroBpm} BPM`;
+      if (metroRunning) {
+        clearInterval(metroTimer);
+        metroTimer = setInterval(fireMetroBeat, Math.round(60000 / metroBpm));
+      }
+    };
+
+    window.toggleMetroSound = () => {
+      metroSoundOn = !metroSoundOn;
+      const btn = document.getElementById("btn-metro-sound");
+      if (btn) btn.textContent = metroSoundOn ? "🔊" : "🔇";
+    };
+
+    function syncMetronomeUI(curItem) {
+      const box = document.getElementById("metronome-controls");
+      if (!box) return;
+      const canSee = (currentRole === "musico" || currentRole === "lider") && curItem && curItem.type === "musica";
+      box.classList.toggle("hidden", !canSee);
+      if (!canSee) { stopMetronome(); return; }
+      if (!metroRunning) {
+        metroBpm = parseBpmFromItem(curItem);
+        const lbl = document.getElementById("metronome-bpm-label");
+        if (lbl) lbl.textContent = `${metroBpm} BPM`;
+      }
+    }
+
+    // === MODO PRÉVIA DO CULTO (EXCLUSIVO MÚSICO / CANTOR - SEM AFETAR O AO VIVO) ===
+    let previaIndex = null;
+    let previaScrollTimer = null;
+    let previaScrollSpeed = 0.5;
+    let previaScrollRunning = false;
+
+    window.switchTeamTab = (mode, btn) => {
+      stopPreviaAutoScroll();
+      document.querySelectorAll("#team-tabs .tab").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+
+      const isPrevia = mode === "previa";
+      document.getElementById("tab-palco").classList.toggle("hidden", isPrevia);
+      document.getElementById("tab-previa").classList.toggle("hidden", !isPrevia);
+      if (isPrevia) renderPreviaList();
+    };
+
+    function getPreviaAudioUrl(item) {
+      if (!item) return "";
+      if (item.link && item.link.trim()) {
+        return item.link.trim().startsWith("http") ? item.link.trim() : "https://" + item.link.trim();
+      }
+      const shared = (appState.sharedLinks || []).find(lk => String(lk.itemId) === String(item.id) && lk.url);
+      return shared ? shared.url : "";
+    }
+
+    function getYoutubeEmbed(url) {
+      const m = (url || "").match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([a-zA-Z0-9_-]{11})/);
+      return m ? `https://www.youtube.com/embed/${m[1]}` : null;
+    }
+
+    function renderPreviaList() {
+      const listEl = document.getElementById("previa-list");
+      if (!listEl) return;
+      const items = (appState.items || [])
+        .map((it, i) => ({ it, i }))
+        .filter(({ it }) => it.type === "musica");
+
+      if (!items.length) {
+        listEl.innerHTML = `<div class="status-sync">Nenhuma música na ordem do culto ainda.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = items.map(({ it, i }) => {
+        const hasMedia = !!getPreviaAudioUrl(it);
+        return `
+          <div class="item-row row-green ${previaIndex === i ? "current" : ""}" style="cursor:pointer;" onclick="openPreviaSong(${i})">
+            <div>
+              <strong>${it.title}</strong>
+              <div class="status-sync">${it.key ? "Tom " + it.key + " • " : ""}${it.bpm ? it.bpm + " • " : ""}${it.dur || 5} min ${hasMedia ? "• 🎧 Áudio/Vídeo" : ""}</div>
+            </div>
+            <button class="btn btn-green btn-sm">Estudar</button>
+          </div>
+        `;
+      }).join("");
+    }
+
+    window.openPreviaSong = (idx) => {
+      previaIndex = idx;
+      stopPreviaAutoScroll();
+      renderPreviaList();
+      const it = (appState.items || [])[idx];
+      if (!it) return;
+
+      const card = document.getElementById("previa-player-card");
+      card.classList.remove("hidden");
+      document.getElementById("previa-title").textContent = it.title;
+
+      const mediaUrl = getPreviaAudioUrl(it);
+      const isCantor = currentRole === "cantor";
+      const metaParts = [];
+      if (it.dur) metaParts.push(`⏱️ <strong>${it.dur} min</strong>`);
+      if (it.key && !isCantor) metaParts.push(`🎵 Tom: <strong style="color:var(--chord);">${it.key}</strong>`);
+
+      if (mediaUrl) {
+        metaParts.push(`<button class="btn btn-sky btn-sm" onclick="togglePreviaMedia()">🎧 Ouvir / Vídeo</button>`);
+        metaParts.push(`<a class="btn btn-ghost btn-sm" href="${mediaUrl}" target="_blank" rel="noopener">Abrir link</a>`);
+      }
+      if (it.bpm && !isCantor) metaParts.push(`🥁 <strong>${it.bpm}</strong>`);
+      document.getElementById("previa-meta").innerHTML = metaParts.join(" • ");
+
+      const embedBox = document.getElementById("previa-media-embed");
+      embedBox.classList.add("hidden");
+      embedBox.innerHTML = "";
+      embedBox.dataset.url = mediaUrl;
+
+      const bodyEl = document.getElementById("previa-body");
+      bodyEl.className = isCantor ? "content-lyrics" : "content-view";
+      bodyEl.style.fontSize = Math.max(16, fontSize) + "px";
+      bodyEl.innerHTML = renderMusicStanzas(it.content || "", isCantor, 0, false, "previa-stanza-");
+      card.scrollIntoView({ behavior: "smooth", block: "start" });
+    };
+
+    window.togglePreviaMedia = () => {
+      const box = document.getElementById("previa-media-embed");
+      const url = box.dataset.url || "";
+      if (!url) return;
+      if (!box.classList.contains("hidden")) {
+        box.classList.add("hidden");
+        box.innerHTML = "";
+        return;
+      }
+      const yt = getYoutubeEmbed(url);
+      if (yt) {
+        box.innerHTML = `<iframe width="100%" height="220" src="${yt}" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen style="border-radius:10px;"></iframe>`;
+      } else if (/\.(mp3|wav|ogg|m4a)(\?|$)/i.test(url)) {
+        box.innerHTML = `<audio controls style="width:100%;" src="${url}"></audio>`;
+      } else {
+        window.open(url, "_blank", "noopener");
+        return;
+      }
+      box.classList.remove("hidden");
+    };
+
+    function stopPreviaAutoScroll() {
+      if (previaScrollTimer) { clearInterval(previaScrollTimer); previaScrollTimer = null; }
+      previaScrollRunning = false;
+      const btn = document.getElementById("btn-previa-scroll");
+      if (btn) { btn.textContent = "▶️ Rolar Auto"; btn.className = "btn btn-green btn-sm"; }
+    }
+
+    window.togglePreviaAutoScroll = () => {
+      if (previaScrollRunning) { stopPreviaAutoScroll(); return; }
+      previaScrollRunning = true;
+      const btn = document.getElementById("btn-previa-scroll");
+      if (btn) { btn.textContent = "⏸️ Pausar"; btn.className = "btn btn-yellow btn-sm"; }
+      previaScrollTimer = setInterval(() => {
+        const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+        if (maxScroll <= 10 || window.scrollY >= maxScroll - 2) { stopPreviaAutoScroll(); return; }
+        window.scrollBy(0, previaScrollSpeed);
+      }, 50);
+    };
+
+    window.changePreviaScrollSpeed = (delta) => {
+      previaScrollSpeed = Math.max(0.2, Math.min(4.0, Number((previaScrollSpeed + delta).toFixed(1))));
+      const lbl = document.getElementById("previa-speed-label");
+      if (lbl) lbl.textContent = previaScrollSpeed.toFixed(1) + "x";
     };
 
     setInterval(() => {
