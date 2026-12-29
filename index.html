@@ -637,28 +637,19 @@
 
     const DEFAULT_ITEMS = [
       { id: 1, type: "ambientacao", title: "Ambientação - Música de fundo - logo projetada", dur: 30, key: "", bpm: "", media: "Luz do púlpito Apagada / Luz convívio ligada", link: "", escrituraRef: "", escrituraTexto: "", content: "Música de fundo e logo projetada antes do início do culto." },
-      { id: 2, type: "abertura", title: "Oração inicial", dur: 2, key: "", bpm: "", media: "Diminuir luzes convívio e Acender palco", link: "", escrituraRef: "", escrituraTexto: "", content: "Boa noite, igreja!
-Oração de abertura." },
-      { id: 3, type: "musica", title: "Canção 1", dur: 5, key: "G", bpm: "", media: "", link: "", escrituraRef: "", escrituraTexto: "", content: "  G
-Cole aqui a cifra e letra da Canção 1" },
+      { id: 2, type: "abertura", title: "Oração inicial", dur: 2, key: "", bpm: "", media: "Diminuir luzes convívio e Acender palco", link: "", escrituraRef: "", escrituraTexto: "", content: "Boa noite, igreja!\nOração de abertura." },
+      { id: 3, type: "musica", title: "Canção 1", dur: 5, key: "G", bpm: "", media: "", link: "", escrituraRef: "", escrituraTexto: "", content: "  G\nCole aqui a cifra e letra da Canção 1" },
       { id: 4, type: "abertura", title: "Exposição do culto", dur: 2, key: "", bpm: "", media: "Projeção - Tema do Culto", link: "", escrituraRef: "", escrituraTexto: "", content: "Leitura e exposição do tema do culto." },
-      { id: 5, type: "musica", title: "Canção 2", dur: 5, key: "G", bpm: "", media: "", link: "", escrituraRef: "", escrituraTexto: "", content: "  G
-Cole aqui a cifra e letra da Canção 2" },
-      { id: 6, type: "musica", title: "Canção 3", dur: 5, key: "G", bpm: "", media: "", link: "", escrituraRef: "", escrituraTexto: "", content: "  G
-Cole aqui a cifra e letra da Canção 3" },
-      { id: 7, type: "musica", title: "Canção 4 (Preparação para Ceia)", dur: 5, key: "C", bpm: "", media: "Abaixar luz convívio e abaixar luz palco, Somente luzes baixas", link: "", escrituraRef: "", escrituraTexto: "", content: "  C
-Cole aqui a cifra e letra da Canção 4 (Preparação para Ceia)" },
-      { id: 8, type: "ceia", title: "Santa Ceia", dur: 10, key: "", bpm: "", media: "Luz suave e projetar texto da Ceia", link: "", escrituraRef: "1 Coríntios 11:23-26", escrituraTexto: "Ministração do pão e do cálice.", content: "1 Coríntios 11:23-26
-Ministração do pão e do cálice." },
-      { id: 9, type: "musica", title: "Canção 5 (Durante a Ceia)", dur: 6, key: "C", bpm: "", media: "Luz suave e projetar letra sem cifras", link: "", escrituraRef: "", escrituraTexto: "", content: "  C
-Cole aqui a cifra e letra da Canção 5 (Durante a Ceia)" },
+      { id: 5, type: "musica", title: "Canção 2", dur: 5, key: "G", bpm: "", media: "", link: "", escrituraRef: "", escrituraTexto: "", content: "  G\nCole aqui a cifra e letra da Canção 2" },
+      { id: 6, type: "musica", title: "Canção 3", dur: 5, key: "G", bpm: "", media: "", link: "", escrituraRef: "", escrituraTexto: "", content: "  G\nCole aqui a cifra e letra da Canção 3" },
+      { id: 7, type: "musica", title: "Canção 4 (Preparação para Ceia)", dur: 5, key: "C", bpm: "", media: "Abaixar luz convívio e abaixar luz palco, Somente luzes baixas", link: "", escrituraRef: "", escrituraTexto: "", content: "  C\nCole aqui a cifra e letra da Canção 4 (Preparação para Ceia)" },
+      { id: 8, type: "ceia", title: "Santa Ceia", dur: 10, key: "", bpm: "", media: "Luz suave e projetar texto da Ceia", link: "", escrituraRef: "1 Coríntios 11:23-26", escrituraTexto: "Ministração do pão e do cálice.", content: "1 Coríntios 11:23-26\nMinistração do pão e do cálice." },
+      { id: 9, type: "musica", title: "Canção 5 (Durante a Ceia)", dur: 6, key: "C", bpm: "", media: "Luz suave e projetar letra sem cifras", link: "", escrituraRef: "", escrituraTexto: "", content: "  C\nCole aqui a cifra e letra da Canção 5 (Durante a Ceia)" },
       { id: 10, type: "oferta", title: "Oração Oferta", dur: 3, key: "", bpm: "", media: "Projetar pix ofertas", link: "", escrituraRef: "", escrituraTexto: "", content: "Versículo e oração pelas ofertas." },
-      { id: 11, type: "musica", title: "Canção 6", dur: 5, key: "D", bpm: "", media: "", link: "", escrituraRef: "", escrituraTexto: "", content: "  D
-Cole aqui a cifra e letra da Canção 6" },
+      { id: 11, type: "musica", title: "Canção 6", dur: 5, key: "D", bpm: "", media: "", link: "", escrituraRef: "", escrituraTexto: "", content: "  D\nCole aqui a cifra e letra da Canção 6" },
       { id: 12, type: "prep_pregacao", title: "Preparação Pregação", dur: 2, key: "", bpm: "", media: "Luz púlpito e Convívio apagada - passar vídeo", link: "", escrituraRef: "", escrituraTexto: "", content: "Vídeo de preparação antes da mensagem." },
       { id: 13, type: "pregacao", title: "Pregação — Pastor", dur: 35, key: "", bpm: "", media: "Luz púlpito e Convívio altas", link: "", escrituraRef: "", escrituraTexto: "", content: "Espaço para o esboço ou leitura bíblica da pregação." },
-      { id: 14, type: "musica", title: "Canção 7", dur: 5, key: "G", bpm: "", media: "", link: "", escrituraRef: "", escrituraTexto: "", content: "  G
-Cole aqui a cifra e letra da Canção 7" },
+      { id: 14, type: "musica", title: "Canção 7", dur: 5, key: "G", bpm: "", media: "", link: "", escrituraRef: "", escrituraTexto: "", content: "  G\nCole aqui a cifra e letra da Canção 7" },
       { id: 15, type: "aviso", title: "Aviso 1 (Bloco 1/2)", dur: 2, key: "", bpm: "", media: "Projetar artes dos avisos", link: "", escrituraRef: "", escrituraTexto: "", content: "Primeiro bloco de avisos." },
       { id: 16, type: "aviso", title: "Aviso 2 (Bloco 2/2)", dur: 2, key: "", bpm: "", media: "Projetar artes dos avisos", link: "", escrituraRef: "", escrituraTexto: "", content: "Segundo bloco de avisos e oração final." }
     ];
