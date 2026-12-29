@@ -6,23 +6,28 @@
   <title>Culto ao Vivo — Sincronizado</title>
   <style>
     :root {
-      --bg: #0c1214;
-      --card: #141d20;
-      --card-2: #1c282c;
-      --border: #2a3b40;
-      --text: #f3f7f8;
-      --muted: #93aab0;
-      --accent: #3eb5a8;
-      --chord: #6ef0d8;
-      --green: #7ac143;
-      --yellow: #f2cb57;
-      --red: #f15b50;
-      --sky: #2bb4e0;
+      --bg: #0b0e0f;
+      --card: #121618;
+      --card-2: #181d20;
+      --border: #283034;
+      --border-strong: #3a4449;
+      --text: #e8ecee;
+      --muted: #8b989e;
+
+      /* Paleta sóbria inspirada na logo */
+      --accent: #2c8c82;      /* Teal maduro */
+      --chord: #5bc2b6;
+      --green: #619638;       /* Verde musgo / folha */
+      --yellow: #c89f3c;      /* Ocre / dourado envelhecido */
+      --red: #b84b42;         /* Terracota */
+      --sky: #2885a8;         /* Azul petróleo */
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
+      background-image: radial-gradient(circle at 50% 0%, #151c1f 0%, #0b0e0f 70%);
       color: var(--text);
       line-height: 1.5;
       min-height: 100vh;
@@ -38,27 +43,71 @@
       .grid-2, .grid-3, .grid-4, .book-spread { grid-template-columns: 1fr !important; }
     }
 
-    /* LOGIN */
+    /* LOGIN RÚSTICO E MADURO */
     .login-wrap {
       min-height: 100vh; display: flex; align-items: center; justify-content: center;
-      padding: 20px; background: radial-gradient(circle at top, #172a2f 0%, #0c1214 65%);
+      padding: 24px;
+      background:
+        radial-gradient(circle at 50% 20%, rgba(44,140,130,.08) 0%, transparent 55%),
+        repeating-linear-gradient(45deg, rgba(255,255,255,.012) 0, rgba(255,255,255,.012) 1px, transparent 1px, transparent 8px),
+        var(--bg);
     }
     .login-box {
-      width: 100%; max-width: 440px; background: var(--card); border: 1px solid var(--border);
-      border-radius: 18px; padding: 26px; box-shadow: 0 20px 50px rgba(0,0,0,.45);
+      width: 100%; max-width: 410px;
+      background: var(--card);
+      border: 1px solid var(--border-strong);
+      border-top: 3px solid var(--yellow);
+      border-radius: 6px;
+      padding: 32px 28px;
+      box-shadow: 0 24px 60px rgba(0,0,0,.65);
     }
-    .login-box h1 { font-size: 1.6rem; margin-bottom: 6px; color: var(--chord); }
-    .login-box p.sub { color: var(--muted); font-size: 0.92rem; margin-bottom: 18px; }
+    .login-brand {
+      display: flex; flex-direction: column; align-items: center; text-align: center;
+      margin-bottom: 22px;
+    }
+    .login-logo {
+      width: 96px; height: 96px; object-fit: contain;
+      border-radius: 50%;
+      border: 1px solid var(--border-strong);
+      padding: 6px;
+      background: #080a0b;
+      margin-bottom: 14px;
+      box-shadow: 0 8px 24px rgba(0,0,0,.5);
+    }
+    .login-box h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.55rem; font-weight: 700; letter-spacing: 0.04em;
+      color: var(--text); text-transform: uppercase; margin-bottom: 4px;
+    }
+    .login-box p.sub { color: var(--muted); font-size: 0.85rem; }
+
+    /* BOTÕES DE ACESSO RÁPIDO */
+    .role-btn {
+      display: flex; align-items: center; justify-content: space-between;
+      width: 100%; padding: 12px 16px;
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      font-size: 0.92rem; font-weight: 600; letter-spacing: 0.03em;
+      cursor: pointer; transition: .18s ease;
+      text-transform: uppercase;
+    }
+    .role-btn:hover { background: #1f262a; border-color: var(--border-strong); transform: translateX(2px); }
+    .role-btn.role-musico { border-left: 4px solid var(--sky); }
+    .role-btn.role-cantor { border-left: 4px solid var(--green); }
+    .role-btn.role-equipar { border-left: 4px solid var(--yellow); }
+    .role-btn span.arrow { color: var(--muted); font-size: 0.9rem; }
 
     /* CARDS & INPUTS */
     .card {
       background: var(--card); border: 1px solid var(--border);
-      border-radius: 14px; padding: 16px; margin-bottom: 14px;
+      border-radius: 6px; padding: 16px; margin-bottom: 14px;
     }
-    label { display: block; font-size: 0.82rem; color: var(--muted); margin-bottom: 4px; font-weight: 600; }
+    label { display: block; font-size: 0.76rem; color: var(--muted); margin-bottom: 5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
     input, select, textarea {
-      width: 100%; background: var(--card-2); border: 1px solid var(--border);
-      color: var(--text); border-radius: 9px; padding: 10px 12px; font-size: 0.95rem;
+      width: 100%; background: #0f1315; border: 1px solid var(--border-strong);
+      color: var(--text); border-radius: 4px; padding: 10px 12px; font-size: 0.93rem;
       margin-bottom: 10px; outline: none; font-family: inherit;
     }
     input:focus, select:focus, textarea:focus { border-color: var(--accent); }
@@ -67,193 +116,149 @@
     /* BUTTONS */
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      border: none; border-radius: 10px; padding: 10px 14px; font-size: 0.92rem;
-      font-weight: 700; cursor: pointer; text-decoration: none; transition: .15s;
+      border: 1px solid transparent; border-radius: 4px; padding: 9px 14px; font-size: 0.86rem;
+      font-weight: 700; letter-spacing: 0.02em; cursor: pointer; text-decoration: none; transition: .15s;
       background: var(--card-2); color: var(--text);
     }
-    .btn:hover { filter: brightness(1.12); transform: translateY(-1px); }
-    .btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+    .btn:hover { filter: brightness(1.12); }
+    .btn:disabled { opacity: 0.4; cursor: not-allowed; }
     .btn-block { width: 100%; }
-    .btn-sm { padding: 7px 11px; font-size: 0.82rem; border-radius: 8px; }
-    .btn-lg { padding: 12px 20px; font-size: 1rem; }
-    .btn-primary { background: var(--accent); color: #06211f; }
-    .btn-sky { background: var(--sky); color: #041d26; }
-    .btn-green { background: var(--green); color: #102104; }
-    .btn-yellow { background: var(--yellow); color: #241b00; }
-    .btn-red { background: var(--red); color: #fff; }
-    .btn-ghost { background: var(--card-2); color: var(--text); border: 1px solid var(--border); }
+    .btn-sm { padding: 6px 10px; font-size: 0.78rem; }
+    .btn-lg { padding: 11px 18px; font-size: 0.92rem; }
+    .btn-primary { background: var(--accent); color: #f2fbfa; border-color: #36a398; }
+    .btn-sky { background: var(--sky); color: #f2f9fc; border-color: #339bc2; }
+    .btn-green { background: var(--green); color: #f4f9ef; border-color: #72ae43; }
+    .btn-yellow { background: var(--yellow); color: #1a1302; border-color: #dab24c; }
+    .btn-red { background: var(--red); color: #fff; border-color: #cc5950; }
+    .btn-ghost { background: var(--card-2); color: var(--text); border: 1px solid var(--border-strong); }
 
     /* TOPBAR */
     .topbar {
-      position: sticky; top: 0; z-index: 40; background: rgba(12,18,20,.94);
-      backdrop-filter: blur(8px); border-bottom: 1px solid var(--border);
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(11,14,15,.96); backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-strong);
       padding: 10px 14px;
     }
-    .tabs { display: flex; gap: 6px; overflow-x: auto; padding: 8px 0 4px; }
+    .top-logo { width: 28px; height: 28px; object-fit: contain; border-radius: 50%; border: 1px solid var(--border-strong); background: #080a0b; }
+    .tabs { display: flex; gap: 6px; overflow-x: auto; padding: 8px 0 2px; }
     .tab {
-      background: var(--card-2); color: var(--muted); border: 1px solid var(--border);
-      padding: 8px 14px; border-radius: 999px; font-weight: 700; font-size: 0.85rem;
-      cursor: pointer; white-space: nowrap;
+      background: transparent; color: var(--muted); border: 1px solid var(--border);
+      padding: 7px 13px; border-radius: 4px; font-weight: 700; font-size: 0.8rem;
+      text-transform: uppercase; letter-spacing: 0.03em; cursor: pointer; white-space: nowrap;
     }
-    .tab.active { background: var(--accent); color: #06211f; border-color: var(--accent); }
+    .tab.active { background: var(--accent); color: #f2fbfa; border-color: var(--accent); }
 
     /* BADGES & STATUS */
     .badge {
-      display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px;
-      border-radius: 999px; font-size: 0.78rem; font-weight: 800; letter-spacing: .02em;
+      display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px;
+      border-radius: 3px; font-size: 0.72rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase;
     }
-    .status-sync { font-size: 0.8rem; color: var(--muted); }
-    .status-ok { background: rgba(122,193,67,.2); color: var(--green); border: 1px solid var(--green); }
-    .status-late { background: rgba(241,91,80,.2); color: var(--red); border: 1px solid var(--red); }
-    .status-early { background: rgba(43,180,224,.2); color: var(--sky); border: 1px solid var(--sky); }
+    .status-sync { font-size: 0.78rem; color: var(--muted); }
+    .status-ok { background: rgba(97,150,56,.18); color: #8ec960; border: 1px solid var(--green); }
+    .status-late { background: rgba(184,75,66,.2); color: #e27870; border: 1px solid var(--red); }
+    .status-early { background: rgba(40,133,168,.2); color: #67b9d8; border: 1px solid var(--sky); }
 
     /* LIST ITEMS */
     .item-row {
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      padding: 11px 13px; border-radius: 10px; background: var(--card-2);
+      padding: 11px 13px; border-radius: 4px; background: var(--card-2);
       border: 1px solid var(--border); margin-bottom: 8px;
     }
-    .item-row.current { border-color: var(--yellow); box-shadow: 0 0 0 1px var(--yellow); }
-    .row-green { border-left: 5px solid var(--green); }
-    .row-dark-blue { border-left: 5px solid #3b82f6; }
-    .row-light-blue { border-left: 5px solid var(--sky); }
+    .item-row.current { border-color: var(--yellow); box-shadow: inset 0 0 0 1px rgba(200,159,60,.4); }
+    .row-green { border-left: 4px solid var(--green); }
+    .row-dark-blue { border-left: 4px solid #3566a8; }
+    .row-light-blue { border-left: 4px solid var(--sky); }
 
     /* CHIPS */
     .chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
     .chip {
-      padding: 5px 10px; border-radius: 999px; font-size: 0.78rem; cursor: pointer;
+      padding: 5px 10px; border-radius: 3px; font-size: 0.76rem; cursor: pointer;
       background: var(--card-2); border: 1px solid var(--border); color: var(--muted);
     }
-    .chip.active, .chip:hover { background: var(--accent); color: #06211f; border-color: var(--accent); font-weight: 700; }
+    .chip.active, .chip:hover { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 700; }
 
     /* CHORDS & LYRICS */
     .content-view {
       font-family: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, monospace;
       white-space: pre-wrap; line-height: 1.55; font-size: 20px; overflow-x: auto;
     }
-    .content-lyrics {
-      font-family: system-ui, -apple-system, sans-serif;
-      white-space: pre-wrap; line-height: 1.65; font-size: 22px;
-    }
+    .content-lyrics { font-family: system-ui, -apple-system, sans-serif; white-space: pre-wrap; line-height: 1.65; font-size: 22px; }
     .teleprompter { white-space: pre-wrap; line-height: 1.65; font-size: 22px; }
     .chord-line { color: var(--chord); font-weight: 800; }
-    .stanza {
-      padding: 10px 12px; border-radius: 10px; margin-bottom: 12px;
-      border: 1px solid transparent; transition: .15s;
-    }
+    .stanza { padding: 10px 12px; border-radius: 4px; margin-bottom: 12px; border: 1px solid transparent; transition: .15s; }
     .stanza.clickable { cursor: pointer; }
-    .stanza.clickable:hover { background: rgba(255,255,255,.04); border-color: var(--border); }
-    .stanza.highlighted {
-      background: rgba(242,203,87,.14); border-color: var(--yellow);
-      box-shadow: 0 0 0 1px rgba(242,203,87,.35);
-    }
+    .stanza.clickable:hover { background: rgba(255,255,255,.03); border-color: var(--border); }
+    .stanza.highlighted { background: rgba(200,159,60,.12); border-color: var(--yellow); }
     .stanza-badge {
-      display: inline-block; background: var(--yellow); color: #241b00;
-      font-size: 0.7rem; font-weight: 900; padding: 2px 8px; border-radius: 999px;
+      display: inline-block; background: var(--yellow); color: #1a1302;
+      font-size: 0.68rem; font-weight: 900; padding: 2px 7px; border-radius: 3px;
       margin-bottom: 4px; font-family: system-ui, sans-serif;
     }
 
     /* BOOK SPREAD (DUAS JANELAS - ESTUDO) */
-    .book-spread {
-      display: grid; grid-template-columns: 1.18fr 0.82fr; gap: 16px;
-      align-items: start;
-    }
+    .book-spread { display: grid; grid-template-columns: 1.18fr 0.82fr; gap: 16px; align-items: start; }
     .book-page {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 14px; padding: 18px; min-height: 460px;
-      box-shadow: 0 10px 28px rgba(0,0,0,.28);
+      background: var(--card); border: 1px solid var(--border-strong);
+      border-radius: 6px; padding: 18px; min-height: 460px;
+      box-shadow: 0 12px 30px rgba(0,0,0,.35);
     }
     .book-page-left { border-right: 3px solid var(--green); }
     .book-page-right {
       border-left: 3px solid var(--yellow);
-      background: linear-gradient(180deg, rgba(242,203,87,.05) 0%, var(--card) 120px);
+      background: linear-gradient(180deg, rgba(200,159,60,.05) 0%, var(--card) 130px);
     }
     .book-header {
-      font-size: 0.78rem; font-weight: 800; letter-spacing: .06em;
+      font-size: 0.74rem; font-weight: 800; letter-spacing: .07em;
       text-transform: uppercase; margin-bottom: 10px;
       padding-bottom: 8px; border-bottom: 1px solid var(--border);
     }
-    .study-direction-text {
-      white-space: pre-wrap; line-height: 1.75; font-size: 1rem; color: #e8f0f2;
-    }
+    .study-direction-text { white-space: pre-wrap; line-height: 1.75; font-size: 0.98rem; color: #dde3e6; }
 
     /* METRONOME */
-    .metro-dot {
-      width: 14px; height: 14px; border-radius: 50%; background: var(--border);
-      display: inline-block; transition: transform .08s, background .08s;
-    }
-    .metro-dot.beat-strong { background: var(--yellow); transform: scale(1.45); box-shadow: 0 0 10px var(--yellow); }
-    .metro-dot.beat-weak { background: var(--accent); transform: scale(1.2); }
+    .metro-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--border-strong); display: inline-block; transition: transform .08s, background .08s; }
+    .metro-dot.beat-strong { background: var(--yellow); transform: scale(1.4); box-shadow: 0 0 8px var(--yellow); }
+    .metro-dot.beat-weak { background: var(--accent); transform: scale(1.18); }
 
     /* SCRIPTURE & CUE BOXES */
-    .scripture-box {
-      background: rgba(43,180,224,.09); border-left: 4px solid var(--sky);
-      padding: 10px 12px; border-radius: 8px; margin: 10px 0; font-size: 0.92rem;
-    }
-    .media-cue-box {
-      background: rgba(62,181,168,.12); border-left: 4px solid var(--accent);
-      padding: 10px 12px; border-radius: 8px; margin-top: 8px; font-size: 0.95rem;
-    }
-    .link-row {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      flex-wrap: wrap; background: var(--card-2); padding: 8px 10px;
-      border-radius: 8px; border: 1px solid var(--border); margin-top: 6px;
-    }
+    .scripture-box { background: rgba(40,133,168,.09); border-left: 3px solid var(--sky); padding: 10px 12px; border-radius: 4px; margin: 10px 0; font-size: 0.92rem; }
+    .media-cue-box { background: rgba(44,140,130,.12); border-left: 3px solid var(--accent); padding: 10px 12px; border-radius: 4px; margin-top: 8px; font-size: 0.94rem; }
+    .link-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; background: var(--card-2); padding: 8px 10px; border-radius: 4px; border: 1px solid var(--border); margin-top: 6px; }
 
     /* ALERTS & TIMERS */
-    .alert-next {
-      background: rgba(242,203,87,.16); border: 1px solid var(--yellow);
-      color: var(--yellow); padding: 10px 14px; border-radius: 10px;
-      margin-bottom: 12px; font-weight: 700;
-    }
-    .alert-next.ceia { background: rgba(59,130,246,.16); border-color: #3b82f6; color: #93c5fd; }
-    .alert-next.midia { background: rgba(43,180,224,.16); border-color: var(--sky); color: var(--sky); }
-    .alert-card {
-      background: rgba(242,203,87,.1); border: 1px solid var(--yellow);
-      padding: 10px 12px; border-radius: 10px; margin-bottom: 10px;
-    }
-    .sermon-timer-digits { font-family: ui-monospace, monospace; font-size: 2.3rem; font-weight: 900; color: var(--green); }
+    .alert-next { background: rgba(200,159,60,.14); border: 1px solid var(--yellow); color: var(--yellow); padding: 10px 14px; border-radius: 4px; margin-bottom: 12px; font-weight: 700; }
+    .alert-next.ceia { background: rgba(53,102,168,.16); border-color: #3566a8; color: #8cb4eb; }
+    .alert-next.midia { background: rgba(40,133,168,.16); border-color: var(--sky); color: #67b9d8; }
+    .alert-card { background: rgba(200,159,60,.08); border: 1px solid var(--yellow); padding: 10px 12px; border-radius: 4px; margin-bottom: 10px; }
+    .sermon-timer-digits { font-family: ui-monospace, monospace; font-size: 2.3rem; font-weight: 900; color: #8ec960; }
     .sermon-timer-digits.warn { color: var(--yellow); }
-    .sermon-timer-digits.over { color: var(--red); animation: pulse 1s infinite; }
+    .sermon-timer-digits.over { color: #e27870; animation: pulse 1s infinite; }
     @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: .55; } }
     .pulse { animation: pulse 1s infinite; }
 
     /* PROGRESS & REPORT */
-    .progress-wrap { height: 12px; background: var(--card-2); border-radius: 999px; overflow: hidden; margin: 10px 0; }
+    .progress-wrap { height: 10px; background: var(--card-2); border-radius: 2px; overflow: hidden; margin: 10px 0; }
     .progress-bar { height: 100%; background: var(--green); transition: width .3s; }
-    .stat-box { background: var(--card-2); border: 1px solid var(--border); border-radius: 10px; padding: 10px; text-align: center; }
+    .stat-box { background: var(--card-2); border: 1px solid var(--border); border-radius: 4px; padding: 10px; text-align: center; }
     .stat-val { font-size: 1.35rem; font-weight: 800; margin-top: 2px; }
-    .cat-bar-bg { height: 8px; background: var(--card-2); border-radius: 999px; overflow: hidden; margin-top: 4px; }
-    .cat-bar-fill { height: 100%; border-radius: 999px; }
+    .cat-bar-bg { height: 7px; background: var(--card-2); border-radius: 2px; overflow: hidden; margin-top: 4px; }
+    .cat-bar-fill { height: 100%; }
     .rep-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; margin-top: 8px; }
     .rep-table th, .rep-table td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); }
-    .rep-table th { color: var(--muted); font-size: 0.78rem; text-transform: uppercase; }
+    .rep-table th { color: var(--muted); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em; }
 
     /* BIBLIOTECA & EQUIPAR */
-    .lib-card {
-      background: var(--card-2); border: 1px solid var(--border);
-      border-radius: 10px; padding: 12px; margin-bottom: 10px;
-    }
-    .cat-select { width: auto; margin: 0; padding: 5px 8px; font-size: 0.82rem; }
-    .equipar-post {
-      background: var(--card-2); border: 1px solid var(--border);
-      border-left: 4px solid var(--yellow); border-radius: 12px;
-      padding: 16px; margin-bottom: 14px;
-    }
-    .equipar-body { white-space: pre-wrap; line-height: 1.65; margin: 10px 0; color: #e8f0f2; }
-    .equipar-comments {
-      margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border);
-    }
-    .equipar-comment-item {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 8px; padding: 8px 10px; margin-bottom: 6px; font-size: 0.88rem;
-    }
+    .lib-card { background: var(--card-2); border: 1px solid var(--border); border-radius: 4px; padding: 12px; margin-bottom: 10px; }
+    .cat-select { width: auto; margin: 0; padding: 5px 8px; font-size: 0.8rem; }
+    .equipar-post { background: var(--card-2); border: 1px solid var(--border); border-left: 3px solid var(--yellow); border-radius: 4px; padding: 16px; margin-bottom: 14px; }
+    .equipar-body { white-space: pre-wrap; line-height: 1.65; margin: 10px 0; color: #dde3e6; }
+    .equipar-comments { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border); }
+    .equipar-comment-item { background: var(--card); border: 1px solid var(--border); border-radius: 4px; padding: 8px 10px; margin-bottom: 6px; font-size: 0.88rem; }
 
     /* FOOTER NAV */
     .footer-nav {
       position: sticky; bottom: 0; z-index: 30;
-      background: rgba(12,18,20,.95); backdrop-filter: blur(8px);
-      border-top: 1px solid var(--border); padding: 10px 14px;
+      background: rgba(11,14,15,.96); backdrop-filter: blur(8px);
+      border-top: 1px solid var(--border-strong); padding: 10px 14px;
       display: flex; align-items: center; justify-content: space-between;
     }
   </style>
@@ -263,21 +268,30 @@
   <!-- TELA DE LOGIN -->
   <div id="view-login" class="login-wrap">
     <div class="login-box">
-      <h1>Culto ao Vivo</h1>
-      <p class="sub">Entre com PIN (equipe técnica) ou acesse direto sem senha:</p>
+      <div class="login-brand">
+        <img src="./logo.png.webp" alt="Logo" class="login-logo" />
+        <h1>Culto ao Vivo</h1>
+        <p class="sub">Sistema de direção, louvor e estudo</p>
+      </div>
 
-      <label for="pin-input">Acesso por PIN (Ministro, Pastor, Organizador, Mídia)</label>
-      <div class="flex" style="margin-bottom:16px;">
-        <input id="pin-input" type="password" inputmode="numeric" placeholder="Digite o PIN..." style="margin:0; flex:1;" onkeydown="if(event.key==='Enter') loginByPin()" />
+      <label for="pin-input">Acesso restrito por PIN</label>
+      <div class="flex" style="margin-bottom:20px;">
+        <input id="pin-input" type="password" inputmode="numeric" placeholder="Digite o PIN" style="margin:0; flex:1;" onkeydown="if(event.key==='Enter') loginByPin()" />
         <button class="btn btn-primary" onclick="loginByPin()">Entrar</button>
       </div>
 
       <div style="border-top:1px solid var(--border); padding-top:16px;">
-        <label style="margin-bottom:8px;">Acesso rápido (sem senha)</label>
-        <div style="display:grid; gap:10px;">
-          <button class="btn btn-sky btn-lg btn-block" onclick="enterRole('musico', 'Músico / Instrumentista')">🎸 Músicos</button>
-          <button class="btn btn-green btn-lg btn-block" onclick="enterRole('cantor', 'Cantor / Vocal')">🎤 Cantores</button>
-          <button class="btn btn-yellow btn-lg btn-block" onclick="enterRole('equipar', 'Equipar')">📖 Equipar</button>
+        <label style="margin-bottom:10px;">Acesso rápido</label>
+        <div style="display:grid; gap:8px;">
+          <button class="role-btn role-musico" onclick="enterRole('musico', 'Músico / Instrumentista')">
+            <span>Músicos</span><span class="arrow">→</span>
+          </button>
+          <button class="role-btn role-cantor" onclick="enterRole('cantor', 'Cantor / Vocal')">
+            <span>Cantores</span><span class="arrow">→</span>
+          </button>
+          <button class="role-btn role-equipar" onclick="enterRole('equipar', 'Equipar')">
+            <span>Equipar</span><span class="arrow">→</span>
+          </button>
         </div>
       </div>
     </div>
@@ -288,17 +302,18 @@
     <header class="topbar">
       <div class="flex between" style="max-width:1180px; margin:0 auto;">
         <div class="flex">
-          <strong id="user-label" style="color:var(--chord); font-size:1rem;">—</strong>
-          <span id="sync-status" class="status-sync">🟡 Conectando...</span>
+          <img src="./logo.png.webp" alt="Logo" class="top-logo" />
+          <strong id="user-label" style="color:var(--chord); font-size:0.95rem; letter-spacing:0.02em;">—</strong>
+          <span id="sync-status" class="status-sync">Conectando...</span>
           <div id="semaforo-box" class="flex hidden">
             <span id="semaforo-badge" class="badge status-ok">● NO TEMPO</span>
             <span id="clock-info" class="status-sync"></span>
           </div>
         </div>
         <div class="flex">
-          <button id="btn-service-start" class="btn btn-green btn-sm hidden" onclick="startServiceNow()">▶️ Iniciar Culto</button>
-          <button id="btn-service-end" class="btn btn-red btn-sm hidden" onclick="endServiceNow()">⏹️ Fim</button>
-          <button id="btn-top-report" class="btn btn-sky btn-sm hidden" onclick="toggleSharedReport()">📊 Relatório</button>
+          <button id="btn-service-start" class="btn btn-green btn-sm hidden" onclick="startServiceNow()">Iniciar Culto</button>
+          <button id="btn-service-end" class="btn btn-red btn-sm hidden" onclick="endServiceNow()">Encerrar</button>
+          <button id="btn-top-report" class="btn btn-sky btn-sm hidden" onclick="toggleSharedReport()">Relatório</button>
           <button class="btn btn-ghost btn-sm" onclick="changeFont(-2)">A-</button>
           <button class="btn btn-ghost btn-sm" onclick="changeFont(2)">A+</button>
           <button class="btn btn-ghost btn-sm" onclick="logout()">Sair</button>
@@ -307,18 +322,18 @@
 
       <!-- ABAS DO MINISTRO -->
       <div id="leader-tabs" class="tabs hidden" style="max-width:1180px; margin:0 auto;">
-        <button class="tab active" onclick="switchTab('palco', this)">▶️ Ao Vivo</button>
-        <button class="tab" onclick="switchTab('ordem', this)">📋 Ordem & Tempo</button>
-        <button class="tab" onclick="switchTab('equipar', this)">📖 Equipar</button>
-        <button class="tab" onclick="switchTab('relatorio', this)">📊 Relatório</button>
-        <button class="tab" onclick="switchTab('biblioteca', this)">📚 Biblioteca</button>
-        <button class="tab" onclick="switchTab('config', this)">⏰ Horário</button>
+        <button class="tab active" onclick="switchTab('palco', this)">Ao Vivo</button>
+        <button class="tab" onclick="switchTab('ordem', this)">Ordem & Tempo</button>
+        <button class="tab" onclick="switchTab('equipar', this)">Equipar</button>
+        <button class="tab" onclick="switchTab('relatorio', this)">Relatório</button>
+        <button class="tab" onclick="switchTab('biblioteca', this)">Biblioteca</button>
+        <button class="tab" onclick="switchTab('config', this)">Horário</button>
       </div>
 
       <!-- ABAS DA EQUIPE (MÚSICOS / CANTORES) -->
       <div id="team-tabs" class="tabs hidden" style="max-width:1180px; margin:0 auto;">
-        <button class="tab active" onclick="switchTeamTab('live', this)">▶️ Ao Vivo</button>
-        <button class="tab" onclick="switchTeamTab('previa', this)">📚 Prévia do Culto (Estudo)</button>
+        <button class="tab active" onclick="switchTeamTab('live', this)">Ao Vivo</button>
+        <button class="tab" onclick="switchTeamTab('previa', this)">Prévia do Culto (Estudo)</button>
       </div>
     </header>
 
@@ -331,7 +346,7 @@
         <div class="card">
           <div class="flex between" style="margin-bottom:8px;">
             <div class="flex">
-              <span id="slide-type-badge" class="badge" style="background:var(--card-2); color:var(--chord);">MÚSICA</span>
+              <span id="slide-type-badge" class="badge" style="background:var(--card-2); color:var(--chord); border:1px solid var(--border-strong);">MÚSICA</span>
               <span id="slide-meta" class="status-sync"></span>
             </div>
             <div class="flex">
@@ -346,31 +361,31 @@
                 <span id="scroll-speed-label" style="font-weight:700; min-width:34px; text-align:center;">0.5x</span>
                 <button class="btn btn-ghost btn-sm" onclick="changeScrollSpeed(0.2)">+</button>
               </div>
-              <div id="metronome-controls" class="flex hidden" style="background:var(--card-2); padding:4px 8px; border-radius:9px; border:1px solid var(--border);">
+              <div id="metronome-controls" class="flex hidden" style="background:var(--card-2); padding:4px 8px; border-radius:4px; border:1px solid var(--border-strong);">
                 <span id="metronome-dot" class="metro-dot"></span>
                 <button class="btn btn-ghost btn-sm" onclick="changeMetroBpm(-2)">-</button>
-                <span id="metronome-bpm-label" style="font-weight:800; font-size:0.82rem; min-width:58px; text-align:center;">72 BPM</span>
+                <span id="metronome-bpm-label" style="font-weight:800; font-size:0.8rem; min-width:58px; text-align:center;">72 BPM</span>
                 <button class="btn btn-ghost btn-sm" onclick="changeMetroBpm(2)">+</button>
-                <button id="btn-metro-sound" class="btn btn-ghost btn-sm" onclick="toggleMetroSound()">🔇</button>
-                <button id="btn-metro-toggle" class="btn btn-green btn-sm" onclick="toggleMetronome()">▶️ Clique</button>
+                <button id="btn-metro-sound" class="btn btn-ghost btn-sm" onclick="toggleMetroSound()">Mudo</button>
+                <button id="btn-metro-toggle" class="btn btn-green btn-sm" onclick="toggleMetronome()">Clique</button>
               </div>
-              <button id="btn-pastor-edit" class="btn btn-yellow btn-sm hidden" onclick="togglePastorEditor()">✏️ Editar Pregação</button>
+              <button id="btn-pastor-edit" class="btn btn-yellow btn-sm hidden" onclick="togglePastorEditor()">Editar Pregação</button>
             </div>
           </div>
 
-          <h2 id="slide-title" style="font-size:1.6rem; margin-bottom:6px;">Carregando...</h2>
+          <h2 id="slide-title" style="font-family:Georgia,serif; font-size:1.55rem; margin-bottom:6px;">Carregando...</h2>
           <div id="slide-scripture" class="scripture-box hidden"></div>
 
           <!-- TIMER DA PREGAÇÃO -->
-          <div id="sermon-timer-box" class="card hidden" style="border-color:var(--yellow); background:rgba(242,203,87,.07); margin:10px 0;">
+          <div id="sermon-timer-box" class="card hidden" style="border-color:var(--yellow); background:rgba(200,159,60,.07); margin:10px 0;">
             <div class="flex between">
               <div>
                 <div id="sermon-timer-label" class="status-sync" style="font-weight:800;">TEMPO DA PREGAÇÃO</div>
                 <div id="sermon-timer-display" class="sermon-timer-digits">35:00</div>
               </div>
               <div id="sermon-timer-controls" class="flex hidden">
-                <button id="btn-sermon-start" class="btn btn-green btn-sm" onclick="startSermonTimer()">▶️ Iniciar</button>
-                <button id="btn-sermon-pause" class="btn btn-yellow btn-sm hidden" onclick="pauseSermonTimer()">⏸️ Pausar</button>
+                <button id="btn-sermon-start" class="btn btn-green btn-sm" onclick="startSermonTimer()">Iniciar</button>
+                <button id="btn-sermon-pause" class="btn btn-yellow btn-sm hidden" onclick="pauseSermonTimer()">Pausar</button>
                 <button class="btn btn-ghost btn-sm" onclick="adjustSermonTime(5)">+5m</button>
                 <button class="btn btn-ghost btn-sm" onclick="adjustSermonTime(-5)">-5m</button>
                 <button class="btn btn-ghost btn-sm" onclick="resetSermonTimer()">↺</button>
@@ -380,7 +395,7 @@
 
           <!-- EDITOR RÁPIDO DO PASTOR -->
           <div id="pastor-editor" class="card hidden" style="border-color:var(--yellow); margin:10px 0;">
-            <h4 style="margin-bottom:8px; color:var(--yellow);">✏️ Editar Bloco da Pregação</h4>
+            <h4 style="margin-bottom:8px; color:var(--yellow);">Editar Bloco da Pregação</h4>
             <div class="grid-2">
               <div><label>Título</label><input id="pastor-ed-title" /></div>
               <div><label>Duração (min)</label><input id="pastor-ed-dur" type="number" min="1" /></div>
@@ -399,7 +414,7 @@
 
         <!-- COMPARTILHAR LINK PARA A MÍDIA -->
         <div id="share-link-box" class="card hidden" style="border-color:var(--sky);">
-          <h4 style="margin-bottom:6px; color:var(--sky);">🎬 Enviar Link Rápido para a Mídia</h4>
+          <h4 style="margin-bottom:6px; color:#67b9d8;">Enviar Link Rápido para a Mídia</h4>
           <div class="grid-3">
             <select id="link-item-select" style="margin:0;"></select>
             <input id="link-label-input" placeholder="Descrição (ex: Slide Aviso)" style="margin:0;" />
@@ -413,51 +428,47 @@
       <!-- PRÉVIA DO CULTO / ESTUDO (DUAS JANELAS - LIVRO ABERTO) -->
       <section id="tab-previa" class="hidden">
         <div class="card">
-          <h3>📚 Prévia do Culto — Escolha uma música para estudar</h3>
-          <p class="status-sync" style="margin-bottom:10px;">Abra qualquer música abaixo para ver a cifra/letra com metrônomo e áudio na página esquerda, e o aprofundamento do Ministro na página direita.</p>
+          <h3 style="font-family:Georgia,serif;">Prévia do Culto — Escolha uma música para estudar</h3>
+          <p class="status-sync" style="margin-bottom:10px;">Página esquerda: cifra/letra, BPM, áudio e metrônomo. Página direita: aprofundamento, direção e ministração do Ministro.</p>
           <div id="previa-list"></div>
         </div>
 
         <div id="previa-player-card" class="hidden">
           <div class="book-spread">
-            <!-- PÁGINA ESQUERDA: MÚSICA, BPM, ÁUDIO E METRÔNOMO -->
             <div class="book-page book-page-left">
-              <div class="book-header flex between" style="color:var(--green);">
-                <span>🎵 Música & Prática</span>
-                <span id="previa-bpm-badge" class="badge" style="background:rgba(122,193,67,.18); color:var(--green); border:1px solid rgba(122,193,67,.45);">— BPM</span>
+              <div class="book-header flex between" style="color:#8ec960;">
+                <span>Música & Prática</span>
+                <span id="previa-bpm-badge" class="badge" style="background:rgba(97,150,56,.18); color:#8ec960; border:1px solid var(--green);">— BPM</span>
               </div>
 
-              <h2 id="previa-title" style="font-size:1.45rem; margin-bottom:6px;">—</h2>
-              <div id="previa-meta" class="flex" style="margin-bottom:10px; font-size:0.88rem; color:var(--muted);"></div>
+              <h2 id="previa-title" style="font-family:Georgia,serif; font-size:1.45rem; margin-bottom:6px;">—</h2>
+              <div id="previa-meta" class="flex" style="margin-bottom:10px; font-size:0.86rem; color:var(--muted);"></div>
 
-              <!-- ÁUDIO / VÍDEO DE ESTUDO -->
               <div id="previa-media-embed" class="hidden" style="margin-bottom:12px;"></div>
 
-              <!-- METRÔNOMO + ROLAGEM DO ESTUDO -->
-              <div class="flex between" style="background:var(--card-2); padding:8px 10px; border-radius:10px; border:1px solid var(--border); margin-bottom:12px;">
+              <div class="flex between" style="background:var(--card-2); padding:8px 10px; border-radius:4px; border:1px solid var(--border); margin-bottom:12px;">
                 <div class="flex">
                   <span id="previa-metro-dot" class="metro-dot"></span>
                   <button class="btn btn-ghost btn-sm" onclick="changePreviaMetroBpm(-2)">-</button>
-                  <strong id="previa-metro-label" style="min-width:60px; text-align:center; font-size:0.84rem;">72 BPM</strong>
+                  <strong id="previa-metro-label" style="min-width:60px; text-align:center; font-size:0.82rem;">72 BPM</strong>
                   <button class="btn btn-ghost btn-sm" onclick="changePreviaMetroBpm(2)">+</button>
-                  <button id="btn-previa-metro-sound" class="btn btn-ghost btn-sm" onclick="togglePreviaMetroSound()">🔇</button>
-                  <button id="btn-previa-metro-toggle" class="btn btn-green btn-sm" onclick="togglePreviaMetronome()">▶️ Clique</button>
+                  <button id="btn-previa-metro-sound" class="btn btn-ghost btn-sm" onclick="togglePreviaMetroSound()">Mudo</button>
+                  <button id="btn-previa-metro-toggle" class="btn btn-green btn-sm" onclick="togglePreviaMetronome()">Clique</button>
                 </div>
                 <div class="flex">
                   <button class="btn btn-ghost btn-sm" onclick="changePreviaScrollSpeed(-0.2)">-</button>
-                  <span id="previa-speed-label" style="font-size:0.8rem; font-weight:700;">0.5x</span>
+                  <span id="previa-speed-label" style="font-size:0.78rem; font-weight:700;">0.5x</span>
                   <button class="btn btn-ghost btn-sm" onclick="changePreviaScrollSpeed(0.2)">+</button>
-                  <button id="btn-previa-scroll" class="btn btn-green btn-sm" onclick="togglePreviaAutoScroll()">▶️ Rolar</button>
+                  <button id="btn-previa-scroll" class="btn btn-green btn-sm" onclick="togglePreviaAutoScroll()">Rolar</button>
                 </div>
               </div>
 
               <div id="previa-body" class="content-view"></div>
             </div>
 
-            <!-- PÁGINA DIREITA: APROFUNDAMENTO / DIREÇÃO / MINISTRAÇÃO -->
             <div class="book-page book-page-right">
               <div class="book-header" style="color:var(--yellow);">
-                <span>📖 Aprofundamento • Direção & Ministração</span>
+                <span>Aprofundamento • Direção & Ministração</span>
               </div>
               <div id="previa-scripture" class="scripture-box hidden"></div>
               <div id="previa-study-notes" class="study-direction-text" style="margin-top:10px;">
@@ -468,22 +479,22 @@
         </div>
       </section>
 
-      <!-- ABA EQUIPAR (MINISTRO PUBLICA + TODOS LEEM, OUVEM E COMENTAM) -->
+      <!-- ABA EQUIPAR -->
       <section id="tab-equipar" class="hidden">
         <div id="equipar-editor-card" class="card hidden" style="border-color:var(--yellow);">
-          <h3 style="color:var(--yellow); margin-bottom:10px;">📖 Publicar em Equipar</h3>
+          <h3 style="font-family:Georgia,serif; color:var(--yellow); margin-bottom:10px;">Publicar em Equipar</h3>
           <label>Título do Estudo / Devocional / Aviso</label>
           <input id="eq-title" placeholder="Ex: Postura de adoração no palco" />
           <label>Link de Áudio ou Vídeo (opcional — YouTube, MP3, Drive)</label>
           <input id="eq-audio" placeholder="https://..." />
           <label>Texto / Direção</label>
           <textarea id="eq-text" placeholder="Escreva aqui o texto, reflexão ou orientação para a equipe..."></textarea>
-          <button class="btn btn-yellow" onclick="addEquiparPost()">📤 Publicar em Equipar</button>
+          <button class="btn btn-yellow" onclick="addEquiparPost()">Publicar em Equipar</button>
         </div>
 
         <div class="card">
           <div class="flex between" style="margin-bottom:12px;">
-            <h3 style="color:var(--yellow);">📖 Equipar — Textos & Áudios</h3>
+            <h3 style="font-family:Georgia,serif; color:var(--yellow);">Equipar — Textos & Áudios</h3>
             <span id="equipar-count" class="status-sync">0 conteúdos</span>
           </div>
           <div id="equipar-list"></div>
@@ -494,35 +505,35 @@
       <section id="tab-midia" class="hidden">
         <div class="card" style="border-color:var(--sky);">
           <div class="flex between">
-            <span id="midia-now-type" class="badge" style="background:rgba(43,180,224,.2); color:var(--sky);">AGORA</span>
+            <span id="midia-now-type" class="badge" style="background:rgba(40,133,168,.2); color:#67b9d8;">AGORA</span>
             <span id="midia-now-meta" class="status-sync"></span>
           </div>
-          <h2 id="midia-now-title" style="font-size:1.6rem; margin:6px 0;">—</h2>
+          <h2 id="midia-now-title" style="font-family:Georgia,serif; font-size:1.55rem; margin:6px 0;">—</h2>
           <div id="midia-now-scripture" class="scripture-box hidden"></div>
           <div id="midia-now-cue" class="media-cue-box hidden"></div>
           <div id="midia-now-links" style="margin-top:8px;"></div>
           <div id="midia-now-lyrics-box" class="hidden" style="margin-top:12px;">
             <div class="flex between" style="margin-bottom:6px;">
-              <strong id="midia-now-lyrics-label" style="font-size:0.85rem; color:var(--sky);">📝 Letra sem cifras:</strong>
-              <button class="btn btn-sky btn-sm" onclick="copyLyricsNoChords('now')">📋 Copiar Letra</button>
+              <strong id="midia-now-lyrics-label" style="font-size:0.82rem; color:#67b9d8;">Letra sem cifras:</strong>
+              <button class="btn btn-sky btn-sm" onclick="copyLyricsNoChords('now')">Copiar Letra</button>
             </div>
             <textarea id="midia-now-lyrics-raw" class="hidden"></textarea>
-            <div id="midia-now-lyrics" class="content-lyrics" style="max-height:360px; overflow-y:auto; background:var(--card-2); padding:12px; border-radius:10px; border:1px solid var(--border);"></div>
+            <div id="midia-now-lyrics" class="content-lyrics" style="max-height:360px; overflow-y:auto; background:var(--card-2); padding:12px; border-radius:4px; border:1px solid var(--border);"></div>
           </div>
         </div>
 
         <div class="card" style="border-color:var(--yellow);">
           <div class="flex between">
-            <span id="midia-next-type" class="badge" style="background:rgba(242,203,87,.2); color:var(--yellow);">PRÓXIMO</span>
+            <span id="midia-next-type" class="badge" style="background:rgba(200,159,60,.2); color:var(--yellow);">PRÓXIMO</span>
             <span id="midia-next-meta" class="status-sync"></span>
           </div>
-          <h3 id="midia-next-title" style="font-size:1.3rem; margin:6px 0;">—</h3>
-          <div id="midia-next-cue" class="media-cue-box" style="border-left-color:var(--yellow); background:rgba(242,203,87,.1);"></div>
+          <h3 id="midia-next-title" style="font-family:Georgia,serif; font-size:1.25rem; margin:6px 0;">—</h3>
+          <div id="midia-next-cue" class="media-cue-box" style="border-left-color:var(--yellow); background:rgba(200,159,60,.08);"></div>
           <div id="midia-next-links" style="margin-top:8px;"></div>
           <div id="midia-next-lyrics-box" class="hidden" style="margin-top:12px;">
             <div class="flex between" style="margin-bottom:6px;">
-              <strong style="font-size:0.85rem; color:var(--yellow);">📝 Próxima letra (sem cifras):</strong>
-              <button class="btn btn-yellow btn-sm" onclick="copyLyricsNoChords('next')">📋 Copiar Próxima Letra</button>
+              <strong style="font-size:0.82rem; color:var(--yellow);">Próxima letra (sem cifras):</strong>
+              <button class="btn btn-yellow btn-sm" onclick="copyLyricsNoChords('next')">Copiar Próxima Letra</button>
             </div>
             <textarea id="midia-next-lyrics" readonly style="min-height:110px; font-family:system-ui,sans-serif; margin:0; font-size:1.05rem;"></textarea>
           </div>
@@ -533,11 +544,11 @@
       <section id="tab-organizador" class="hidden">
         <div class="card">
           <div class="flex between">
-            <h3>Progresso do Culto</h3>
-            <strong id="org-pct" style="font-size:1.4rem; color:var(--green);">0%</strong>
+            <h3 style="font-family:Georgia,serif;">Progresso do Culto</h3>
+            <strong id="org-pct" style="font-size:1.4rem; color:#8ec960;">0%</strong>
           </div>
           <div class="progress-wrap"><div id="org-bar" class="progress-bar" style="width:0%"></div></div>
-          <div class="flex between" style="font-size:0.9rem; color:var(--muted);">
+          <div class="flex between" style="font-size:0.86rem; color:var(--muted);">
             <span id="org-start-end">17:00 – 19:10</span>
             <span id="org-est-end">Previsão de término: 19:10</span>
           </div>
@@ -545,35 +556,35 @@
 
         <div class="card" style="border-color:var(--accent);">
           <div class="status-sync" style="margin-bottom:4px;">ACONTECENDO AGORA</div>
-          <h2 id="org-now-title" style="font-size:1.5rem; margin-bottom:6px;">—</h2>
-          <div id="org-now-meta" style="color:var(--muted); font-size:0.95rem;"></div>
+          <h2 id="org-now-title" style="font-family:Georgia,serif; font-size:1.45rem; margin-bottom:6px;">—</h2>
+          <div id="org-now-meta" style="color:var(--muted); font-size:0.9rem;"></div>
           <div id="org-sermon-timer-wrap" class="hidden" style="margin-top:10px; padding-top:10px; border-top:1px solid var(--border); display:flex; align-items:center; justify-content:space-between;">
-            <span class="status-sync" style="font-size:0.85rem;">⏱️ TEMPO RESTANTE DA PREGAÇÃO</span>
+            <span class="status-sync" style="font-size:0.82rem;">TEMPO RESTANTE DA PREGAÇÃO</span>
             <strong id="org-sermon-timer" class="sermon-timer-digits" style="font-size:1.6rem;">35:00</strong>
           </div>
         </div>
 
         <div class="card" style="border-color:var(--yellow);">
           <div class="status-sync" style="color:var(--yellow); margin-bottom:4px;">PRÓXIMO PASSO</div>
-          <h3 id="org-next-title" style="font-size:1.25rem; margin-bottom:4px;">—</h3>
-          <div id="org-next-meta" style="color:var(--muted); font-size:0.9rem;"></div>
+          <h3 id="org-next-title" style="font-family:Georgia,serif; font-size:1.2rem; margin-bottom:4px;">—</h3>
+          <div id="org-next-meta" style="color:var(--muted); font-size:0.88rem;"></div>
         </div>
 
         <div class="card" style="border-color:var(--sky);">
-          <h4 style="margin-bottom:6px; color:var(--sky);">🎬 Enviar Link para a Mídia do Culto</h4>
+          <h4 style="margin-bottom:6px; color:#67b9d8;">Enviar Link para a Mídia do Culto</h4>
           <div class="grid-3">
             <select id="org-link-item-select" style="margin:0;"></select>
             <input id="org-link-label" placeholder="Descrição (ex: Slide Aviso 1)" style="margin:0;" />
             <input id="org-link-url" placeholder="https://..." style="margin:0;" />
           </div>
-          <button class="btn btn-sky btn-sm" style="margin-top:8px;" onclick="addSharedLinkFromOrg()">+ Vincular Link para Mídia</button>
+          <button class="btn btn-sky btn-sm" style="margin-top:8px;" onclick="addSharedLinkFromOrg()">+ Vincular Link</button>
           <div id="org-shared-links-list" style="margin-top:8px;"></div>
         </div>
 
         <div class="card" style="border-color:var(--green);">
-          <h4 style="margin-bottom:6px; color:var(--green);">Solicitar mudança ao Ministro de Louvor</h4>
+          <h4 style="margin-bottom:6px; color:#8ec960;">Solicitar mudança ao Ministro de Louvor</h4>
           <input id="org-req-text" placeholder="Ex: Atrasamos 5 min, pode encurtar 1 música?" />
-          <button class="btn btn-green btn-block" onclick="sendRequestToMinister()">📩 Enviar Solicitação</button>
+          <button class="btn btn-green btn-block" onclick="sendRequestToMinister()">Enviar Solicitação</button>
           <div id="org-req-history" style="margin-top:10px;"></div>
         </div>
 
@@ -588,38 +599,38 @@
         <div class="card">
           <div class="flex between">
             <div>
-              <h3>Resumo de Tempo</h3>
-              <p id="time-summary-text" style="font-size:0.95rem; margin-top:4px;"></p>
+              <h3 style="font-family:Georgia,serif;">Resumo de Tempo</h3>
+              <p id="time-summary-text" style="font-size:0.92rem; margin-top:4px;"></p>
             </div>
             <div class="flex">
-              <button class="btn btn-sky btn-sm" onclick="importRepertoireFromText()">📥 Importar JSON</button>
+              <button class="btn btn-sky btn-sm" onclick="importRepertoireFromText()">Importar JSON</button>
               <button class="btn btn-ghost btn-sm" onclick="loadDefaultOrder()">↺ Ordem Padrão</button>
               <button class="btn btn-green btn-sm" onclick="openAddItem()">+ Adicionar Bloco</button>
             </div>
           </div>
-          <div class="flex" style="margin-top:10px; font-size:0.8rem; color:var(--muted);">
-            <span class="badge" style="background:rgba(122,193,67,.22); color:#7ac143; border:1px solid #7ac143;">● Canções</span>
-            <span class="badge" style="background:rgba(29,78,216,.35); color:#93c5fd; border:1px solid #3b82f6;">● Ceia, Oferta e Pregação</span>
-            <span class="badge" style="background:rgba(43,180,224,.22); color:#2bb4e0; border:1px solid #2bb4e0;">● Ambientação, Exposição e Avisos</span>
+          <div class="flex" style="margin-top:10px; font-size:0.78rem; color:var(--muted);">
+            <span class="badge" style="background:rgba(97,150,56,.18); color:#8ec960; border:1px solid var(--green);">Canções</span>
+            <span class="badge" style="background:rgba(53,102,168,.25); color:#8cb4eb; border:1px solid #3566a8;">Ceia, Oferta e Pregação</span>
+            <span class="badge" style="background:rgba(40,133,168,.18); color:#67b9d8; border:1px solid var(--sky);">Ambientação, Exposição e Avisos</span>
           </div>
         </div>
 
         <div id="editor-form" class="card hidden">
-          <h4 id="editor-title" style="margin-bottom:10px;">Novo Bloco</h4>
+          <h4 id="editor-title" style="font-family:Georgia,serif; margin-bottom:10px;">Novo Bloco</h4>
           <div class="grid-2">
             <div><label>Título</label><input id="ed-title" placeholder="Ex: Canção 1 ou Aviso 1" /></div>
             <div><label>Tipo</label>
               <select id="ed-type">
-                <option value="musica">🎵 Música (Verde)</option>
-                <option value="ceia">🍞 Santa Ceia (Azul Escuro)</option>
-                <option value="oferta">💰 Oração / Oferta (Azul Escuro)</option>
-                <option value="pregacao">📖 Pregação (Azul Escuro)</option>
-                <option value="prep_pregacao">🎬 Preparação Pregação (Azul Escuro)</option>
-                <option value="ambientacao">🎧 Ambientação (Azul Claro)</option>
-                <option value="abertura">🙏 Abertura / Exposição (Azul Claro)</option>
-                <option value="aviso">📢 Aviso (Azul Claro)</option>
-                <option value="batismo">💧 Batismo</option>
-                <option value="video">🎬 Vídeo</option>
+                <option value="musica">Música (Verde)</option>
+                <option value="ceia">Santa Ceia (Azul Escuro)</option>
+                <option value="oferta">Oração / Oferta (Azul Escuro)</option>
+                <option value="pregacao">Pregação (Azul Escuro)</option>
+                <option value="prep_pregacao">Preparação Pregação (Azul Escuro)</option>
+                <option value="ambientacao">Ambientação (Azul Claro)</option>
+                <option value="abertura">Abertura / Exposição (Azul Claro)</option>
+                <option value="aviso">Aviso (Azul Claro)</option>
+                <option value="batismo">Batismo</option>
+                <option value="video">Vídeo</option>
               </select>
             </div>
           </div>
@@ -629,31 +640,31 @@
             <div><label>BPM / Batida</label><input id="ed-bpm" placeholder="Ex: 72 BPM • 4/4" /></div>
           </div>
 
-          <label>📖 Referência Bíblica (NVI)</label>
+          <label>Referência Bíblica (NVI)</label>
           <input id="ed-esc-ref" placeholder="Ex: Salmo 96:1-2" />
 
           <!-- DOIS CAMPOS COLORIDOS: AZUL (MÍDIA) E VERDE (ESTUDO) -->
           <div class="grid-2" style="margin-bottom:8px;">
-            <div style="border-left:4px solid var(--sky); padding:8px 10px 2px 10px; background:rgba(43,180,224,0.1); border-radius:8px;">
-              <label style="color:var(--sky); font-weight:700;">🎬 Link para Mídia do Culto</label>
-              <input id="ed-link" placeholder="https://... (vídeo, slides, arte)" style="border-color:rgba(43,180,224,0.55);" />
+            <div style="border-left:3px solid var(--sky); padding:8px 10px 2px 10px; background:rgba(40,133,168,0.1); border-radius:4px;">
+              <label style="color:#67b9d8;">🎬 Link para Mídia do Culto</label>
+              <input id="ed-link" placeholder="https://... (vídeo, slides, arte)" style="border-color:rgba(40,133,168,0.55);" />
             </div>
-            <div style="border-left:4px solid var(--green); padding:8px 10px 2px 10px; background:rgba(122,193,67,0.1); border-radius:8px;">
-              <label style="color:var(--green); font-weight:700;">🎧 Link para Estudo (Músicos/Cantores)</label>
-              <input id="ed-study-link" placeholder="https://... (YouTube, MP3, Spotify)" style="border-color:rgba(122,193,67,0.55);" />
+            <div style="border-left:3px solid var(--green); padding:8px 10px 2px 10px; background:rgba(97,150,56,0.1); border-radius:4px;">
+              <label style="color:#8ec960;">🎧 Link para Estudo (Músicos/Cantores)</label>
+              <input id="ed-study-link" placeholder="https://... (YouTube, MP3, Spotify)" style="border-color:rgba(97,150,56,0.55);" />
             </div>
           </div>
 
           <label>Texto / Resumo da Escritura (NVI)</label>
           <input id="ed-esc-txt" placeholder="1 a 2 versículos NVI ou resumo..." />
 
-          <!-- ÁREA DE APROFUNDAMENTO (APARECE NA PÁGINA DIREITA DO ESTUDO) -->
-          <div style="border-left:4px solid var(--yellow); padding:8px 10px 2px 10px; background:rgba(242,203,87,0.08); border-radius:8px; margin-bottom:10px;">
-            <label style="color:var(--yellow); font-weight:700;">📖 Aprofundamento / Direção / Ministração (aparece na janela de estudo)</label>
-            <textarea id="ed-study-notes" style="min-height:90px; border-color:rgba(242,203,87,0.45);" placeholder="Ex: Dinâmica suave no início, crescer no refrão 2. Ministração focada na fidelidade de Deus (Salmo 16)..."></textarea>
+          <!-- ÁREA DE APROFUNDAMENTO -->
+          <div style="border-left:3px solid var(--yellow); padding:8px 10px 2px 10px; background:rgba(200,159,60,0.08); border-radius:4px; margin-bottom:10px;">
+            <label style="color:var(--yellow);">Aprofundamento / Direção / Ministração (janela de estudo)</label>
+            <textarea id="ed-study-notes" style="min-height:90px; border-color:rgba(200,159,60,0.45);" placeholder="Ex: Dinâmica suave no início, crescer no refrão 2. Ministração focada na fidelidade de Deus..."></textarea>
           </div>
 
-          <label>🎬 Instrução para a Mídia</label>
+          <label>Instrução para a Mídia</label>
           <div id="media-presets-chips" class="chip-row"></div>
           <input id="ed-media" placeholder="Ex: Projetar letra sem cifras" />
           <div class="flex" style="margin-bottom:10px;">
@@ -678,28 +689,23 @@
         <div class="card">
           <div class="flex between" style="margin-bottom:12px;">
             <div>
-              <h3>📊 Relatório de Tempo do Culto</h3>
-              <p id="rep-status-text" style="font-size:0.85rem; color:var(--muted); margin-top:2px;">Clique em "▶️ Iniciar Culto" no topo para começar a medir.</p>
+              <h3 style="font-family:Georgia,serif;">Relatório de Tempo do Culto</h3>
+              <p id="rep-status-text" style="font-size:0.84rem; color:var(--muted); margin-top:2px;">Clique em "Iniciar Culto" no topo para começar a medir.</p>
             </div>
             <div class="flex">
-              <button class="btn btn-sky btn-sm" onclick="copyReportText()">📋 Copiar Relatório</button>
+              <button class="btn btn-sky btn-sm" onclick="copyReportText()">Copiar Relatório</button>
               <button id="btn-reset-report" class="btn btn-ghost btn-sm hidden" onclick="resetServiceReport()">↺ Zerar Medições</button>
             </div>
           </div>
 
           <div class="grid-4" style="margin-bottom:14px;">
-            <div class="stat-box"><div class="status-sync">INÍCIO REAL</div><div id="rep-start" class="stat-val" style="color:var(--green);">—</div></div>
-            <div class="stat-box"><div class="status-sync">FIM REAL</div><div id="rep-end" class="stat-val" style="color:var(--sky);">—</div></div>
+            <div class="stat-box"><div class="status-sync">INÍCIO REAL</div><div id="rep-start" class="stat-val" style="color:#8ec960;">—</div></div>
+            <div class="stat-box"><div class="status-sync">FIM REAL</div><div id="rep-end" class="stat-val" style="color:#67b9d8;">—</div></div>
             <div class="stat-box"><div class="status-sync">TEMPO TOTAL REAL</div><div id="rep-total-real" class="stat-val">00:00</div></div>
             <div class="stat-box"><div class="status-sync">SALDO VS PLANEJADO</div><div id="rep-total-diff" class="stat-val">0 min</div></div>
           </div>
 
-          <h4 style="margin-bottom:8px; font-size:0.95rem;">Distribuição por Categoria</h4>
-          <div id="rep-categories"></div>
-        </div>
-
-        <div class="card">
-          <h4 style="margin-bottom:6px;">Comparativo Bloco a Bloco (Planejado x Real)</h4>
+          <h4 style="margin-bottom:8px; font-size:0.9rem;">Comparativo Bloco a Bloco (Planejado x Real)</h4>
           <div style="overflow-x:auto;">
             <table class="rep-table">
               <thead><tr><th>Bloco</th><th>Planejado</th><th>Tempo Real</th><th>Diferença</th></tr></thead>
@@ -712,25 +718,25 @@
       <!-- ABA 4: BIBLIOTECA -->
       <section id="tab-biblioteca" class="hidden">
         <div class="card">
-          <h3>🔎 Buscar na Biblioteca & Cifra Club</h3>
-          <p style="font-size:0.85rem; color:var(--muted); margin:4px 0 10px;">Busque por número, nome, trecho ou referência bíblica. As alterações de categoria e exclusões ficam salvas na nuvem.</p>
+          <h3 style="font-family:Georgia,serif;">Buscar na Biblioteca & Cifra Club</h3>
+          <p style="font-size:0.84rem; color:var(--muted); margin:4px 0 10px;">Busque por número, nome, trecho ou referência bíblica.</p>
           <div class="flex" style="margin-bottom:10px;">
-            <input id="bib-search-q" oninput="renderBiblioteca()" placeholder="Buscar na Biblioteca (ex: Aclame, 202, Salmo 96)..." style="margin:0; flex:1;" />
-            <button class="btn btn-primary" onclick="searchWebChord()">🌐 Cifra Club</button>
+            <input id="bib-search-q" oninput="renderBiblioteca()" placeholder="Buscar na Biblioteca..." style="margin:0; flex:1;" />
+            <button class="btn btn-primary" onclick="searchWebChord()">Cifra Club</button>
           </div>
           <div class="chip-row" id="bib-filters">
             <span class="chip active" onclick="setBibFilter('todas', this)">Todas</span>
-            <span class="chip" onclick="setBibFilter('louvor', this)">🙌 Louvor</span>
-            <span class="chip" onclick="setBibFilter('encorajamento', this)">📣 Encorajamento</span>
-            <span class="chip" onclick="setBibFilter('ensino', this)">📖 Ensino</span>
-            <span class="chip" onclick="setBibFilter('ceia', this)">🍞 Ceia</span>
-            <span class="chip" onclick="setBibFilter('oferta', this)">💰 Oferta</span>
+            <span class="chip" onclick="setBibFilter('louvor', this)">Louvor</span>
+            <span class="chip" onclick="setBibFilter('encorajamento', this)">Encorajamento</span>
+            <span class="chip" onclick="setBibFilter('ensino', this)">Ensino</span>
+            <span class="chip" onclick="setBibFilter('ceia', this)">Ceia</span>
+            <span class="chip" onclick="setBibFilter('oferta', this)">Oferta</span>
           </div>
         </div>
 
         <div class="card">
           <div class="flex between" style="margin-bottom:10px;">
-            <h3>📚 Músicas da Biblioteca</h3>
+            <h3 style="font-family:Georgia,serif;">Músicas da Biblioteca</h3>
             <span id="bib-count" class="status-sync">0 itens</span>
           </div>
           <div id="library-list"></div>
@@ -740,29 +746,29 @@
       <!-- ABA 5: HORÁRIO -->
       <section id="tab-config" class="hidden">
         <div class="card">
-          <h3 style="margin-bottom:12px;">Configuração do Relógio</h3>
+          <h3 style="font-family:Georgia,serif; margin-bottom:12px;">Configuração do Relógio</h3>
           <div class="grid-2">
             <div><label>Início do Culto</label><input id="cfg-start" type="time" value="17:00" /></div>
             <div><label>Término Planejado</label><input id="cfg-end" type="time" value="19:10" /></div>
           </div>
           <div class="flex" style="margin-top:8px;">
             <button class="btn btn-primary" onclick="saveSchedule()">Salvar Horário</button>
-            <button class="btn btn-green" onclick="startServiceNow()">▶️ Iniciar Agora</button>
-            <button class="btn btn-red" onclick="endServiceNow()">⏹️ Fim de Culto</button>
+            <button class="btn btn-green" onclick="startServiceNow()">Iniciar Agora</button>
+            <button class="btn btn-red" onclick="endServiceNow()">Encerrar Culto</button>
           </div>
         </div>
       </section>
     </main>
 
-    <!-- BARRA DE NAVEGAÇÃO (EXCLUSIVA DO MINISTRO) -->
+    <!-- BARRA DE NAVEGAÇÃO (MINISTRO) -->
     <footer id="leader-footer" class="footer-nav hidden">
-      <button class="btn btn-ghost btn-lg" onclick="moveSlide(-1)">⬅️ Anterior</button>
-      <span id="slide-counter" style="font-weight:700; font-size:1rem;">1 / 1</span>
-      <button id="btn-next" class="btn btn-primary btn-lg" onclick="moveSlide(1)">Próximo ➡️</button>
+      <button class="btn btn-ghost btn-lg" onclick="moveSlide(-1)">← Anterior</button>
+      <span id="slide-counter" style="font-weight:700; font-size:0.95rem;">1 / 1</span>
+      <button id="btn-next" class="btn btn-primary btn-lg" onclick="moveSlide(1)">Próximo →</button>
     </footer>
   </div>
 
-  <!-- ARQUIVO EXTERNO DA BIBLIOTECA DE CIFRAS -->
+  <!-- BIBLIOTECA EXTERNA DE CIFRAS -->
   <script src="./cifras.js" charset="UTF-8"></script>
 
   <!-- FIREBASE SDK -->
@@ -857,11 +863,10 @@
 
     let equiparPosts = [], catOverrides = {}, hiddenSongs = {};
     let bibFilter = "todas", currentRole = null, fontSize = 20, editingIndex = null;
-    let lastAlertKey = null, lastAppliedStanzaKey = null, lastAppliedMidiaStanzaKey = null;
     let autoScrollSpeed = 0.5, isSyncingScroll = false;
 
     onValue(stateRef, (snap) => {
-      document.getElementById("sync-status").textContent = "🟢 Online";
+      document.getElementById("sync-status").textContent = "Online";
       if (snap.exists()) {
         appState = { ...appState, ...snap.val() };
         if (!appState.items || !appState.items.length) appState.items = DEFAULT_ITEMS;
@@ -873,7 +878,7 @@
         if (!appState.sermonTimer) appState.sermonTimer = { running: false, endMs: null, remainingSec: null };
       } else set(stateRef, appState);
       renderAll();
-    }, () => { document.getElementById("sync-status").textContent = "🔴 Offline (local)"; });
+    }, () => { document.getElementById("sync-status").textContent = "Offline"; });
 
     onValue(equiparRef, (snap) => {
       const val = snap.exists() ? snap.val() : {};
@@ -921,14 +926,14 @@
       return durs;
     }
 
-    // === EQUIPAR (PUBLICAÇÕES DE TEXTO / ÁUDIO + COMENTÁRIOS) ===
+    // === EQUIPAR ===
     function renderEquiparMedia(url) {
       if (!url) return "";
       const clean = url.trim().startsWith("http") ? url.trim() : "https://" + url.trim();
       const yt = getYoutubeEmbed(clean);
-      if (yt) return `<iframe width="100%" height="220" src="${yt}" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen style="border-radius:10px; margin:8px 0;"></iframe>`;
+      if (yt) return `<iframe width="100%" height="220" src="${yt}" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen style="border-radius:4px; margin:8px 0;"></iframe>`;
       if (/\.(mp3|wav|ogg|m4a)(\?|$)/i.test(clean)) return `<audio controls style="width:100%; margin:8px 0;" src="${escapeHtml(clean)}"></audio>`;
-      return `<div style="margin:8px 0;"><a class="btn btn-yellow btn-sm" href="${escapeHtml(clean)}" target="_blank" rel="noopener">🎧 Ouvir / Abrir Áudio ou Vídeo</a></div>`;
+      return `<div style="margin:8px 0;"><a class="btn btn-yellow btn-sm" href="${escapeHtml(clean)}" target="_blank" rel="noopener">Ouvir / Abrir Áudio ou Vídeo</a></div>`;
     }
 
     window.addEquiparPost = () => {
@@ -980,21 +985,21 @@
       listEl.innerHTML = equiparPosts.map(p => {
         const commentsList = Object.values(p.comments || {}).sort((a, b) => (a.id || 0) - (b.id || 0));
         const commentsHtml = commentsList.length
-          ? commentsList.map(c => `<div class="equipar-comment-item"><div class="flex between"><strong style="color:var(--yellow);">${escapeHtml(c.author)}</strong><span class="status-sync">${escapeHtml(c.date || "")}</span></div><div style="margin-top:3px; color:#e6eef0;">${escapeHtml(c.text)}</div></div>`).join("")
-          : `<div class="status-sync" style="margin-bottom:8px;">Nenhum comentário ainda. Seja o primeiro!</div>`;
+          ? commentsList.map(c => `<div class="equipar-comment-item"><div class="flex between"><strong style="color:var(--yellow);">${escapeHtml(c.author)}</strong><span class="status-sync">${escapeHtml(c.date || "")}</span></div><div style="margin-top:3px; color:#dde3e6;">${escapeHtml(c.text)}</div></div>`).join("")
+          : `<div class="status-sync" style="margin-bottom:8px;">Nenhum comentário ainda. Seja o primeiro.</div>`;
         return `
           <div class="equipar-post">
             <div class="flex between" style="margin-bottom:6px;">
               <div>
-                <h3 style="color:var(--yellow); font-size:1.2rem;">${escapeHtml(p.title)}</h3>
+                <h3 style="font-family:Georgia,serif; color:var(--yellow); font-size:1.18rem;">${escapeHtml(p.title)}</h3>
                 <div class="status-sync">${escapeHtml(p.author || "Ministro")} • ${escapeHtml(p.date || "")}</div>
               </div>
-              ${currentRole === "lider" ? `<button class="btn btn-red btn-sm" onclick="deleteEquiparPost(${p.id})">🗑️</button>` : ""}
+              ${currentRole === "lider" ? `<button class="btn btn-red btn-sm" onclick="deleteEquiparPost(${p.id})">Excluir</button>` : ""}
             </div>
             ${renderEquiparMedia(p.audioUrl)}
             ${p.text ? `<div class="equipar-body">${escapeHtml(p.text)}</div>` : ""}
             <div class="equipar-comments">
-              <strong style="font-size:0.85rem; color:var(--muted); display:block; margin-bottom:8px;">💬 Comentários (${commentsList.length})</strong>
+              <strong style="font-size:0.8rem; color:var(--muted); display:block; margin-bottom:8px; text-transform:uppercase;">Comentários (${commentsList.length})</strong>
               ${commentsHtml}
               <div class="grid-3" style="margin-top:10px;">
                 <input id="eq-c-name-${p.id}" placeholder="Seu nome" value="${escapeHtml(defaultName)}" style="margin:0;" />
@@ -1107,17 +1112,6 @@
       }
     };
 
-    function playGentleBeep() {
-      try {
-        const ctx = new (window.AudioContext || window.webkitAudioContext)();
-        const osc = ctx.createOscillator(), gain = ctx.createGain();
-        osc.type = "sine"; osc.frequency.setValueAtTime(660, ctx.currentTime);
-        gain.gain.setValueAtTime(0.08, ctx.currentTime);
-        osc.connect(gain); gain.connect(ctx.destination);
-        osc.start(); osc.stop(ctx.currentTime + 0.18);
-      } catch (e) {}
-    }
-
     // === BIBLIOTECA ===
     function getAllLibrarySongs() {
       const fromFile = (window.BIBLIOTECA_CIFRAS || []).map((it, idx) => ({ ...it, _source: "file", _id: it.id || ("file_" + idx) }));
@@ -1154,7 +1148,7 @@
         studyNotes: song.studyNotes || "", escrituraRef: song.escrituraRef || "",
         escrituraTexto: song.escrituraTexto || "", content: song.content || ""
       }] });
-      alert(`✅ "${song.title}" adicionada à Ordem do Culto!`);
+      alert(`"${song.title}" adicionada à Ordem do Culto.`);
     };
     window.deleteSongFromBib = (songId, title, source) => {
       if (currentRole !== "lider" || !confirm(`Apagar "${title}" da Biblioteca?`)) return;
@@ -1174,7 +1168,7 @@
       document.getElementById("library-list").innerHTML = filtered.length ? filtered.map(s => {
         const { categoria, subcategoria } = getSongCategory(s);
         const safeId = String(s._id).replace(/'/g, "\\'"), safeTitle = (s.title||"").replace(/'/g, "\\'");
-        return `<div class="lib-card"><div class="flex between" style="margin-bottom:6px;"><div><strong>${s.title}</strong><div class="status-sync">${s.key ? "Tom " + s.key + " • " : ""}${s.dur || 5} min</div></div><div class="flex"><button class="btn btn-green btn-sm" onclick="useSongFromBib('${safeId}')">+ Usar no Culto</button><button class="btn btn-red btn-sm" onclick="deleteSongFromBib('${safeId}', '${safeTitle}', '${s._source}')">🗑️</button></div></div><div class="flex" style="margin-top:8px;"><span class="status-sync">Cat:</span><select class="cat-select" onchange="updateSongCategory('${safeId}','categoria',this.value)"><option value="louvor" ${categoria==="louvor"?"selected":""}>🙌 Louvor</option><option value="encorajamento" ${categoria==="encorajamento"?"selected":""}>📣 Encorajamento</option><option value="ensino" ${categoria==="ensino"?"selected":""}>📖 Ensino</option></select><select class="cat-select" onchange="updateSongCategory('${safeId}','subcategoria',this.value)"><option value="" ${subcategoria===""?"selected":""}>—</option><option value="ceia" ${subcategoria==="ceia"?"selected":""}>🍞 Ceia</option><option value="oferta" ${subcategoria==="oferta"?"selected":""}>💰 Oferta</option></select></div></div>`;
+        return `<div class="lib-card"><div class="flex between" style="margin-bottom:6px;"><div><strong>${escapeHtml(s.title)}</strong><div class="status-sync">${s.key ? "Tom " + s.key + " • " : ""}${s.dur || 5} min</div></div><div class="flex"><button class="btn btn-green btn-sm" onclick="useSongFromBib('${safeId}')">+ Usar no Culto</button><button class="btn btn-red btn-sm" onclick="deleteSongFromBib('${safeId}', '${safeTitle}', '${s._source}')">Excluir</button></div></div><div class="flex" style="margin-top:8px;"><span class="status-sync">Cat:</span><select class="cat-select" onchange="updateSongCategory('${safeId}','categoria',this.value)"><option value="louvor" ${categoria==="louvor"?"selected":""}>Louvor</option><option value="encorajamento" ${categoria==="encorajamento"?"selected":""}>Encorajamento</option><option value="ensino" ${categoria==="ensino"?"selected":""}>Ensino</option></select><select class="cat-select" onchange="updateSongCategory('${safeId}','subcategoria',this.value)"><option value="" ${subcategoria===""?"selected":""}>—</option><option value="ceia" ${subcategoria==="ceia"?"selected":""}>Ceia</option><option value="oferta" ${subcategoria==="oferta"?"selected":""}>Oferta</option></select></div></div>`;
       }).join("") : `<div class="status-sync">Nenhuma música encontrada.</div>`;
     };
     window.searchWebChord = () => {
@@ -1198,7 +1192,7 @@
         }));
         stopAutoScroll(); stopMetronome();
         pushState({ items: cleanItems, currentIndex: 0, transpose: 0, highlightedStanza: null });
-        alert(`✅ Repertório atualizado com ${cleanItems.length} blocos!`);
+        alert(`Repertório atualizado com ${cleanItems.length} blocos.`);
       } catch (e) { alert("Erro ao ler o JSON."); }
     };
 
@@ -1311,7 +1305,7 @@
       if (!text) return;
       const now = new Date();
       pushState({ requests: [{ id: Date.now(), text, time: String(now.getHours()).padStart(2,"0")+":"+String(now.getMinutes()).padStart(2,"0"), status: "pendente" }, ...(appState.requests || [])] });
-      input.value = ""; alert("Solicitação enviada ao Ministro!");
+      input.value = ""; alert("Solicitação enviada ao Ministro.");
     };
     window.resolveRequest = (id, status) => pushState({ requests: (appState.requests || []).map(r => r.id === id ? { ...r, status } : r) });
 
@@ -1357,7 +1351,7 @@
         const isHit = (idPrefix === "stanza-" || idPrefix === "midia-stanza-") && activeIdx === i;
         const cls = `stanza${isLeader ? " clickable" : ""}${isHit ? " highlighted" : ""}`;
         const onClick = isLeader ? `onclick="toggleStanzaHighlight(${i})"` : "";
-        const badge = isHit ? `<div class="stanza-badge">↩️ VOLTAR AQUI</div><br/>` : "";
+        const badge = isHit ? `<div class="stanza-badge">VOLTAR AQUI</div><br/>` : "";
         if (stripMode) return `<div id="${idPrefix}${i}" class="${cls}" ${onClick}>${badge}${escapeHtml(block)}</div>`;
         const lines = block.split("\n").map(l => {
           const safe = escapeHtml(l);
@@ -1422,19 +1416,19 @@
     }
     window.copyReportText = () => {
       const items = appState.items || [], durs = { ...(appState.actualDurations || {}) };
-      const lines = [`📊 *RELATÓRIO DE TEMPO DO CULTO*`];
+      const lines = [`RELATÓRIO DE TEMPO DO CULTO`];
       items.forEach((it, i) => { const r = Number(durs[String(it.id)]) || 0; lines.push(`${i+1}. ${it.title} — Plan: ${it.dur}m | Real: ${r ? fmtDurationSec(r) : "—"}`); });
       window.copyText(lines.join("\n"));
     };
 
     function renderLinkItemsHtml(links, allowDelete, showMomentTag) {
-      return links.map(lk => `<div class="link-row"><div style="flex:1;"><strong>🔗 ${escapeHtml(lk.label)}</strong>${showMomentTag && lk.itemTitle ? ` <span class="badge" style="background:var(--card-2); color:var(--sky);">${escapeHtml(lk.itemTitle)}</span>` : ""}</div><div class="flex"><a class="btn btn-sky btn-sm" href="${escapeHtml(lk.url)}" target="_blank" rel="noopener">Abrir</a>${allowDelete && !lk.inline ? `<button class="btn btn-red btn-sm" onclick="removeSharedLink(${lk.id})">🗑️</button>` : ""}</div></div>`).join("");
+      return links.map(lk => `<div class="link-row"><div style="flex:1;"><strong>${escapeHtml(lk.label)}</strong>${showMomentTag && lk.itemTitle ? ` <span class="badge" style="background:var(--card-2); color:#67b9d8;">${escapeHtml(lk.itemTitle)}</span>` : ""}</div><div class="flex"><a class="btn btn-sky btn-sm" href="${escapeHtml(lk.url)}" target="_blank" rel="noopener">Abrir</a>${allowDelete && !lk.inline ? `<button class="btn btn-red btn-sm" onclick="removeSharedLink(${lk.id})">Excluir</button>` : ""}</div></div>`).join("");
     }
     function populateItemSelect(selectId, items) {
       const el = document.getElementById(selectId);
       if (!el) return;
       const prev = el.value;
-      el.innerHTML = `<option value="">📌 Geral</option>` + items.map((it, i) => `<option value="${it.id}">${i+1}. ${escapeHtml(it.title)}</option>`).join("");
+      el.innerHTML = `<option value="">Geral</option>` + items.map((it, i) => `<option value="${it.id}">${i+1}. ${escapeHtml(it.title)}</option>`).join("");
       if (prev) el.value = prev;
     }
 
@@ -1455,9 +1449,9 @@
 
       const roleAlertBox = document.getElementById("next-role-alert");
       if (currentRole === "pastor" && next && next.type === "pregacao") {
-        roleAlertBox.className = "alert-next"; roleAlertBox.innerHTML = `🔔 PREPARE-SE: <strong>${escapeHtml(next.title)}</strong> é o próximo momento!`;
+        roleAlertBox.className = "alert-next"; roleAlertBox.innerHTML = `PREPARE-SE: <strong>${escapeHtml(next.title)}</strong> é o próximo momento.`;
       } else if (currentRole === "midia" && next) {
-        roleAlertBox.className = "alert-next midia"; roleAlertBox.innerHTML = `🔔 PRÓXIMO: <strong>${escapeHtml(next.title)}</strong> — ${escapeHtml(getDefaultMediaCue(next))}`;
+        roleAlertBox.className = "alert-next midia"; roleAlertBox.innerHTML = `PRÓXIMO: <strong>${escapeHtml(next.title)}</strong> — ${escapeHtml(getDefaultMediaCue(next))}`;
       } else roleAlertBox.className = "hidden";
 
       document.getElementById("btn-pastor-edit").classList.toggle("hidden", !(currentRole === "pastor" && items.some(it => it.type === "pregacao")));
@@ -1469,25 +1463,25 @@
 
       const pending = (appState.requests || []).filter(r => r.status === "pendente");
       document.getElementById("minister-requests-box").innerHTML = (currentRole === "lider" && pending.length)
-        ? pending.map(r => `<div class="alert-card flex between"><div><strong style="color:var(--yellow);">📩 Pedido (${r.time}):</strong> ${escapeHtml(r.text)}</div><div class="flex"><button class="btn btn-green btn-sm" onclick="resolveRequest(${r.id},'aprovada')">✔️ Atender</button><button class="btn btn-ghost btn-sm" onclick="resolveRequest(${r.id},'recusada')">✖️</button></div></div>`).join("") : "";
+        ? pending.map(r => `<div class="alert-card flex between"><div><strong style="color:var(--yellow);">Pedido (${r.time}):</strong> ${escapeHtml(r.text)}</div><div class="flex"><button class="btn btn-green btn-sm" onclick="resolveRequest(${r.id},'aprovada')">Atender</button><button class="btn btn-ghost btn-sm" onclick="resolveRequest(${r.id},'recusada')">Recusar</button></div></div>`).join("") : "";
 
       if (cur) {
         document.getElementById("slide-type-badge").textContent = typeNames[cur.type] || cur.type.toUpperCase();
         document.getElementById("slide-title").textContent = cur.title;
         document.getElementById("slide-counter").textContent = `${idx + 1} / ${items.length}`;
         const metaParts = [];
-        if (cur.dur) metaParts.push(`⏱️ <strong>${cur.dur} min</strong>`);
+        if (cur.dur) metaParts.push(`<strong>${cur.dur} min</strong>`);
         if (cur.key && (currentRole === "lider" || currentRole === "musico")) {
           const shownKey = shiftNote(cur.key, appState.transpose || 0);
-          metaParts.push(`🎵 Tom: <strong>${shownKey}</strong>`);
+          metaParts.push(`Tom: <strong>${shownKey}</strong>`);
           document.getElementById("current-key").textContent = shownKey;
         }
-        if (cur.bpm && (currentRole === "lider" || currentRole === "musico")) metaParts.push(`🥁 <strong>${cur.bpm}</strong>`);
+        if (cur.bpm && (currentRole === "lider" || currentRole === "musico")) metaParts.push(`<strong>${cur.bpm}</strong>`);
         document.getElementById("slide-meta").innerHTML = metaParts.join(" • ");
 
         const scEl = document.getElementById("slide-scripture");
         scEl.classList.toggle("hidden", !(cur.escrituraRef || cur.escrituraTexto));
-        if (cur.escrituraRef || cur.escrituraTexto) scEl.innerHTML = `<strong>📖 ${escapeHtml(cur.escrituraRef || "Escritura")} (NVI):</strong> ${escapeHtml(cur.escrituraTexto || "")}`;
+        if (cur.escrituraRef || cur.escrituraTexto) scEl.innerHTML = `<strong>${escapeHtml(cur.escrituraRef || "Escritura")} (NVI):</strong> ${escapeHtml(cur.escrituraTexto || "")}`;
 
         const bodyEl = document.getElementById("slide-body");
         if (cur.type === "musica") {
@@ -1537,23 +1531,23 @@
 
       const delta = totalPlanned - budget;
       document.getElementById("time-summary-text").innerHTML = delta <= 0
-        ? `<span style="color:var(--green);">Total: ${totalPlanned} / ${budget} min (${Math.abs(delta)} min de folga)</span>`
-        : `<span style="color:var(--red);">Total: ${totalPlanned} / ${budget} min (+${delta} min acima!)</span>`;
+        ? `<span style="color:#8ec960;">Total: ${totalPlanned} / ${budget} min (${Math.abs(delta)} min de folga)</span>`
+        : `<span style="color:#e27870;">Total: ${totalPlanned} / ${budget} min (+${delta} min acima)</span>`;
 
       document.getElementById("items-list").innerHTML = items.map((it, i) => `
         <div class="item-row ${getBlockColorClass(it)} ${i === idx ? "current" : ""}">
           <div style="cursor:pointer; flex:1;" onclick="jumpTo(${i})">
             <strong>${i+1}. ${escapeHtml(it.title)}</strong>
-            ${(it.link || (appState.sharedLinks||[]).some(l => String(l.itemId)===String(it.id))) ? `<span class="badge" style="background:rgba(43,180,224,.18); color:var(--sky); border:1px solid rgba(43,180,224,.45);">🎬 Mídia</span>` : ""}
-            ${it.studyLink ? `<span class="badge" style="background:rgba(122,193,67,.18); color:var(--green); border:1px solid rgba(122,193,67,.45);">🎧 Estudo</span>` : ""}
-            ${it.studyNotes ? `<span class="badge" style="background:rgba(242,203,87,.18); color:var(--yellow); border:1px solid rgba(242,203,87,.45);">📖 Aprof.</span>` : ""}
+            ${(it.link || (appState.sharedLinks||[]).some(l => String(l.itemId)===String(it.id))) ? `<span class="badge" style="background:rgba(40,133,168,.18); color:#67b9d8; border:1px solid var(--sky);">Mídia</span>` : ""}
+            ${it.studyLink ? `<span class="badge" style="background:rgba(97,150,56,.18); color:#8ec960; border:1px solid var(--green);">Estudo</span>` : ""}
+            ${it.studyNotes ? `<span class="badge" style="background:rgba(200,159,60,.18); color:var(--yellow); border:1px solid var(--yellow);">Aprof.</span>` : ""}
             <br/><span class="status-sync">${it.type} • ${it.dur} min ${it.key ? "• Tom " + it.key : ""} ${it.bpm ? "• " + it.bpm : ""}</span>
           </div>
           <div class="flex">
-            <button class="btn btn-ghost btn-sm" ${i===0?"disabled":""} onclick="moveItemOrder(${i},-1)">⬆️</button>
-            <button class="btn btn-ghost btn-sm" ${i===items.length-1?"disabled":""} onclick="moveItemOrder(${i},1)">⬇️</button>
-            <button class="btn btn-ghost btn-sm" onclick="editItem(${i})">✏️</button>
-            <button class="btn btn-red btn-sm" onclick="removeItem(${i})">🗑️</button>
+            <button class="btn btn-ghost btn-sm" ${i===0?"disabled":""} onclick="moveItemOrder(${i},-1)">↑</button>
+            <button class="btn btn-ghost btn-sm" ${i===items.length-1?"disabled":""} onclick="moveItemOrder(${i},1)">↓</button>
+            <button class="btn btn-ghost btn-sm" onclick="editItem(${i})">Editar</button>
+            <button class="btn btn-red btn-sm" onclick="removeItem(${i})">Excluir</button>
           </div>
         </div>`).join("");
 
@@ -1635,14 +1629,14 @@
         media: document.getElementById("ed-media").value.trim(),
         content: document.getElementById("ed-content").value
       }] });
-      alert("Salvo na Biblioteca!");
+      alert("Salvo na Biblioteca.");
     };
     window.removeItem = (i) => {
       if (currentRole !== "lider" || !confirm("Remover este item?")) return;
       const items = appState.items.filter((_, idx) => idx !== i);
       pushState({ items, currentIndex: Math.min(appState.currentIndex, Math.max(0, items.length - 1)) });
     };
-    window.saveSchedule = () => { if (currentRole === "lider") { pushState({ startTime: document.getElementById("cfg-start").value, endTime: document.getElementById("cfg-end").value }); alert("Horário atualizado!"); } };
+    window.saveSchedule = () => { if (currentRole === "lider") { pushState({ startTime: document.getElementById("cfg-start").value, endTime: document.getElementById("cfg-end").value }); alert("Horário atualizado."); } };
 
     // === ROLAGEM SINCRONIZADA ===
     let lastScrollSentAt = 0, scrollSendTimer = null;
@@ -1724,13 +1718,13 @@
       if (metroTimer) { clearInterval(metroTimer); metroTimer = null; }
       metroRunning = false; metroBeat = 0;
       const btn = document.getElementById("btn-metro-toggle");
-      if (btn) { btn.textContent = "▶️ Clique"; btn.className = "btn btn-green btn-sm"; }
+      if (btn) { btn.textContent = "Clique"; btn.className = "btn btn-green btn-sm"; }
     };
     window.toggleMetronome = () => {
       if (metroRunning) return stopMetronome();
       metroRunning = true; metroBeat = 0;
       const btn = document.getElementById("btn-metro-toggle");
-      if (btn) { btn.textContent = "⏹️ Parar"; btn.className = "btn btn-red btn-sm"; }
+      if (btn) { btn.textContent = "Parar"; btn.className = "btn btn-red btn-sm"; }
       fireMetroBeat(); metroTimer = setInterval(fireMetroBeat, Math.round(60000 / metroBpm));
     };
     window.changeMetroBpm = (d) => {
@@ -1738,7 +1732,7 @@
       document.getElementById("metronome-bpm-label").textContent = `${metroBpm} BPM`;
       if (metroRunning) { clearInterval(metroTimer); metroTimer = setInterval(fireMetroBeat, Math.round(60000 / metroBpm)); }
     };
-    window.toggleMetroSound = () => { metroSoundOn = !metroSoundOn; document.getElementById("btn-metro-sound").textContent = metroSoundOn ? "🔊" : "🔇"; };
+    window.toggleMetroSound = () => { metroSoundOn = !metroSoundOn; document.getElementById("btn-metro-sound").textContent = metroSoundOn ? "Som" : "Mudo"; };
     function syncMetronomeUI(curItem) {
       const box = document.getElementById("metronome-controls");
       const canSee = (currentRole === "musico" || currentRole === "lider") && curItem && curItem.type === "musica";
@@ -1747,7 +1741,7 @@
       if (!metroRunning) { metroBpm = parseBpmFromItem(curItem); document.getElementById("metronome-bpm-label").textContent = `${metroBpm} BPM`; }
     }
 
-    // === PRÉVIA DO CULTO / ESTUDO (DUAS JANELAS + METRÔNOMO + APROFUNDAMENTO) ===
+    // === PRÉVIA DO CULTO / ESTUDO ===
     let previaIndex = null, previaScrollTimer = null, previaScrollSpeed = 0.5, previaScrollRunning = false;
     let previaMetroRunning = false, previaMetroSoundOn = false, previaMetroBpm = 72, previaMetroBeat = 0, previaMetroTimer = null;
 
@@ -1779,7 +1773,7 @@
         <div class="item-row row-green ${previaIndex === i ? "current" : ""}" style="cursor:pointer;" onclick="openPreviaSong(${i})">
           <div>
             <strong>${escapeHtml(it.title)}</strong>
-            <div class="status-sync">${it.key ? "Tom " + it.key + " • " : ""}${it.bpm ? it.bpm + " • " : ""}${it.dur || 5} min ${getPreviaAudioUrl(it) ? "• 🎧 Áudio" : ""} ${it.studyNotes ? "• 📖 Aprofundamento" : ""}</div>
+            <div class="status-sync">${it.key ? "Tom " + it.key + " • " : ""}${it.bpm ? it.bpm + " • " : ""}${it.dur || 5} min ${getPreviaAudioUrl(it) ? "• Áudio" : ""} ${it.studyNotes ? "• Aprofundamento" : ""}</div>
           </div>
           <button class="btn btn-green btn-sm">Abrir Estudo</button>
         </div>`).join("");
@@ -1801,10 +1795,10 @@
       const mediaUrl = getPreviaAudioUrl(it);
       const isCantor = currentRole === "cantor";
       const metaParts = [];
-      if (it.dur) metaParts.push(`⏱️ <strong>${it.dur} min</strong>`);
-      if (it.key && !isCantor) metaParts.push(`🎵 Tom: <strong style="color:var(--chord);">${it.key}</strong>`);
+      if (it.dur) metaParts.push(`<strong>${it.dur} min</strong>`);
+      if (it.key && !isCantor) metaParts.push(`Tom: <strong style="color:var(--chord);">${it.key}</strong>`);
       if (mediaUrl) {
-        metaParts.push(`<button class="btn btn-green btn-sm" onclick="togglePreviaMedia()">🎧 Ouvir / Vídeo (Estudo)</button>`);
+        metaParts.push(`<button class="btn btn-green btn-sm" onclick="togglePreviaMedia()">Ouvir / Vídeo</button>`);
         metaParts.push(`<a class="btn btn-ghost btn-sm" href="${escapeHtml(mediaUrl)}" target="_blank" rel="noopener">Abrir link</a>`);
       }
       document.getElementById("previa-meta").innerHTML = metaParts.join(" • ");
@@ -1817,11 +1811,10 @@
       bodyEl.style.fontSize = Math.max(15, fontSize) + "px";
       bodyEl.innerHTML = renderMusicStanzas(it.content || "", isCantor, 0, false, "previa-stanza-");
 
-      // PÁGINA DIREITA: ESCRITURA + APROFUNDAMENTO
       const scBox = document.getElementById("previa-scripture");
       const hasSc = !!(it.escrituraRef || it.escrituraTexto);
       scBox.classList.toggle("hidden", !hasSc);
-      if (hasSc) scBox.innerHTML = `<strong>📖 ${escapeHtml(it.escrituraRef || "Escritura")} (NVI):</strong> ${escapeHtml(it.escrituraTexto || "")}`;
+      if (hasSc) scBox.innerHTML = `<strong>${escapeHtml(it.escrituraRef || "Escritura")} (NVI):</strong> ${escapeHtml(it.escrituraTexto || "")}`;
       document.getElementById("previa-study-notes").textContent = (it.studyNotes && it.studyNotes.trim())
         ? it.studyNotes.trim()
         : "O Ministro ainda não adicionou direção ou ministração para esta música.";
@@ -1834,7 +1827,7 @@
       if (!url) return;
       if (!box.classList.contains("hidden")) { box.classList.add("hidden"); box.innerHTML = ""; return; }
       const yt = getYoutubeEmbed(url);
-      if (yt) box.innerHTML = `<iframe width="100%" height="220" src="${yt}" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen style="border-radius:10px;"></iframe>`;
+      if (yt) box.innerHTML = `<iframe width="100%" height="220" src="${yt}" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen style="border-radius:4px;"></iframe>`;
       else if (/\.(mp3|wav|ogg|m4a)(\?|$)/i.test(url)) box.innerHTML = `<audio controls style="width:100%;" src="${escapeHtml(url)}"></audio>`;
       else { window.open(url, "_blank", "noopener"); return; }
       box.classList.remove("hidden");
@@ -1854,13 +1847,13 @@
       if (previaMetroTimer) { clearInterval(previaMetroTimer); previaMetroTimer = null; }
       previaMetroRunning = false; previaMetroBeat = 0;
       const btn = document.getElementById("btn-previa-metro-toggle");
-      if (btn) { btn.textContent = "▶️ Clique"; btn.className = "btn btn-green btn-sm"; }
+      if (btn) { btn.textContent = "Clique"; btn.className = "btn btn-green btn-sm"; }
     }
     window.togglePreviaMetronome = () => {
       if (previaMetroRunning) return stopPreviaMetronome();
       previaMetroRunning = true; previaMetroBeat = 0;
       const btn = document.getElementById("btn-previa-metro-toggle");
-      if (btn) { btn.textContent = "⏹️ Parar"; btn.className = "btn btn-red btn-sm"; }
+      if (btn) { btn.textContent = "Parar"; btn.className = "btn btn-red btn-sm"; }
       firePreviaMetroBeat(); previaMetroTimer = setInterval(firePreviaMetroBeat, Math.round(60000 / previaMetroBpm));
     };
     window.changePreviaMetroBpm = (d) => {
@@ -1870,20 +1863,20 @@
     };
     window.togglePreviaMetroSound = () => {
       previaMetroSoundOn = !previaMetroSoundOn;
-      document.getElementById("btn-previa-metro-sound").textContent = previaMetroSoundOn ? "🔊" : "🔇";
+      document.getElementById("btn-previa-metro-sound").textContent = previaMetroSoundOn ? "Som" : "Mudo";
     };
 
     function stopPreviaAutoScroll() {
       if (previaScrollTimer) { clearInterval(previaScrollTimer); previaScrollTimer = null; }
       previaScrollRunning = false;
       const btn = document.getElementById("btn-previa-scroll");
-      if (btn) { btn.textContent = "▶️ Rolar"; btn.className = "btn btn-green btn-sm"; }
+      if (btn) { btn.textContent = "Rolar"; btn.className = "btn btn-green btn-sm"; }
     }
     window.togglePreviaAutoScroll = () => {
       if (previaScrollRunning) return stopPreviaAutoScroll();
       previaScrollRunning = true;
       const btn = document.getElementById("btn-previa-scroll");
-      if (btn) { btn.textContent = "⏸️ Pausar"; btn.className = "btn btn-yellow btn-sm"; }
+      if (btn) { btn.textContent = "Pausar"; btn.className = "btn btn-yellow btn-sm"; }
       previaScrollTimer = setInterval(() => {
         const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
         if (maxScroll <= 10 || window.scrollY >= maxScroll - 2) return stopPreviaAutoScroll();
