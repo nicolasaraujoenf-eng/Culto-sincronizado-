@@ -73,7 +73,7 @@
     .sermon-timer-digits.over { color: var(--red); animation: pulse-text 1.2s infinite; }
     @keyframes pulse-text { 0%,100% { opacity: 1; } 50% { opacity: 0.45; } }
 
-    /* Slide Content & ALINHAMENTO 100% CRAVADO DE CIFRAS */
+    /* Slide Content & FOLHA A4 SEM ROLAGEM LATERAL */
     .slide-meta { color: var(--muted); font-size: 0.9rem; margin-bottom: 10px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
     .slide-meta strong { color: var(--text); }
     .content-view, .content-view * {
@@ -86,8 +86,10 @@
     }
     .content-view {
       width: 100%;
-      overflow-x: auto;
-      padding-bottom: 8px;
+      max-width: 794px; /* Largura exata de uma folha A4 */
+      margin: 0 auto;
+      overflow-x: hidden;
+      padding: 16px 20px;
     }
     .content-lyrics { white-space: pre-wrap; line-height: 1.5; font-family: system-ui, sans-serif; }
     .chord-line {
@@ -864,8 +866,13 @@
       bodyEl.style.fontSize = Math.max(16, fontSize) + "px";
     }
 
+    let resizeTimer = null;
     window.addEventListener("resize", () => {
-      fitChordsToScreen();
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        fitChordsToScreen();
+        renderAll();
+      }, 150);
     });
 
     window.logout = () => location.reload();
@@ -876,6 +883,7 @@
         bodyEl.style.fontSize = fontSize + "px";
         if (bodyEl.classList.contains("content-view")) {
           fitChordsToScreen();
+          renderAll();
         }
       }
       const midiaEl = document.getElementById("midia-now-lyrics");
@@ -1230,22 +1238,74 @@
     function transposeText(text, semi) { return !semi ? text : text.split("\n").map(line => !isChordLine(line) ? line : line.replace(/([A-G](?:#|b)?)/g, m => shiftNote(m, semi))).join("\n"); }
     function stripChords(text) { return (text || "").split("\n").filter(line => !isChordLine(line)).join("\n").replace(/\n{3,}/g, "\n\n").trim(); }
 
+    // === QUEBRA AUTOMÁTICA INTELIGENTE (MANTÉM ACORDE + SÍLABA NA FOLHA A4) ===
+    function wrapChordAndLyricPair(chordLine, lyricLine, maxCols) {
+      const len = Math.max(chordLine.length, lyricLine.length);
+      if (len <= maxCols) {
+        return [
+          `<span class="chord-line">${chordLine.replace(/</g, "&lt;").replace(/>/g, "&gt;")}</span>`,
+          lyricLine.replace(/</g, "&lt;").replace(/>/g, "&gt;")
+        ];
+      }
+
+      const out = [];
+      let pos = 0;
+      while (pos < len) {
+        let end = Math.min(pos + maxCols, len);
+        if (end < len) {
+          let cut = lyricLine.lastIndexOf(" ", end);
+          if (cut <= pos + Math.floor(maxCols * 0.4)) {
+            cut = chordLine.lastIndexOf(" ", end);
+          }
+          if (cut > pos + Math.floor(maxCols * 0.4)) {
+            end = cut;
+          }
+        }
+        const cPart = chordLine.slice(pos, end).trimEnd();
+        const lPart = lyricLine.slice(pos, end).trimEnd();
+        if (cPart) out.push(`<span class="chord-line">${cPart.replace(/</g, "&lt;").replace(/>/g, "&gt;")}</span>`);
+        if (lPart) out.push(lPart.replace(/</g, "&lt;").replace(/>/g, "&gt;"));
+        pos = end;
+        while (pos < len && chordLine[pos] === " " && lyricLine[pos] === " ") pos++;
+      }
+      return out;
+    }
+
     function renderMusicStanzas(rawText, stripMode, semi, isLeader, idPrefix = "stanza-") {
       const source = stripMode ? stripChords(rawText) : transposeText(rawText, semi);
       const blocks = source.split(/\n\s*\n/).filter(b => b.trim() !== "");
       const activeIdx = appState.highlightedStanza;
+
+      const bodyEl = document.getElementById("slide-body");
+      const boxW = bodyEl ? Math.min(bodyEl.clientWidth || 760, 754) : 754;
+      const charW = Math.max(16, fontSize) * 0.61;
+      const maxCols = Math.max(32, Math.floor(boxW / charW));
+
       return blocks.map((block, i) => {
         const isHit = activeIdx === i;
         const cls = `stanza${isLeader ? " clickable" : ""}${isHit ? " highlighted" : ""}`;
         const onClick = isLeader ? `onclick="toggleStanzaHighlight(${i})"` : "";
         const badge = isHit ? `<div class="stanza-badge">↩️ VOLTAR AQUI</div><br/>` : "";
-        const inner = stripMode
-          ? block.replace(/</g, "&lt;").replace(/>/g, "&gt;")
-          : block.split("\n").map(l => {
-              const safe = l.replace(/</g, "&lt;").replace(/>/g, "&gt;");
-              return isChordLine(l) ? `<span class="chord-line">${safe}</span>` : safe;
-            }).join("\n");
-        return `<div id="${idPrefix}${i}" class="${cls}" ${onClick}>${badge}${inner}</div>`;
+
+        if (stripMode) {
+          return `<div id="${idPrefix}${i}" class="${cls}" ${onClick}>${badge}${block.replace(/</g, "&lt;").replace(/>/g, "&gt;")}</div>`;
+        }
+
+        const lines = block.split("\n");
+        const rendered = [];
+        for (let k = 0; k < lines.length; k++) {
+          const l1 = lines[k];
+          const l2 = lines[k + 1];
+          if (isChordLine(l1) && l2 !== undefined && !isChordLine(l2)) {
+            const wrapped = wrapChordAndLyricPair(l1, l2, maxCols);
+            rendered.push(...wrapped);
+            k++;
+          } else {
+            const safe = l1.replace(/</g, "&lt;").replace(/>/g, "&gt;");
+            rendered.push(isChordLine(l1) ? `<span class="chord-line">${safe}</span>` : safe);
+          }
+        }
+        return `<div id="${idPrefix}${i}" class="${cls}" ${onClick}>${badge}${rendered.join("\n")}</div>`;
       }).join("");
     }
 
