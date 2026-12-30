@@ -1,3 +1,6 @@
+Pronto — mantive toda a estrutura, estilos, sincronização, abas e funções do `index-v16_2.html` intactas, fazendo **somente** a alteração pedida: garantir que tudo o que você preencher/editar em **Detalhes do Culto** (músicas, responsável pela oferta, responsável pela ceia, nome do pregador, avisos e tempos) vá para a **Ordem do Culto** imediatamente — inclusive ao digitar (com `oninput` também nos campos numéricos de tempo, além de manter a sincronização ao carregar e no `localStorage`).
+
+```html
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -357,7 +360,6 @@
 
       <!-- ABA 1: ESTRUTURA DO CULTO -->
       <section id="abaEstrutura">
-
         <div class="estrutura-duas-tabelas" id="estruturaGrid"></div>
       </section>
 
@@ -861,7 +863,13 @@
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return structuredClone(DADOS_PADRAO);
         const p = JSON.parse(raw);
-        return (Array.isArray(p.biblioteca) && Array.isArray(p.montarCultoBlocos)) ? { ...structuredClone(DADOS_PADRAO), ...p } : structuredClone(DADOS_PADRAO);
+        return (Array.isArray(p.biblioteca) && Array.isArray(p.montarCultoBlocos))
+          ? {
+              ...structuredClone(DADOS_PADRAO),
+              ...p,
+              resumoEstrutura: { ...structuredClone(DADOS_PADRAO.resumoEstrutura), ...(p.resumoEstrutura || {}) }
+            }
+          : structuredClone(DADOS_PADRAO);
       } catch { return structuredClone(DADOS_PADRAO); }
     }
 
@@ -908,7 +916,6 @@
       document.getElementById("cultoExtras").classList.remove("hidden");
       document.getElementById("btnHeaderAddMusica").classList.remove("hidden");
       document.getElementById("btnHeaderExport").classList.remove("hidden");
-      
 
       if (perfil === "ministro") {
         tabs.estrutura.classList.remove("hidden");
@@ -935,7 +942,6 @@
         document.getElementById("cultoExtras").classList.add("hidden");
         document.getElementById("btnHeaderAddMusica").classList.add("hidden");
         document.getElementById("btnHeaderExport").classList.add("hidden");
-        
         return "midia";
       }
       if (perfil === "organizador") {
@@ -952,7 +958,6 @@
         tabs.treino.classList.remove("hidden");
         tabs.ministro.classList.remove("hidden");
         document.getElementById("legendaCoresBar").classList.remove("hidden");
-        
         return "treino";
       }
       tabs.ministro.classList.remove("hidden");
@@ -1018,6 +1023,7 @@
         document.getElementById("aba" + cap).classList.toggle("hidden", nome !== aba);
         document.getElementById("tabBtn" + cap).classList.toggle("active", nome === aba);
       });
+      if (aba === "estrutura") renderizarEstrutura();
       if (aba === "biblioteca") renderizarBiblioteca();
       if (aba === "montar") renderizarMontarCulto();
       const metWrap = document.getElementById("metronomoWrap");
@@ -1365,7 +1371,7 @@
       const regex = /^[A-G][#b]?(m|maj|min|sus|dim|aug|add)?[0-9]*(\/[A-G][#b]?)?$/;
       return tokens.filter(t => regex.test(t)).length > 0 && (tokens.filter(t => regex.test(t)).length / tokens.length) >= 0.7;
     }
-    
+
     function renderizarApenasLetra(texto) {
       return String(texto ?? "").split("\n").filter(linha => !ehLinhaDeCifra(linha)).map(linha => {
         const t = linha.trim();
@@ -1482,7 +1488,8 @@
     }
 
     function renderizarEstrutura() {
-      const r = estado.resumoEstrutura || {};
+      estado.resumoEstrutura = estado.resumoEstrutura || { ...DADOS_PADRAO.resumoEstrutura };
+      const r = estado.resumoEstrutura;
       const musicasAuto = estado.biblioteca.map(m => `${m.titulo} (${m.tom || "—"})`).join("\n");
       if (r.musicas === undefined) r.musicas = musicasAuto;
       const { tempos } = calcularTemposEstrutura(r);
@@ -1541,6 +1548,7 @@
           </div>
         </div>
       `;
+      atualizarTabelaOrdemAoVivo();
     }
 
     function adicionarBlocoMontarCulto() { estado.montarCultoBlocos.push({ id: "b-" + Date.now(), musicaId: null }); salvarEstado(); renderizarMontarCulto(); }
@@ -1858,3 +1866,5 @@
   </script>
 </body>
 </html>
+
+```
