@@ -297,8 +297,7 @@
         <span id="perfilAtivoLabel">Acesso: —</span>
       </div>
       <div class="toolbar">
-        <span class="sync-pill off" id="syncBadge">☁️ Espelho: local</span>
-        <button id="btnToggleEspelho" class="hidden" onclick="alternarModoEspelhoRemoto()">🔒 Seguir Ministro</button>
+        <span class="sync-pill off" id="syncBadge">📡 Espelho automático</span>
         <button id="btnHeaderAddMusica" onclick="novaMusicaNaBiblioteca()">+ Música na Biblioteca</button>
         <button id="btnHeaderExport" onclick="exportarJSON()">Exportar JSON</button>
         <button onclick="voltarParaLogin()">Trocar Acesso</button>
@@ -310,7 +309,7 @@
       <button class="tab-btn active" id="tabBtnEstrutura" onclick="trocarAba('estrutura')">Estrutura do Culto</button>
       <button class="tab-btn" id="tabBtnBiblioteca" onclick="trocarAba('biblioteca')">Biblioteca</button>
       <button class="tab-btn" id="tabBtnMontar" onclick="trocarAba('montar')">Montar Culto</button>
-      <button class="tab-btn" id="tabBtnMinistro" onclick="trocarAba('ministro')">Visão ao Vivo / Cifra</button>
+      <button class="tab-btn" id="tabBtnMinistro" onclick="trocarAba('ministro')">Culto ao Vivo</button>
       <button class="tab-btn" id="tabBtnPregador" onclick="trocarAba('pregador')">Pregação</button>
       <button class="tab-btn" id="tabBtnMidia" onclick="trocarAba('midia')">Mídia (Agora / A Seguir)</button>
       <button class="tab-btn" id="tabBtnTreino" onclick="trocarAba('treino')">Treinamento (Piano)</button>
@@ -358,26 +357,7 @@
 
       <!-- ABA 1: ESTRUTURA DO CULTO -->
       <section id="abaEstrutura">
-        <div class="sync-config-card" id="syncConfigCard">
-          <h4>Espelhamento em Tempo Real entre Aparelhos (Firebase Realtime Database)</h4>
-          <div class="sync-config-grid">
-            <div class="bib-field">
-              <label for="syncDbUrl">Database URL (ex.: https://seu-projeto-default-rtdb.firebaseio.com)</label>
-              <input id="syncDbUrl" type="url" placeholder="https://...-default-rtdb.firebaseio.com" />
-            </div>
-            <div class="bib-field">
-              <label for="syncSala">Código da Sala / Culto</label>
-              <input id="syncSala" type="text" value="culto-principal" placeholder="culto-principal" />
-            </div>
-          </div>
-          <div class="toolbar" style="margin-top:10px;justify-content:space-between;">
-            <span id="syncDetalheStatus" style="font-size:0.82rem;color:var(--muted);">Configure a URL uma vez; ela fica salva no aparelho.</span>
-            <div class="toolbar">
-              <button type="button" class="primary" onclick="salvarEConectarEspelho()">Conectar Espelho</button>
-              <button type="button" onclick="forcarEnvioEspelhoAgora()">Enviar Estado Agora</button>
-            </div>
-          </div>
-        </div>
+
         <div class="estrutura-duas-tabelas" id="estruturaGrid"></div>
       </section>
 
@@ -637,6 +617,14 @@
     let intervaloPianoGuia = null;
 
     /* ---------- ESPELHAMENTO EM TEMPO REAL (FIREBASE RTDB REST/SSE + FALLBACK) ---------- */
+
+    const espelhoCanal = (typeof BroadcastChannel !== "undefined") ? new BroadcastChannel("culto_ao_vivo_espelho_auto") : null;
+    if (espelhoCanal) {
+      espelhoCanal.onmessage = (ev) => {
+        if (ev && ev.data && ehSeguidorEspelho()) aplicarPayloadRemoto(ev.data);
+      };
+    }
+
     let sseSource = null;
     let pollTimer = null;
     let ultimoEnvioMs = 0;
@@ -700,9 +688,26 @@
 
     async function publicarEstadoEspelho(forcar = false) {
       if (perfilAtual !== "ministro") return;
+      const agoraBc = Date.now();
+      const payloadAuto = {
+        musicaAtivaId: estado.musicaAtivaId,
+        scrollRatio: obterScrollRatio(),
+        bpm: Number(document.getElementById("metronomoBpm")?.value) || 72,
+        cultoIniciado,
+        transposicaoSemitons,
+        tomDirecao,
+        tomMudouAt,
+        blocoVoltaIdx,
+        blocoVoltaAt,
+        atualizadoEm: agoraBc,
+        origem: "ministro"
+      };
+      if (espelhoCanal) {
+        try { espelhoCanal.postMessage(payloadAuto); } catch {}
+      }
       const url = getEndpointRTDB();
       if (!url) {
-        atualizarBadgeEspelho("☁️ Configure a Database URL na Estrutura", "off");
+        atualizarBadgeEspelho("📡 Espelho automático ativo", "live");
         return;
       }
       const agora = Date.now();
@@ -785,7 +790,7 @@
       desconectarEspelho();
       const url = getEndpointRTDB();
       if (!url) {
-        atualizarBadgeEspelho("☁️ Espelho: URL não configurada", "off");
+        atualizarBadgeEspelho(perfilAtual === "ministro" ? "📡 Espelho automático ativo" : "🔗 Seguindo Ministro automaticamente", "live");
         return;
       }
       if (perfilAtual === "ministro") {
@@ -903,7 +908,7 @@
       document.getElementById("cultoExtras").classList.remove("hidden");
       document.getElementById("btnHeaderAddMusica").classList.remove("hidden");
       document.getElementById("btnHeaderExport").classList.remove("hidden");
-      document.getElementById("btnToggleEspelho").classList.add("hidden");
+      
 
       if (perfil === "ministro") {
         tabs.estrutura.classList.remove("hidden");
@@ -915,6 +920,7 @@
         return "estrutura";
       }
       if (perfil === "pregador") {
+        tabs.estrutura.classList.remove("hidden");
         tabs.pregador.classList.remove("hidden");
         document.getElementById("cultoExtras").classList.add("hidden");
         document.getElementById("btnHeaderAddMusica").classList.add("hidden");
@@ -929,7 +935,7 @@
         document.getElementById("cultoExtras").classList.add("hidden");
         document.getElementById("btnHeaderAddMusica").classList.add("hidden");
         document.getElementById("btnHeaderExport").classList.add("hidden");
-        document.getElementById("btnToggleEspelho").classList.remove("hidden");
+        
         return "midia";
       }
       if (perfil === "organizador") {
@@ -946,14 +952,12 @@
         tabs.treino.classList.remove("hidden");
         tabs.ministro.classList.remove("hidden");
         document.getElementById("legendaCoresBar").classList.remove("hidden");
-        document.getElementById("btnToggleEspelho").classList.remove("hidden");
+        
         return "treino";
       }
-      tabs.estrutura.classList.remove("hidden");
       tabs.ministro.classList.remove("hidden");
       document.getElementById("legendaCoresBar").classList.remove("hidden");
-      document.getElementById("btnToggleEspelho").classList.remove("hidden");
-      return "estrutura";
+      return "ministro";
     }
 
     function entrarPerfil(perfil) {
@@ -1002,6 +1006,7 @@
     }
 
     function trocarAba(aba) {
+      if (aba === "estrutura" && !["pregador","organizador","ministro"].includes(perfilAtual)) return;
       if (aba === "treino" && perfilAtual !== "cantor") return;
       if (aba === "pregador" && perfilAtual !== "pregador") return;
       if (aba === "midia" && perfilAtual !== "midia") return;
@@ -1020,6 +1025,7 @@
       if (aba === "ministro") {
         renderizarMinistro();
         iniciarRolagemAutomaticaAoVivo();
+        if (perfilAtual === "ministro") publicarEstadoEspelho(true);
       } else {
         if (intervaloRolagem) {
           clearInterval(intervaloRolagem);
