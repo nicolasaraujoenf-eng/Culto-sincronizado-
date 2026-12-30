@@ -566,14 +566,8 @@
       cores: { letra: "#eae3d7", cifra: "#7aa5b8", direcao: "#c99a6b" },
       equipar: { midia: "", estudo: "" },
       resumoEstrutura: {
-        ordemCulto: "1. Abertura e Oração
-2. Louvor e Adoração
-3. Oferta / Dízimos
-4. Santa Ceia
-5. Palavra / Pregação
-6. Avisos e Encerramento",
-        musicas: "Eu Clamo Cristo + A Ele a Glória (E)
-Minha Rocha (G)",
+        ordemCulto: "1. Abertura e Oração\n2. Louvor e Adoração\n3. Oferta / Dízimos\n4. Santa Ceia\n5. Palavra / Pregação\n6. Avisos e Encerramento",
+        musicas: "Eu Clamo Cristo + A Ele a Glória (E)\nMinha Rocha (G)",
         ofertaResponsavel: "",
         ceiaResponsavel: "",
         pregadorNome: "",
@@ -611,10 +605,7 @@ Minha Rocha (G)",
           tom: "E", compasso: "4/4", bpm: "70-74", duracaoMin: 7,
           blocos: [
             { titulo: "INTRO", cifra: "( E / E4 / C#m / A )" },
-            { titulo: "VERSO", cifra: "  E       E4    E
-Quero invocar o nome, Cristo
-C#m
-Sobre cada mente e coração" }
+            { titulo: "VERSO", cifra: "  E       E4    E\nQuero invocar o nome, Cristo\nC#m\nSobre cada mente e coração" }
           ]
         },
         {
@@ -624,10 +615,7 @@ Sobre cada mente e coração" }
           tom: "G", compasso: "4/4", bpm: "72", duracaoMin: 5,
           blocos: [
             { titulo: "INTRO", cifra: "( G / D / Em / C )" },
-            { titulo: "REFRÃO", cifra: "  G        D          Em
-És minha rocha e meu escudo
-  C            G
-Ele me protege e eu me sinto seguro." }
+            { titulo: "REFRÃO", cifra: "  G        D          Em\nÉs minha rocha e meu escudo\n  C            G\nEle me protege e eu me sinto seguro." }
           ]
         }
       ]
@@ -949,7 +937,6 @@ Ele me protege e eu me sinto seguro." }
         return "estrutura";
       }
       if (perfil === "pregador") {
-        // Somente Estrutura do Culto e Pregação
         tabs.estrutura.classList.remove("hidden");
         tabs.pregador.classList.remove("hidden");
         document.getElementById("cultoExtras").classList.add("hidden");
@@ -968,7 +955,6 @@ Ele me protege e eu me sinto seguro." }
         return "midia";
       }
       if (perfil === "organizador") {
-        // Somente Estrutura do Culto
         tabs.estrutura.classList.remove("hidden");
         document.getElementById("organizadorProgressBar").classList.remove("hidden");
         document.getElementById("cultoExtras").classList.add("hidden");
@@ -977,7 +963,6 @@ Ele me protege e eu me sinto seguro." }
         return "estrutura";
       }
       if (perfil === "equipar") {
-        // Totalmente à parte do culto
         tabs.equipar.classList.remove("hidden");
         document.getElementById("cultoBar").classList.add("hidden");
         document.getElementById("cultoExtras").classList.add("hidden");
@@ -992,7 +977,6 @@ Ele me protege e eu me sinto seguro." }
         document.getElementById("legendaCoresBar").classList.remove("hidden");
         return "treino";
       }
-      // Músicos: têm parte de estudo (Treinamento/Piano) igual aos cantores + Culto ao Vivo
       tabs.treino.classList.remove("hidden");
       tabs.ministro.classList.remove("hidden");
       document.getElementById("legendaCoresBar").classList.remove("hidden");
@@ -1196,10 +1180,9 @@ Ele me protege e eu me sinto seguro." }
     }
     function extrairSequenciaAcordesDaMusica(m) {
       const sequencia = [];
-      const regexAcorde = / ([A-G][#b]?(?:m|maj|min|sus|dim|aug|add)?[0-9]*(?:\/[A-G][#b]?)?) /g;
+      const regexAcorde = /\b([A-G][#b]?(?:m|maj|min|sus|dim|aug|add)?[0-9]*(?:\/[A-G][#b]?)?)\b/g;
       (m?.blocos || []).forEach((bloco, blocoIdx) => {
-        const linhas = String(bloco.cifra || "").split("
-");
+        const linhas = String(bloco.cifra || "").split("\n");
         let achouNoBloco = false;
         linhas.forEach(linha => {
           if (ehLinhaDeCifra(linha)) {
@@ -1333,7 +1316,7 @@ Ele me protege e eu me sinto seguro." }
       let blocos = Array.isArray(obj.blocos) && obj.blocos.length
         ? obj.blocos.map((b, i) => ({ titulo: b.titulo || b.title || b.secao || `Bloco ${i + 1}`, cifra: String(b.cifra || b.chord || b.letra || b.text || b.conteudo || b.content || "") }))
         : [{ titulo: "CIFRA / LETRA", cifra: String(obj.cifra || obj.letra || obj.content || obj.texto || "") }];
-      const idBase = String(obj.id || titulo).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+      const idBase = String(obj.id || titulo).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
       return { id: idBase || ("m-" + Date.now() + "-" + idx), titulo: String(titulo), autor: String(autor), tom: String(tom), compasso: String(compasso), bpm: String(bpm), duracaoMin, blocos };
     }
 
@@ -1421,8 +1404,7 @@ Ele me protege e eu me sinto seguro." }
     }
 
     function renderizarApenasLetra(texto) {
-      return String(texto ?? "").split("
-").filter(linha => !ehLinhaDeCifra(linha)).map(linha => {
+      return String(texto ?? "").split("\n").filter(linha => !ehLinhaDeCifra(linha)).map(linha => {
         const t = linha.trim();
         if (/^\[.*\]$/.test(t) || /^(intro|ponte|transição|transicao|final|refrão|refrao|coro|verso)/i.test(t)) return `<div class="linha-direcao">${escapeHtml(linha)}</div>`;
         return `<div class="linha-letra">${escapeHtml(linha).replace(/(\[[^\]]+\]|\(\s*\d+x\s*\))/gi, `<span class="tag-direcao">$1</span>`) || "&nbsp;"}</div>`;
@@ -1432,13 +1414,9 @@ Ele me protege e eu me sinto seguro." }
     function fatiarBlocosEmEstrofes(blocos) {
       const estrofes = [];
       (blocos || []).forEach((b) => {
-        const texto = String(b.cifra || "").replace(/
-/g, "
-");
+        const texto = String(b.cifra || "").replace(/\r\n/g, "\n");
         const partes = texto
-          .split(/
-\s*
-+/)
+          .split(/\n\s*\n+/)
           .map(p => p.trim())
           .filter(Boolean);
         if (!partes.length) {
@@ -1458,8 +1436,7 @@ Ele me protege e eu me sinto seguro." }
     }
 
     function renderizarCifraColorida(texto) {
-      return String(texto ?? "").split("
-").map(linha => {
+      return String(texto ?? "").split("\n").map(linha => {
         const t = linha.trim();
         if (/^\[.*\]$/.test(t) || /^(intro|ponte|transição|transicao|final|refrão|refrao|coro|verso)/i.test(t)) return `<div class="linha-direcao">${escapeHtml(linha)}</div>`;
         if (ehLinhaDeCifra(linha)) return `<div class="linha-cifra">${escapeHtml(linha)}</div>`;
@@ -1509,13 +1486,11 @@ Ele me protege e eu me sinto seguro." }
 
       const linhas = [
         { num: 1, nome: "Abertura e Oração", detalhe: "", min: tempos.abertura },
-        { num: 2, nome: "Louvor e Adoração", detalhe: musicasTexto ? musicasTexto.split("
-").map(l => l.trim()).filter(Boolean).join(" • ") : "", min: tempos.louvor },
+        { num: 2, nome: "Louvor e Adoração", detalhe: musicasTexto ? musicasTexto.split("\n").map(l => l.trim()).filter(Boolean).join(" • ") : "", min: tempos.louvor },
         { num: 3, nome: "Oferta / Dízimos", detalhe: ofertaResp ? `Responsável: ${ofertaResp}` : "", min: tempos.oferta },
         { num: 4, nome: "Santa Ceia", detalhe: ceiaResp ? `Responsável: ${ceiaResp}` : "", min: tempos.ceia },
         { num: 5, nome: "Palavra / Pregação", detalhe: pregador ? `Pregador: ${pregador}` : "", min: tempos.pregacao },
-        { num: 6, nome: "Avisos e Encerramento", detalhe: avisosTexto ? avisosTexto.split("
-").map(l => l.trim()).filter(Boolean).join(" • ") : "", min: tempos.avisos }
+        { num: 6, nome: "Avisos e Encerramento", detalhe: avisosTexto ? avisosTexto.split("\n").map(l => l.trim()).filter(Boolean).join(" • ") : "", min: tempos.avisos }
       ];
 
       const podeAvancar = perfilAtual === "organizador" || perfilAtual === "ministro";
@@ -1566,13 +1541,11 @@ Ele me protege e eu me sinto seguro." }
     function renderizarEstrutura() {
       estado.resumoEstrutura = estado.resumoEstrutura || { ...DADOS_PADRAO.resumoEstrutura };
       const r = estado.resumoEstrutura;
-      const musicasAuto = estado.biblioteca.map(m => `${m.titulo} (${m.tom || "—"})`).join("
-");
+      const musicasAuto = estado.biblioteca.map(m => `${m.titulo} (${m.tom || "—"})`).join("\n");
       if (r.musicas === undefined) r.musicas = musicasAuto;
       const { tempos } = calcularTemposEstrutura(r);
       const grid = document.getElementById("estruturaGrid");
 
-      // Pregador: vê SOMENTE a Ordem do Culto (sem Detalhes do Culto)
       if (perfilAtual === "pregador") {
         grid.className = "estrutura-uma-coluna";
         grid.innerHTML = `
@@ -1586,8 +1559,6 @@ Ele me protege e eu me sinto seguro." }
       }
 
       grid.className = "estrutura-duas-tabelas";
-
-      // Organizador: NÃO controla tempo de oferta, ceia nem pregação
       const ehMinistro = perfilAtual === "ministro";
 
       grid.innerHTML = `
@@ -1696,10 +1667,7 @@ Ele me protege e eu me sinto seguro." }
         document.getElementById("bibBpm").value = m.bpm || "";
         document.getElementById("bibCompasso").value = m.compasso || "4/4";
         document.getElementById("bibDuracaoMin").value = m.duracaoMin || 5;
-        document.getElementById("bibCifraManual").value = (m.blocos || []).map(b => b.titulo ? `[${b.titulo}]
-${b.cifra}` : b.cifra).join("
-
-");
+        document.getElementById("bibCifraManual").value = (m.blocos || []).map(b => b.titulo ? `[${b.titulo}]\n${b.cifra}` : b.cifra).join("\n\n");
       } else {
         topo.textContent = "Adicionar Música Completa na Biblioteca";
         ["bibEditId","bibTitulo","bibAutor","bibTom","bibBpm","bibCifraManual","bibDetalhesMidia","bibDetalhesCasa","bibDetalhesCantores","bibDetalhesMusicos","bibLinkSeparado","bibLinkTreino"].forEach(k => document.getElementById(k).value = "");
@@ -1752,14 +1720,12 @@ ${b.cifra}` : b.cifra).join("
 
     function transporTextoCifra(texto, semitons) {
       if (!semitons) return String(texto ?? "");
-      return String(texto ?? "").split("
-").map(linha => {
+      return String(texto ?? "").split("\n").map(linha => {
         if (ehLinhaDeCifra(linha)) {
-          return linha.replace(/ ([A-G][#b]?(?:m|maj|min|sus|dim|aug|add)?[0-9]*(?:\/[A-G][#b]?)?) /g, (tok) => transporAcorde(tok, semitons));
+          return linha.replace(/\b([A-G][#b]?(?:m|maj|min|sus|dim|aug|add)?[0-9]*(?:\/[A-G][#b]?)?)\b/g, (tok) => transporAcorde(tok, semitons));
         }
         return linha;
-      }).join("
-");
+      }).join("\n");
     }
 
     function alterarTom(delta) {
