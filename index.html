@@ -112,12 +112,12 @@
 
     .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin-bottom: 12px; }
 
-    /* Estrutura Fixa */
-    .estrutura-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; }
-    .slot-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
-    .slot-card.selecionado { border-color: var(--accent); box-shadow: 0 0 0 1px rgba(212,163,89,0.35); }
-    .slot-label { font-weight: 700; color: var(--accent); font-size: 0.92rem; }
-    .slot-meta { font-size: 0.82rem; color: var(--muted); }
+    /* Estrutura do Culto — Resumo para passagem de culto */
+    .resumo-passagem-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 14px; }
+    .resumo-campo { display: flex; flex-direction: column; gap: 6px; }
+    .resumo-campo label { font-weight: 700; color: var(--accent); font-size: 0.92rem; }
+    .resumo-campo textarea, .resumo-campo input { width: 100%; padding: 10px 12px; background: #171310; color: var(--text); border: 1px solid var(--border); border-radius: 8px; font-family: inherit; }
+    .resumo-campo textarea { min-height: 92px; resize: vertical; }
 
     /* Biblioteca */
     .bib-import-bar {
@@ -132,6 +132,33 @@
       font-size: 0.78rem; color: var(--muted); background: #110e0c; border-radius: 8px; padding: 8px;
       white-space: pre-wrap; border: 1px solid rgba(255,255,255,0.05);
     }
+
+
+    /* Formulário completo da Biblioteca (Ministro) */
+    .bib-form-card {
+      background: #171310;
+      border: 1px solid var(--accent);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .bib-form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .bib-field { display: flex; flex-direction: column; gap: 4px; }
+    .bib-field label { font-size: 0.82rem; font-weight: 700; color: var(--accent); }
+    .bib-field input, .bib-field select, .bib-field textarea {
+      width: 100%; padding: 8px 10px; background: #110e0c; color: var(--text);
+      border: 1px solid var(--border); border-radius: 8px; font-family: inherit;
+    }
+    .bib-field textarea { min-height: 90px; resize: vertical; }
+    .bib-field.full { grid-column: 1 / -1; }
+    .bib-field textarea.cifra-input { min-height: 180px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .bib-detalhes-mini { font-size: 0.8rem; color: var(--muted); background: #110e0c; border-radius: 8px; padding: 8px; border: 1px solid rgba(255,255,255,0.06); }
+    .bib-detalhes-mini strong { color: var(--text); }
 
     /* Montar Culto */
     .bloco-culto-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin-bottom: 12px; }
@@ -292,9 +319,9 @@
         <label class="legenda-item"><input type="color" id="pickCorDirecao" value="#f08c4b" oninput="atualizarCor('direcao', this.value)" /><span>Direções</span></label>
       </section>
 
-      <!-- ABA 1: ESTRUTURA FIXA -->
+      <!-- ABA 1: ESTRUTURA DO CULTO (SOMENTE RESUMO PARA PASSAGEM DE CULTO) -->
       <section id="abaEstrutura">
-        <div class="estrutura-grid" id="estruturaGrid"></div>
+        <div class="resumo-passagem-card" id="estruturaGrid"></div>
       </section>
 
       <!-- ABA 2: BIBLIOTECA -->
@@ -305,7 +332,72 @@
               <h3 style="margin:0;color:var(--accent);">Biblioteca do Adorador / Ministro</h3>
               <span style="color:var(--muted);font-size:0.85rem;">Todas as músicas carregadas e interpretadas de arquivos JSON.</span>
             </div>
-            <input id="filtroBiblioteca" placeholder="🔎 Filtrar por título, autor ou tom..." oninput="renderizarBiblioteca()" style="padding:8px 12px;min-width:250px;" />
+            <div class="toolbar">
+              <input id="filtroBiblioteca" placeholder="🔎 Filtrar por título, autor ou tom..." oninput="renderizarBiblioteca()" style="padding:8px 12px;min-width:220px;" />
+              <button class="primary" onclick="abrirFormMusicaBiblioteca()">+ Adicionar Música Completa</button>
+            </div>
+          </div>
+
+          <div class="bib-form-card hidden" id="formMusicaBibliotecaCard">
+            <div class="toolbar" style="justify-content:space-between;margin-bottom:12px;">
+              <h4 style="margin:0;color:var(--accent);" id="formMusicaTituloTopo">Adicionar / Editar Música na Biblioteca</h4>
+              <button type="button" onclick="fecharFormMusicaBiblioteca()">✕ Fechar</button>
+            </div>
+            <input type="hidden" id="bibEditId" value="" />
+            <div class="bib-form-grid">
+              <div class="bib-field">
+                <label for="bibTitulo">Nome da música *</label>
+                <input id="bibTitulo" type="text" placeholder="Ex.: Minha Rocha" />
+              </div>
+              <div class="bib-field">
+                <label for="bibAutor">Autor / Artista</label>
+                <input id="bibAutor" type="text" placeholder="Ex.: Miqueias Reis" />
+              </div>
+              <div class="bib-field">
+                <label for="bibTom">Tom</label>
+                <input id="bibTom" type="text" placeholder="Ex.: G, E, Am" />
+              </div>
+              <div class="bib-field">
+                <label for="bibBpm">BPM</label>
+                <input id="bibBpm" type="text" placeholder="Ex.: 72" />
+              </div>
+              <div class="bib-field">
+                <label for="bibCompasso">Compasso (4/4 ou outro)</label>
+                <input id="bibCompasso" type="text" placeholder="Ex.: 4/4, 6/8, 3/4" value="4/4" />
+              </div>
+              <div class="bib-field">
+                <label for="bibDuracaoMin">Tempo / Duração (min)</label>
+                <input id="bibDuracaoMin" type="number" min="1" max="60" value="5" />
+              </div>
+              <div class="bib-field full">
+                <label for="bibCifraManual">Cifra / Letra (escrita manualmente)</label>
+                <textarea id="bibCifraManual" class="cifra-input" placeholder="Cole ou escreva aqui a cifra completa com acordes, letra e direções (ex.: [INTRO], [VERSO], [REFRÃO])..."></textarea>
+              </div>
+              <div class="bib-field">
+                <label for="bibDetalhesMidia">Detalhes para a Mídia</label>
+                <textarea id="bibDetalhesMidia" placeholder="Slides, ordem de projeção, avisos para a mídia..."></textarea>
+              </div>
+              <div class="bib-field">
+                <label for="bibDetalhesCasa">Detalhes para tudo em casa (ensaio/estudo)</label>
+                <textarea id="bibDetalhesCasa" placeholder="Orientações gerais de ensaio em casa..."></textarea>
+              </div>
+              <div class="bib-field">
+                <label for="bibDetalhesCantores">Detalhes para os Cantores</label>
+                <textarea id="bibDetalhesCantores" placeholder="Vozes, divisão, entrada, respiração, tom de cada verso..."></textarea>
+              </div>
+              <div class="bib-field">
+                <label for="bibDetalhesMusicos">Detalhes para os Músicos</label>
+                <textarea id="bibDetalhesMusicos" placeholder="Dinâmica, levada, entrada de instrumentos, transições..."></textarea>
+              </div>
+              <div class="bib-field full">
+                <label for="bibLinkSeparado">Link separado para enviar para eles (YouTube, Drive, áudio, referência)</label>
+                <input id="bibLinkSeparado" type="url" placeholder="https://..." />
+              </div>
+            </div>
+            <div class="toolbar" style="justify-content:flex-end;">
+              <button type="button" onclick="fecharFormMusicaBiblioteca()">Cancelar</button>
+              <button type="button" class="primary" onclick="salvarMusicaManualBiblioteca()">💾 Salvar Música na Biblioteca</button>
+            </div>
           </div>
 
           <div class="bib-import-bar">
@@ -432,7 +524,7 @@
   </div>
 
   <script>
-    const STORAGE_KEY = "culto_ao_vivo_biblioteca_v8";
+    const STORAGE_KEY = "culto_ao_vivo_biblioteca_v10";
 
     // Senhas apenas para Pregador e Ministro de Louvor
     const PINS = {
@@ -457,6 +549,13 @@
       pregadoTexto: "",
       cores: { letra: "#f3ede4", cifra: "#4ea8de", direcao: "#f08c4b" },
       equipar: { midia: "", estudo: "" },
+      resumoEstrutura: {
+        ordemCulto: "1. Abertura e Oração\n2. Louvor e Adoração\n3. Oferta / Dízimos\n4. Palavra / Pregação\n5. Encerramento",
+        musicas: "Eu Clamo Cristo + A Ele a Glória (E)\nMinha Rocha (G)",
+        ofertaResponsavel: "",
+        pessoasEnvolvidas: "",
+        pregadorNome: ""
+      },
       estrutura: [
         { id: "slot-1", nome: "01. Abertura", musicaId: "" },
         { id: "slot-2", nome: "02. Louvor 1", musicaId: "" },
@@ -1084,10 +1183,26 @@
       document.getElementById("bibliotecaGrid").innerHTML = lista.map(m => `
         <article class="bib-card">
           <h4>${escapeHtml(m.titulo)}</h4>
-          <div class="slot-meta">Autor: <strong>${escapeHtml(m.autor || "—")}</strong> • Tom: <strong style="color:var(--cor-cifra);">${escapeHtml(m.tom || "—")}</strong> • ${escapeHtml(m.bpm || "—")} BPM</div>
+          <div class="slot-meta">
+            Autor: <strong>${escapeHtml(m.autor || "—")}</strong> •
+            Tom: <strong style="color:var(--cor-cifra);">${escapeHtml(m.tom || "—")}</strong> •
+            ${escapeHtml(m.bpm || "—")} BPM •
+            Compasso: <strong>${escapeHtml(m.compasso || "4/4")}</strong> •
+            ${escapeHtml(m.duracaoMin || 5)} min
+          </div>
           <div class="bib-preview">${escapeHtml((m.blocos?.[0]?.cifra || "").slice(0, 180))}</div>
+          ${(m.detalhesMidia || m.detalhesCasa || m.detalhesCantores || m.detalhesMusicos || m.linkSeparado) ? `
+            <div class="bib-detalhes-mini">
+              ${m.detalhesMidia ? `<div><strong>Mídia:</strong> ${escapeHtml(m.detalhesMidia)}</div>` : ""}
+              ${m.detalhesCasa ? `<div><strong>Em casa:</strong> ${escapeHtml(m.detalhesCasa)}</div>` : ""}
+              ${m.detalhesCantores ? `<div><strong>Cantores:</strong> ${escapeHtml(m.detalhesCantores)}</div>` : ""}
+              ${m.detalhesMusicos ? `<div><strong>Músicos:</strong> ${escapeHtml(m.detalhesMusicos)}</div>` : ""}
+              ${m.linkSeparado ? `<div><strong>Link:</strong> <a href="${escapeHtml(m.linkSeparado)}" target="_blank" rel="noopener noreferrer" style="color:var(--cor-cifra);word-break:break-all;">${escapeHtml(m.linkSeparado)}</a></div>` : ""}
+            </div>
+          ` : ""}
           <div class="toolbar">
             <button class="primary" onclick="selecionarMusicaAtiva('${m.id}'); trocarAba('ministro');">Abrir Cifra</button>
+            <button onclick="abrirFormMusicaBiblioteca('${m.id}')">Editar</button>
             <button class="danger" onclick="removerMusicaBiblioteca('${m.id}')">Excluir</button>
           </div>
         </article>
@@ -1113,26 +1228,49 @@
       }).join("");
     }
 
-    function definirMusicaNoSlot(slotId, musicaId) {
-      const slot = estado.estrutura.find(s => s.id === slotId);
-      if (!slot) return;
-      slot.musicaId = musicaId;
-      if (musicaId) estado.musicaAtivaId = musicaId;
-      salvarEstado(); renderizarEstrutura(); renderizarMidia(); atualizarPainelTempo();
+    function salvarResumoEstrutura(campo, valor) {
+      estado.resumoEstrutura = estado.resumoEstrutura || {
+        ordemCulto: "",
+        musicas: "",
+        ofertaResponsavel: "",
+        pessoasEnvolvidas: "",
+        pregadorNome: ""
+      };
+      estado.resumoEstrutura[campo] = valor;
+      salvarEstado();
     }
 
     function renderizarEstrutura() {
-      const opts = `<option value="">— Escolher música da biblioteca —</option>` + estado.biblioteca.map(m => `<option value="${m.id}">${escapeHtml(m.titulo)} (${escapeHtml(m.tom || "—")})</option>`).join("");
-      document.getElementById("estruturaGrid").innerHTML = estado.estrutura.map(slot => {
-        const m = buscarMusica(slot.musicaId);
-        return `
-          <article class="slot-card ${m && m.id === estado.musicaAtivaId ? "selecionado" : ""}">
-            <div class="slot-label">${escapeHtml(slot.nome)}</div>
-            <select onchange="definirMusicaNoSlot('${slot.id}', this.value)">${opts.replace(`value="${slot.musicaId}"`, `value="${slot.musicaId}" selected`)}</select>
-            ${m ? `<div class="slot-meta"><strong>${escapeHtml(m.autor || "—")}</strong> • Tom: <strong style="color:var(--cor-cifra);">${escapeHtml(m.tom || "—")}</strong></div>` : `<div class="slot-meta">Vazio</div>`}
-          </article>
-        `;
-      }).join("");
+      const r = estado.resumoEstrutura || {};
+      const musicasAuto = estado.biblioteca.map(m => `${m.titulo} (${m.tom || "—"})`).join("\n");
+      const ordemVal = r.ordemCulto ?? "";
+      const musicasVal = r.musicas || musicasAuto;
+      const ofertaVal = r.ofertaResponsavel ?? "";
+      const pessoasVal = r.pessoasEnvolvidas ?? "";
+      const pregadorVal = r.pregadorNome ?? "";
+
+      document.getElementById("estruturaGrid").innerHTML = `
+        <div class="resumo-campo">
+          <label for="resumoOrdemCulto">Ordem do culto</label>
+          <textarea id="resumoOrdemCulto" oninput="salvarResumoEstrutura('ordemCulto', this.value)" placeholder="Ex.: 1. Abertura, 2. Louvor, 3. Oferta, 4. Pregação, 5. Encerramento">${escapeHtml(ordemVal)}</textarea>
+        </div>
+        <div class="resumo-campo">
+          <label for="resumoMusicas">Músicas</label>
+          <textarea id="resumoMusicas" oninput="salvarResumoEstrutura('musicas', this.value)" placeholder="Quais são as músicas do culto">${escapeHtml(musicasVal)}</textarea>
+        </div>
+        <div class="resumo-campo">
+          <label for="resumoOferta">Quem vai fazer a oferta</label>
+          <input id="resumoOferta" type="text" value="${escapeHtml(ofertaVal)}" oninput="salvarResumoEstrutura('ofertaResponsavel', this.value)" placeholder="Nome de quem vai fazer a oferta" />
+        </div>
+        <div class="resumo-campo">
+          <label for="resumoPessoas">Nome das pessoas</label>
+          <textarea id="resumoPessoas" oninput="salvarResumoEstrutura('pessoasEnvolvidas', this.value)" placeholder="Nomes das pessoas escaladas / envolvidas">${escapeHtml(pessoasVal)}</textarea>
+        </div>
+        <div class="resumo-campo">
+          <label for="resumoPregador">Nome do pregador</label>
+          <input id="resumoPregador" type="text" value="${escapeHtml(pregadorVal)}" oninput="salvarResumoEstrutura('pregadorNome', this.value)" placeholder="Nome do pregador" />
+        </div>
+      `;
     }
 
     function adicionarBlocoMontarCulto() { estado.montarCultoBlocos.push({ id: "b-" + Date.now(), musicaId: null }); salvarEstado(); renderizarMontarCulto(); }
@@ -1158,7 +1296,7 @@
     }
     function puxarMusicaParaBloco(i, musicaId) {
       estado.montarCultoBlocos[i].musicaId = musicaId; estado.musicaAtivaId = musicaId; buscaAbertaIndex = null;
-      salvarEstado(); renderizarMontarCulto(); renderizarEstrutura(); renderizarMidia(); atualizarPainelTempo();
+      salvarEstado(); renderizarMontarCulto(); renderizarMidia(); atualizarPainelTempo();
     }
     function limparBlocoCulto(i) { estado.montarCultoBlocos[i].musicaId = null; salvarEstado(); renderizarMontarCulto(); }
 
@@ -1191,11 +1329,101 @@
     }
 
     function novaMusicaNaBiblioteca() {
-      const titulo = prompt("Título da música:"); if (!titulo) return;
-      const autor = prompt("Autor:") || ""; const tom = prompt("Tom:") || "G";
-      const id = "m-" + Date.now();
-      estado.biblioteca.push({ id, titulo: titulo.trim(), autor: autor.trim(), tom: tom.trim(), compasso: "4/4", bpm: "72", duracaoMin: 5, blocos: [{ titulo: "INTRO", cifra: `( ${tom.trim() || "G"} / D / Em / C )` }] });
-      estado.musicaAtivaId = id; salvarEstado(); renderizarTudo();
+      trocarAba("biblioteca");
+      abrirFormMusicaBiblioteca();
+    }
+
+    function abrirFormMusicaBiblioteca(id = "") {
+      const card = document.getElementById("formMusicaBibliotecaCard");
+      const topo = document.getElementById("formMusicaTituloTopo");
+      card.classList.remove("hidden");
+
+      if (id) {
+        const m = buscarMusica(id);
+        if (!m) return;
+        topo.textContent = "Editar Música na Biblioteca";
+        document.getElementById("bibEditId").value = m.id;
+        document.getElementById("bibTitulo").value = m.titulo || "";
+        document.getElementById("bibAutor").value = m.autor || "";
+        document.getElementById("bibTom").value = m.tom || "";
+        document.getElementById("bibBpm").value = m.bpm || "";
+        document.getElementById("bibCompasso").value = m.compasso || "4/4";
+        document.getElementById("bibDuracaoMin").value = m.duracaoMin || 5;
+        const textoCifra = (m.blocos || []).map(b => b.titulo ? `[${b.titulo}]\n${b.cifra}` : b.cifra).join("\n\n");
+        document.getElementById("bibCifraManual").value = textoCifra;
+        document.getElementById("bibDetalhesMidia").value = m.detalhesMidia || "";
+        document.getElementById("bibDetalhesCasa").value = m.detalhesCasa || "";
+        document.getElementById("bibDetalhesCantores").value = m.detalhesCantores || "";
+        document.getElementById("bibDetalhesMusicos").value = m.detalhesMusicos || "";
+        document.getElementById("bibLinkSeparado").value = m.linkSeparado || "";
+      } else {
+        topo.textContent = "Adicionar Música Completa na Biblioteca";
+        document.getElementById("bibEditId").value = "";
+        document.getElementById("bibTitulo").value = "";
+        document.getElementById("bibAutor").value = "";
+        document.getElementById("bibTom").value = "";
+        document.getElementById("bibBpm").value = "";
+        document.getElementById("bibCompasso").value = "4/4";
+        document.getElementById("bibDuracaoMin").value = 5;
+        document.getElementById("bibCifraManual").value = "";
+        document.getElementById("bibDetalhesMidia").value = "";
+        document.getElementById("bibDetalhesCasa").value = "";
+        document.getElementById("bibDetalhesCantores").value = "";
+        document.getElementById("bibDetalhesMusicos").value = "";
+        document.getElementById("bibLinkSeparado").value = "";
+      }
+      card.scrollIntoView({ behavior: "smooth", block: "start" });
+      document.getElementById("bibTitulo").focus();
+    }
+
+    function fecharFormMusicaBiblioteca() {
+      document.getElementById("formMusicaBibliotecaCard").classList.add("hidden");
+    }
+
+    function salvarMusicaManualBiblioteca() {
+      const titulo = document.getElementById("bibTitulo").value.trim();
+      if (!titulo) {
+        alert("Informe o nome da música.");
+        document.getElementById("bibTitulo").focus();
+        return;
+      }
+      const editId = document.getElementById("bibEditId").value.trim();
+      const autor = document.getElementById("bibAutor").value.trim();
+      const tom = document.getElementById("bibTom").value.trim() || "—";
+      const bpm = document.getElementById("bibBpm").value.trim() || "—";
+      const compasso = document.getElementById("bibCompasso").value.trim() || "4/4";
+      const duracaoMin = Math.max(1, parseInt(document.getElementById("bibDuracaoMin").value, 10) || 5);
+      const cifraBruta = document.getElementById("bibCifraManual").value;
+      const detalhesMidia = document.getElementById("bibDetalhesMidia").value.trim();
+      const detalhesCasa = document.getElementById("bibDetalhesCasa").value.trim();
+      const detalhesCantores = document.getElementById("bibDetalhesCantores").value.trim();
+      const detalhesMusicos = document.getElementById("bibDetalhesMusicos").value.trim();
+      const linkSeparado = document.getElementById("bibLinkSeparado").value.trim();
+
+      const blocos = [{ titulo: "CIFRA", cifra: cifraBruta }];
+
+      if (editId) {
+        const idx = estado.biblioteca.findIndex(m => m.id === editId);
+        if (idx >= 0) {
+          estado.biblioteca[idx] = {
+            ...estado.biblioteca[idx],
+            titulo, autor, tom, bpm, compasso, duracaoMin, blocos,
+            detalhesMidia, detalhesCasa, detalhesCantores, detalhesMusicos, linkSeparado
+          };
+          estado.musicaAtivaId = editId;
+        }
+      } else {
+        const id = "m-" + Date.now();
+        estado.biblioteca.push({
+          id, titulo, autor, tom, bpm, compasso, duracaoMin, blocos,
+          detalhesMidia, detalhesCasa, detalhesCantores, detalhesMusicos, linkSeparado
+        });
+        estado.musicaAtivaId = id;
+      }
+
+      salvarEstado();
+      fecharFormMusicaBiblioteca();
+      renderizarTudo();
     }
 
     function renderizarMinistro() {
