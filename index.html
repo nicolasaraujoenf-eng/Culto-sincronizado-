@@ -3,24 +3,26 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Culto ao Vivo — Estrutura Fixa, Cifras &amp; Treinamento</title>
+  <title>Culto ao Vivo — Adoradores, Músicos &amp; Equipar</title>
   <style>
     :root {
-      --bg: #0d1016;
-      --panel: #151922;
-      --card: #1b202b;
-      --border: #2c3445;
-      --text: #eef2f7;
-      --muted: #9aa6b8;
-      --accent: #eab308;
-      --accent-soft: rgba(234, 179, 8, 0.14);
-      --danger: #ef4444;
-      --ok: #22c55e;
-      --info: #38bdf8;
+      --bg: #12100e;
+      --panel: #1b1714;
+      --card: #231e19;
+      --border: #383028;
+      --text: #f3ede4;
+      --muted: #b0a394;
+      --accent: #d4a359;
+      --accent-soft: rgba(212, 163, 89, 0.16);
+      --danger: #d9534f;
+      --ok: #3fa46a;
       /* Cores separadas solicitadas */
-      --cor-letra: #f1f5f9;
-      --cor-cifra: #38bdf8;
-      --cor-direcao: #fb923c;
+      --cor-letra: #f3ede4;
+      --cor-cifra: #4ea8de;
+      --cor-direcao: #f08c4b;
+      /* Cores da aba Equipar */
+      --cor-midia-louvor: #3b82f6;
+      --cor-estudo: #22c55e;
     }
 
     * { box-sizing: border-box; }
@@ -33,14 +35,104 @@
       line-height: 1.45;
     }
 
+    .hidden { display: none !important; }
+
+    /* Tela de Acesso / Login por Perfil */
+    .login-overlay {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at top, #241d17 0%, #0f0d0b 70%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .login-box {
+      width: 100%;
+      max-width: 440px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 26px 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+      text-align: center;
+    }
+
+    .login-box h1 {
+      margin: 0 0 6px;
+      color: var(--accent);
+      font-size: 1.4rem;
+    }
+
+    .login-box p {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .perfil-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .perfil-btn {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 10px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .perfil-btn:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .perfil-btn.equipar-direct {
+      grid-column: span 2;
+      border-color: rgba(34, 197, 94, 0.5);
+      color: #86efac;
+    }
+
+    .pin-area {
+      margin-top: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+    }
+
+    .pin-area input {
+      width: 140px;
+      text-align: center;
+      font-size: 1.1rem;
+      letter-spacing: 3px;
+      padding: 8px;
+      background: #110e0c;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text);
+    }
+
+    /* Cabeçalho principal */
     header {
       position: sticky;
       top: 0;
       z-index: 30;
-      background: rgba(13, 16, 22, 0.96);
+      background: rgba(18, 16, 14, 0.96);
       backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
-      padding: 12px 16px;
+      padding: 10px 16px;
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
@@ -48,10 +140,10 @@
       justify-content: space-between;
     }
 
-    .brand h1 {
+    .brand h2 {
       margin: 0;
       font-size: 1.05rem;
-      letter-spacing: 0.2px;
+      color: var(--accent);
     }
 
     .brand span {
@@ -66,31 +158,6 @@
       align-items: center;
     }
 
-    .tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      padding: 10px 16px 0;
-      max-width: 1080px;
-      margin: 0 auto;
-    }
-
-    .tab-btn {
-      background: var(--panel);
-      color: var(--muted);
-      border: 1px solid var(--border);
-      border-bottom: none;
-      border-radius: 10px 10px 0 0;
-      padding: 9px 16px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .tab-btn.active {
-      background: var(--card);
-      color: var(--accent);
-    }
-
     select, button, input, textarea {
       background: var(--card);
       color: var(--text);
@@ -100,20 +167,20 @@
     }
 
     select, button {
-      padding: 8px 12px;
+      padding: 7px 12px;
       cursor: pointer;
     }
 
     button.primary {
       background: var(--accent);
-      color: #111;
+      color: #14100c;
       border-color: var(--accent);
       font-weight: 700;
     }
 
     button.start-culto {
       background: var(--ok);
-      color: #08120c;
+      color: #07140b;
       border-color: var(--ok);
       font-weight: 700;
     }
@@ -126,19 +193,42 @@
     }
 
     button.danger {
-      border-color: rgba(239, 68, 68, 0.45);
-      color: #fca5a5;
+      border-color: rgba(217, 83, 79, 0.5);
+      color: #f5a09d;
+    }
+
+    nav.tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 10px 16px 0;
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .tab-btn {
+      background: var(--panel);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-bottom: none;
+      border-radius: 10px 10px 0 0;
+      padding: 9px 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--card);
+      color: var(--accent);
     }
 
     main {
-      max-width: 1080px;
+      max-width: 1120px;
       margin: 0 auto;
       padding: 14px 16px 80px;
     }
 
-    .hidden { display: none !important; }
-
-    /* Barra de Culto ao Vivo */
+    /* Barra do Culto ao Vivo */
     .culto-bar {
       display: flex;
       flex-wrap: wrap;
@@ -149,15 +239,7 @@
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 10px 14px;
-      margin-bottom: 14px;
-    }
-
-    .culto-timer-info {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      align-items: center;
-      font-size: 0.9rem;
+      margin-bottom: 12px;
     }
 
     .timer-badge {
@@ -166,7 +248,7 @@
       font-weight: 700;
       padding: 4px 10px;
       border-radius: 8px;
-      background: #0f131a;
+      background: #0f0d0b;
       border: 1px solid var(--border);
     }
 
@@ -176,13 +258,12 @@
       border-radius: 8px;
       font-size: 0.85rem;
     }
-
-    .status-tempo.ok { background: rgba(34, 197, 94, 0.16); color: #86efac; }
-    .status-tempo.adiante { background: rgba(56, 189, 248, 0.16); color: #7dd3fc; }
-    .status-tempo.avance { background: rgba(239, 68, 68, 0.22); color: #fca5a5; }
+    .status-tempo.ok { background: rgba(63, 164, 106, 0.18); color: #86efac; }
+    .status-tempo.adiante { background: rgba(78, 168, 222, 0.18); color: #7dd3fc; }
+    .status-tempo.avance { background: rgba(217, 83, 79, 0.22); color: #fca5a5; }
     .status-tempo.oculto { display: none; }
 
-    /* Legenda de cores */
+    /* Barra de Cores */
     .legenda-cores {
       display: flex;
       flex-wrap: wrap;
@@ -202,13 +283,6 @@
       gap: 6px;
     }
 
-    .legenda-cor {
-      width: 12px;
-      height: 12px;
-      border-radius: 3px;
-      display: inline-block;
-    }
-
     .legenda-cores input[type="color"] {
       width: 24px;
       height: 22px;
@@ -221,9 +295,8 @@
     /* Estrutura Fixa do Culto */
     .estrutura-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
       gap: 12px;
-      margin-bottom: 18px;
     }
 
     .slot-card {
@@ -238,24 +311,32 @@
 
     .slot-card.selecionado {
       border-color: var(--accent);
-      box-shadow: 0 0 0 1px rgba(234, 179, 8, 0.35);
+      box-shadow: 0 0 0 1px rgba(212, 163, 89, 0.35);
     }
 
     .slot-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
     }
 
     .slot-label {
       font-weight: 700;
       color: var(--accent);
-      font-size: 0.9rem;
+      font-size: 0.92rem;
+    }
+
+    .slot-badge {
+      font-size: 0.72rem;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
     }
 
     .slot-meta {
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       color: var(--muted);
     }
 
@@ -263,30 +344,27 @@
       width: 100%;
       padding: 8px 10px;
       font-weight: 600;
-      background: #10141c;
+      background: #14110e;
     }
 
-    .slot-actions {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
+    /* Cards / Blocos */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
     }
 
-    .slot-actions button {
-      padding: 5px 10px;
-      font-size: 0.8rem;
-    }
-
-    /* Visualização colorida da música */
     .song-meta {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
       gap: 10px;
       background: var(--panel);
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 12px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .song-meta label {
@@ -298,20 +376,8 @@
     }
 
     .song-meta input {
-      padding: 8px 10px;
-    }
-
-    .blocks {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .block {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 14px;
+      padding: 7px 10px;
+      background: #14110e;
     }
 
     .block-head {
@@ -320,7 +386,7 @@
       gap: 8px;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     .block-left {
@@ -335,9 +401,9 @@
     .posicao-bloco {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       background: var(--accent-soft);
-      border: 1px solid rgba(234, 179, 8, 0.45);
+      border: 1px solid rgba(212, 163, 89, 0.45);
       border-radius: 8px;
       padding: 3px 8px;
       color: var(--accent);
@@ -346,11 +412,11 @@
     }
 
     .input-posicao {
-      width: 56px;
+      width: 54px;
       padding: 4px 6px;
       text-align: center;
       font-weight: 700;
-      background: #10141c;
+      background: #14110e;
       color: #fff;
       border: 1px solid var(--border);
       border-radius: 6px;
@@ -362,95 +428,39 @@
       padding: 7px 10px;
       font-weight: 700;
       color: var(--cor-direcao);
-    }
-
-    .block-actions {
-      display: flex;
-      gap: 6px;
-      align-items: center;
+      background: #14110e;
     }
 
     .cifra-editor {
       width: 100%;
-      min-height: 130px;
+      min-height: 120px;
       padding: 12px;
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.96rem;
+      font-size: 0.95rem;
       line-height: 1.5;
       white-space: pre;
       overflow-x: auto;
       resize: vertical;
-      background: #10141c;
+      background: #14110e;
     }
 
-    /* Renderização colorida (Cifra / Letra / Direção) */
+    /* Renderização colorida */
     .cifra-render {
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 1.02rem;
+      font-size: 1.04rem;
       line-height: 1.55;
       white-space: pre-wrap;
       word-break: break-word;
     }
 
-    .linha-direcao {
-      color: var(--cor-direcao);
-      font-weight: 700;
-    }
+    .linha-direcao { color: var(--cor-direcao); font-weight: 700; }
+    .linha-cifra { color: var(--cor-cifra); font-weight: 700; }
+    .linha-letra { color: var(--cor-letra); }
+    .tag-direcao { color: var(--cor-direcao); font-weight: 700; }
+    .titulo-direcao { color: var(--cor-direcao); font-weight: 700; font-size: 0.96rem; margin-bottom: 6px; }
 
-    .linha-cifra {
-      color: var(--cor-cifra);
-      font-weight: 700;
-    }
-
-    .linha-letra {
-      color: var(--cor-letra);
-    }
-
-    .tag-direcao {
-      color: var(--cor-direcao);
-      font-weight: 700;
-    }
-
-    .titulo-direcao {
-      color: var(--cor-direcao);
-      font-weight: 700;
-      font-size: 0.96rem;
-      margin-bottom: 6px;
-    }
-
-    /* Piano / Treinamento */
-    .training-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 16px;
-      margin-bottom: 14px;
-    }
-
-    .training-controls {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 14px;
-    }
-
-    .note-readout {
-      font-size: 0.95rem;
-      color: var(--muted);
-    }
-
-    .note-readout strong {
-      color: var(--accent);
-      font-size: 1.1rem;
-    }
-
-    .piano-wrap {
-      overflow-x: auto;
-      padding-bottom: 8px;
-    }
-
+    /* Piano (Aba Treinamento) */
+    .piano-wrap { overflow-x: auto; padding-bottom: 8px; }
     .piano {
       position: relative;
       display: flex;
@@ -460,14 +470,13 @@
       user-select: none;
       touch-action: manipulation;
     }
-
     .key-white {
       position: relative;
       width: 48px;
       height: 180px;
-      background: #f8fafc;
-      color: #0f172a;
-      border: 1px solid #94a3b8;
+      background: #faf6f0;
+      color: #1c1917;
+      border: 1px solid #9c8f80;
       border-radius: 0 0 6px 6px;
       display: flex;
       flex-direction: column;
@@ -479,23 +488,15 @@
       cursor: pointer;
       z-index: 1;
     }
-
-    .key-white.active {
-      background: #fde047;
-      box-shadow: inset 0 -4px 0 #ca8a04;
-    }
-
-    .key-white.in-key {
-      border-bottom: 4px solid var(--cor-cifra);
-    }
-
+    .key-white.active { background: #fde047; }
+    .key-white.in-key { border-bottom: 4px solid var(--cor-cifra); }
     .key-black {
       position: absolute;
       top: 0;
       width: 30px;
       height: 112px;
-      background: #111827;
-      color: #e2e8f0;
+      background: #1c1917;
+      color: #e7e5e4;
       border: 1px solid #000;
       border-radius: 0 0 5px 5px;
       display: flex;
@@ -508,168 +509,198 @@
       z-index: 2;
       transform: translateX(-50%);
     }
+    .key-black.active { background: var(--accent); color: #14100c; }
 
-    .key-black.active {
-      background: var(--accent);
-      color: #111;
+    /* Aba Equipar — 2 colunas estilo livro */
+    .equipar-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 14px;
     }
-
-    .status {
-      font-size: 0.8rem;
-      color: var(--ok);
-    }
-
-    .slot-badge-pos {
-      font-size: 0.75rem;
-      padding: 2px 7px;
+    .badge-midia {
+      display: inline-block;
+      padding: 2px 8px;
       border-radius: 999px;
-      background: var(--accent-soft);
-      color: var(--accent);
+      font-size: 0.74rem;
       font-weight: 700;
+      background: rgba(59, 130, 246, 0.2);
+      color: #93c5fd;
     }
+    .badge-estudo {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      background: rgba(34, 197, 94, 0.2);
+      color: #86efac;
+    }
+    .status { font-size: 0.8rem; color: var(--ok); }
   </style>
 </head>
 <body>
-  <header>
-    <div class="brand">
-      <h1>Culto ao Vivo — Estrutura Fixa</h1>
-      <span>Escolha a música direto no box • Cores para Letra, Cifra e Direções • Piano</span>
+  <!-- TELA DE ACESSOS POR PERFIL (restaurada) -->
+  <div class="login-overlay" id="loginOverlay">
+    <div class="login-box">
+      <h1>Culto ao Vivo</h1>
+      <p>Selecione seu acesso para entrar</p>
+      <div class="perfil-grid">
+        <button class="perfil-btn" onclick="pedirPin('adorador')">🎤 Adorador (Ministro)</button>
+        <button class="perfil-btn" onclick="pedirPin('musico')">🎸 Músicos</button>
+        <button class="perfil-btn" onclick="pedirPin('cantor')">🎵 Cantores</button>
+        <button class="perfil-btn" onclick="entrarPerfil('montagem')">📋 Montagem</button>
+        <button class="perfil-btn equipar-direct" onclick="entrarPerfil('equipar')">📚 Equipar (Acesso livre sem senha)</button>
+      </div>
+      <div class="pin-area hidden" id="pinArea">
+        <input type="password" id="pinInput" placeholder="PIN" maxlength="6" onkeydown="if(event.key==='Enter') validarPin()" />
+        <button class="primary" onclick="validarPin()">Entrar</button>
+      </div>
+      <p id="pinErro" style="color:var(--danger);font-size:0.82rem;margin-top:8px;"></p>
     </div>
-    <div class="toolbar">
-      <button onclick="novaMusica()">+ Nova Música</button>
-      <button onclick="exportarJSON()">Exportar JSON</button>
-      <button class="danger" onclick="resetarPadrao()">Restaurar</button>
-      <span class="status" id="statusSalvo">Salvo</span>
-    </div>
-  </header>
+  </div>
 
-  <nav class="tabs">
-    <button class="tab-btn active" id="tabBtnEstrutura" onclick="trocarAba('estrutura')">Estrutura do Culto</button>
-    <button class="tab-btn" id="tabBtnEnsaio" onclick="trocarAba('ensaio')">Visualização / Ensaio</button>
-    <button class="tab-btn" id="tabBtnEditor" onclick="trocarAba('editor')">Editar Música &amp; Blocos</button>
-    <button class="tab-btn" id="tabBtnTreino" onclick="trocarAba('treino')">Treinamento (Piano)</button>
-  </nav>
-
-  <main>
-    <!-- Barra do Culto ao Vivo: só mostra tempo/avance após iniciar -->
-    <section class="culto-bar">
-      <div class="culto-timer-info">
-        <button id="btnIniciarCulto" class="start-culto" onclick="alternarCulto()">▶ Iniciar Culto</button>
-        <span class="timer-badge" id="cultoTimer">00:00</span>
-        <span class="status-tempo oculto" id="statusTempo"></span>
+  <!-- APP PRINCIPAL -->
+  <div id="appRoot" class="hidden">
+    <header>
+      <div class="brand">
+        <h2>Culto ao Vivo</h2>
+        <span id="perfilAtivoLabel">Acesso: —</span>
       </div>
-      <div class="toolbar" id="controlesTempoPosInicio" style="display:none;">
-        <button onclick="reiniciarCronometro()">↺ Zerar tempo</button>
+      <div class="toolbar">
+        <button onclick="novaMusica()">+ Nova Música</button>
+        <button onclick="exportarJSON()">Exportar JSON</button>
+        <button onclick="voltarParaLogin()">Trocar Acesso</button>
+        <span class="status" id="statusSalvo">Salvo</span>
       </div>
-    </section>
+    </header>
 
-    <!-- Legenda e personalização rápida das 3 cores -->
-    <section class="legenda-cores">
-      <strong style="color:var(--muted);">Cores:</strong>
-      <label class="legenda-item">
-        <input type="color" id="pickCorLetra" value="#f1f5f9" oninput="atualizarCor('letra', this.value)" />
-        <span>Letra</span>
-      </label>
-      <label class="legenda-item">
-        <input type="color" id="pickCorCifra" value="#38bdf8" oninput="atualizarCor('cifra', this.value)" />
-        <span>Cifra (acordes)</span>
-      </label>
-      <label class="legenda-item">
-        <input type="color" id="pickCorDirecao" value="#fb923c" oninput="atualizarCor('direcao', this.value)" />
-        <span>Direções musicais / vozes</span>
-      </label>
-    </section>
+    <nav class="tabs">
+      <button class="tab-btn active" id="tabBtnEstrutura" onclick="trocarAba('estrutura')">Estrutura do Culto</button>
+      <button class="tab-btn" id="tabBtnMinistro" onclick="trocarAba('ministro')">Visão ao Vivo / Cifra</button>
+      <button class="tab-btn" id="tabBtnMontagem" onclick="trocarAba('montagem')">Montar Blocos</button>
+      <button class="tab-btn" id="tabBtnTreino" onclick="trocarAba('treino')">Treinamento (Piano)</button>
+      <button class="tab-btn" id="tabBtnEquipar" onclick="trocarAba('equipar')">Equipar</button>
+    </nav>
 
-    <!-- ABA 1: ESTRUTURA FIXA DO CULTO -->
-    <section id="abaEstrutura">
-      <div class="estrutura-grid" id="estruturaGrid"></div>
-    </section>
+    <main>
+      <!-- BARRA DE TEMPO: Só mostra "avance/adiante" APÓS iniciar o culto -->
+      <section class="culto-bar">
+        <div class="toolbar">
+          <button id="btnIniciarCulto" class="start-culto" onclick="alternarCulto()">▶ Iniciar Culto</button>
+          <span class="timer-badge" id="cultoTimer">00:00</span>
+          <span class="status-tempo oculto" id="statusTempo"></span>
+        </div>
+        <div class="toolbar" id="controlesEnsaio">
+          <button onclick="alternarRolagem()" id="btnRolagem">↓ Auto-rolagem</button>
+          <label style="font-size:0.82rem;color:var(--muted);display:inline-flex;align-items:center;gap:4px;">
+            BPM:
+            <input type="number" id="metronomoBpm" value="72" min="40" max="200" style="width:60px;padding:4px 6px;" />
+          </label>
+          <button onclick="alternarMetronomo()" id="btnMetronomo">♩ Metrônomo</button>
+          <button onclick="reiniciarCronometro()" id="btnZerarTempo" class="hidden">↺ Zerar tempo</button>
+        </div>
+      </section>
 
-    <!-- ABA 2: VISUALIZAÇÃO / ENSAIO COLORIDO -->
-    <section id="abaEnsaio" class="hidden">
-      <div id="ensaioContainer"></div>
-    </section>
-
-    <!-- ABA 3: EDITOR DE MÚSICA & BLOCOS (com posição numérica direta) -->
-    <section id="abaEditor" class="hidden">
-      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px;">
-        <label style="color:var(--muted);font-size:0.85rem;">Editando:</label>
-        <select id="songSelectEditor" onchange="selecionarMusica(this.value)"></select>
-        <button class="primary" onclick="adicionarBloco()">+ Bloco</button>
-      </div>
-
-      <section class="song-meta">
-        <label>
-          Título
-          <input id="metaTitulo" oninput="atualizarMeta('titulo', this.value)" />
+      <!-- BARRA DE CORES: Letra / Cifra / Direções -->
+      <section class="legenda-cores">
+        <strong style="color:var(--muted);">Cores:</strong>
+        <label class="legenda-item">
+          <input type="color" id="pickCorLetra" value="#f3ede4" oninput="atualizarCor('letra', this.value)" />
+          <span>Letra</span>
         </label>
-        <label>
-          Autor
-          <input id="metaAutor" placeholder="Ex: Miqueias Reis" oninput="atualizarMeta('autor', this.value)" />
+        <label class="legenda-item">
+          <input type="color" id="pickCorCifra" value="#4ea8de" oninput="atualizarCor('cifra', this.value)" />
+          <span>Cifra (acordes)</span>
         </label>
-        <label>
-          Tom
-          <input id="metaTom" oninput="atualizarMeta('tom', this.value)" />
-        </label>
-        <label>
-          Compasso
-          <input id="metaCompasso" oninput="atualizarMeta('compasso', this.value)" />
-        </label>
-        <label>
-          BPM
-          <input id="metaBpm" oninput="atualizarMeta('bpm', this.value)" />
-        </label>
-        <label>
-          Duração prevista (min)
-          <input id="metaDuracao" type="number" min="1" max="60" oninput="atualizarMeta('duracaoMin', this.value)" />
+        <label class="legenda-item">
+          <input type="color" id="pickCorDirecao" value="#f08c4b" oninput="atualizarCor('direcao', this.value)" />
+          <span>Direções musicais / vozes</span>
         </label>
       </section>
 
-      <section class="blocks" id="blocksContainer"></section>
-    </section>
+      <!-- ABA 1: ESTRUTURA FIXA DO CULTO -->
+      <section id="abaEstrutura">
+        <div class="estrutura-grid" id="estruturaGrid"></div>
+      </section>
 
-    <!-- ABA 4: TREINAMENTO PARA CANTORES (PIANO) -->
-    <section id="abaTreino" class="hidden">
-      <div class="training-card">
-        <div class="training-controls">
-          <div>
-            <h2 style="margin:0;color:var(--accent);font-size:1.15rem;" id="treinoTituloMusica">Treinamento Vocal — Piano</h2>
-            <p style="margin:4px 0 0;color:var(--muted);font-size:0.88rem;" id="treinoMetaMusica"></p>
+      <!-- ABA 2: VISÃO AO VIVO / ENSAIO COLORIDO -->
+      <section id="abaMinistro" class="hidden">
+        <div id="ministroContainer"></div>
+      </section>
+
+      <!-- ABA 3: MONTAR MÚSICA & BLOCOS (posição numérica direta + autor) -->
+      <section id="abaMontagem" class="hidden">
+        <div class="toolbar" style="margin-bottom:12px;">
+          <label style="color:var(--muted);font-size:0.85rem;">Música:</label>
+          <select id="songSelectMontagem" onchange="selecionarMusica(this.value)"></select>
+          <button class="primary" onclick="adicionarBloco()">+ Bloco</button>
+        </div>
+
+        <section class="song-meta">
+          <label>Título <input id="metaTitulo" oninput="atualizarMeta('titulo', this.value)" /></label>
+          <label>Autor <input id="metaAutor" placeholder="Ex: Miqueias Reis" oninput="atualizarMeta('autor', this.value)" /></label>
+          <label>Tom <input id="metaTom" oninput="atualizarMeta('tom', this.value)" /></label>
+          <label>Compasso <input id="metaCompasso" oninput="atualizarMeta('compasso', this.value)" /></label>
+          <label>BPM <input id="metaBpm" oninput="atualizarMeta('bpm', this.value)" /></label>
+          <label>Duração (min) <input id="metaDuracao" type="number" min="1" max="60" oninput="atualizarMeta('duracaoMin', this.value)" /></label>
+        </section>
+
+        <section id="blocksContainer"></section>
+      </section>
+
+      <!-- ABA 4: TREINAMENTO PARA CANTORES (PIANO) -->
+      <section id="abaTreino" class="hidden">
+        <div class="card">
+          <div class="toolbar" style="justify-content:space-between;margin-bottom:12px;">
+            <div>
+              <h3 style="margin:0;color:var(--accent);" id="treinoTituloMusica">Treinamento Vocal — Piano</h3>
+              <p style="margin:4px 0 0;color:var(--muted);font-size:0.88rem;" id="treinoMetaMusica"></p>
+            </div>
+            <div class="toolbar">
+              <select id="songSelectTreino" onchange="selecionarMusica(this.value)"></select>
+              <button class="primary" onclick="tocarAcordeDoTom()">♪ Acorde do Tom</button>
+              <button onclick="tocarEscalaDoTom()">♩ Arpejo</button>
+            </div>
           </div>
-          <div class="toolbar">
-            <select id="songSelectTreino" onchange="selecionarMusica(this.value)"></select>
-            <button class="primary" onclick="tocarAcordeDoTom()">♪ Acorde do Tom</button>
-            <button onclick="tocarEscalaDoTom()">♩ Arpejo</button>
+          <p style="color:var(--muted);font-size:0.9rem;margin:0 0 10px;">
+            Última nota tocada: <strong id="notaAtual" style="color:var(--accent);">—</strong>
+          </p>
+          <div class="piano-wrap"><div class="piano" id="piano"></div></div>
+        </div>
+        <div class="card">
+          <h4 style="margin:0 0 10px;">Cifra colorida de apoio</h4>
+          <div id="treinoBlocos"></div>
+        </div>
+      </section>
+
+      <!-- ABA 5: EQUIPAR (estudo em 2 colunas, sem senha) -->
+      <section id="abaEquipar" class="hidden">
+        <div class="equipar-grid">
+          <div class="card">
+            <span class="badge-midia">Mídia de Louvor</span>
+            <h3 style="margin:8px 0 6px;">Materiais &amp; Referências</h3>
+            <p style="color:var(--muted);font-size:0.88rem;margin:0 0 10px;">Links e referências de ensaio para adoradores, músicos e cantores.</p>
+            <textarea id="equiparMidiaNotas" class="cifra-editor" style="min-height:160px;" placeholder="Cole links de vídeos, áudios de referência e observações..." oninput="salvarEquipar()"></textarea>
+          </div>
+          <div class="card">
+            <span class="badge-estudo">Estudo &amp; Aprofundamento</span>
+            <h3 style="margin:8px 0 6px;">Notas &amp; Comentários</h3>
+            <p style="color:var(--muted);font-size:0.88rem;margin:0 0 10px;">Anotações bíblicas, direções espirituais e comentários do grupo.</p>
+            <textarea id="equiparEstudoNotas" class="cifra-editor" style="min-height:160px;" placeholder="Escreva versículos, comentários e reflexões para o culto..." oninput="salvarEquipar()"></textarea>
           </div>
         </div>
-
-        <div class="note-readout" style="margin-bottom:10px;">
-          Última nota tocada: <strong id="notaAtual">—</strong>
-          &nbsp;|&nbsp; As teclas com borda inferior azul pertencem ao acorde principal do tom.
-        </div>
-
-        <div class="piano-wrap">
-          <div class="piano" id="piano"></div>
-        </div>
-      </div>
-
-      <div class="training-card">
-        <h3 style="margin:0 0 10px;color:var(--text);font-size:1rem;">Apoio visual colorido</h3>
-        <div id="treinoBlocos"></div>
-      </div>
-    </section>
-  </main>
+      </section>
+    </main>
+  </div>
 
   <script>
-    const STORAGE_KEY = "culto_ao_vivo_estrutura_fixa_v3";
+    const STORAGE_KEY = "culto_ao_vivo_completo_v4";
+    const PINS = { adorador: "1111", musico: "2222", cantor: "3333" };
 
     const DADOS_PADRAO = {
       musicaAtivaId: "eu-clamo-cristo",
-      cores: {
-        letra: "#f1f5f9",
-        cifra: "#38bdf8",
-        direcao: "#fb923c"
-      },
+      cores: { letra: "#f3ede4", cifra: "#4ea8de", direcao: "#f08c4b" },
+      equipar: { midia: "", estudo: "" },
       estrutura: [
         { id: "slot-1", nome: "01. Abertura", musicaId: "eu-clamo-cristo" },
         { id: "slot-2", nome: "02. Louvor 1", musicaId: "minha-rocha" },
@@ -689,39 +720,15 @@
           duracaoMin: 7,
           blocos: [
             { titulo: "INTRO", cifra: "( E / E4 / C#m / A )" },
-            {
-              titulo: "NICOLAS — suave",
-              cifra: "  E       E4    E\nQuero invocar o nome, Cristo\nC#m\nSobre cada mente e coração\nA\nEu sei que existe paz em Tua presença\nE\nClamo Cristo"
-            },
-            {
-              titulo: "ISABELLY + YASMIN — sobe",
-              cifra: "  E       E4    E\nQuero invocar o nome, Cristo\nC#m\nBuscar e receber libertação\nA\nPreciso de esperança e liberdade\nE\nClamo Cristo"
-            },
-            {
-              titulo: "TODOS — sobe",
-              cifra: " B           A\nTeu nome é força, Teu nome é cura\n E\nTu és meu Sol\n B         E/G#          A\nQuebra as muralhas, brilha entre as trevas\n E\nSê meu farol"
-            },
-            {
-              titulo: "PONTE — NICOLAS — desce",
-              cifra: "  B\nTeu nome é cura\n  A\nÉ poderoso\n  E\nTeu nome é vida\n  B         E/G#\nDestrói cadeias\n  A\nDissipa as trevas\n  E      E4     E\nÉs meu farol"
-            },
+            { titulo: "NICOLAS — suave", cifra: "  E       E4    E\nQuero invocar o nome, Cristo\nC#m\nSobre cada mente e coração\nA\nEu sei que existe paz em Tua presença\nE\nClamo Cristo" },
+            { titulo: "ISABELLY + YASMIN — sobe", cifra: "  E       E4    E\nQuero invocar o nome, Cristo\nC#m\nBuscar e receber libertação\nA\nPreciso de esperança e liberdade\nE\nClamo Cristo" },
+            { titulo: "TODOS — sobe", cifra: " B           A\nTeu nome é força, Teu nome é cura\n E\nTu és meu Sol\n B         E/G#          A\nQuebra as muralhas, brilha entre as trevas\n E\nSê meu farol" },
+            { titulo: "PONTE — NICOLAS — desce", cifra: "  B\nTeu nome é cura\n  A\nÉ poderoso\n  E\nTeu nome é vida\n  B         E/G#\nDestrói cadeias\n  A\nDissipa as trevas\n  E      E4     E\nÉs meu farol" },
             { titulo: "TRANSIÇÃO — desce", cifra: "( E / E/G# / A / B )" },
-            {
-              titulo: "NICOLAS + CORAL (entra em 'glória') — 1ª vez",
-              cifra: "          E\nA Ele a [CORAL: GLÓRIA]\n          C#m\nA Ele a glória\n          A\nA Ele a glória\n          B\nPra sempre, amém"
-            },
-            {
-              titulo: "TODOS — 2ª vez",
-              cifra: "          E\nA Ele a glória\n          C#m\nA Ele a glória\n          A\nA Ele a glória\n          B\nPra sempre, amém"
-            },
-            {
-              titulo: "LUCA + CORAL — desce",
-              cifra: "        E                 E/G#\nPorque Dele e por Ele\n        A                 B\nPara Ele são todas as coisas"
-            },
-            {
-              titulo: "CORAL — final",
-              cifra: "          E\nA Ele a glória\n          C#m\nA Ele a glória\n          A         B       E\nPra sempre, amém"
-            }
+            { titulo: "NICOLAS + CORAL (entra em 'glória') — 1ª vez", cifra: "          E\nA Ele a [CORAL: GLÓRIA]\n          C#m\nA Ele a glória\n          A\nA Ele a glória\n          B\nPra sempre, amém" },
+            { titulo: "TODOS — 2ª vez", cifra: "          E\nA Ele a glória\n          C#m\nA Ele a glória\n          A\nA Ele a glória\n          B\nPra sempre, amém" },
+            { titulo: "LUCA + CORAL — desce", cifra: "        E                 E/G#\nPorque Dele e por Ele\n        A                 B\nPara Ele são todas as coisas" },
+            { titulo: "CORAL — final", cifra: "          E\nA Ele a glória\n          C#m\nA Ele a glória\n          A         B       E\nPra sempre, amém" }
           ]
         },
         {
@@ -734,40 +741,30 @@
           duracaoMin: 5,
           blocos: [
             { titulo: "INTRO", cifra: "( G / D / Em / C )" },
-            {
-              titulo: "NICOLAS — suave",
-              cifra: "  G          D                 Em\nEstar próximo de ti a cada amanhecer.\n                 C\nAs guerras acontecem, mas eu vou vencer.\n  G          D                 Em\nTu és meu Deus, meu protetor, amigo, salvador.\n  C                                      G   D     Em    C\nBendito rei da glória, meu eterno pai de amoooor oooo ooooo ooooo"
-            },
-            {
-              titulo: "ISABELLY + YASMIN — sobe",
-              cifra: "  G        D          Em\nÉs minha rocha e meu escudo\n  C            G\nEle me protege e eu me sinto seguro.\n  D             Em\nNele eu posso confiar e descansar\n  C            G\npois ele é a força que não falhará."
-            },
-            {
-              titulo: "FINAL — TODOS — desce e encerra",
-              cifra: "( C / G / D / Em / C / G )\nQue não falhará. Que não falhará. Que não falhará."
-            }
+            { titulo: "NICOLAS — suave", cifra: "  G          D                 Em\nEstar próximo de ti a cada amanhecer.\n                 C\nAs guerras acontecem, mas eu vou vencer.\n  G          D                 Em\nTu és meu Deus, meu protetor, amigo, salvador.\n  C                                      G   D     Em    C\nBendito rei da glória, meu eterno pai de amoooor oooo ooooo ooooo" },
+            { titulo: "ISABELLY + YASMIN — sobe", cifra: "  G        D          Em\nÉs minha rocha e meu escudo\n  C            G\nEle me protege e eu me sinto seguro.\n  D             Em\nNele eu posso confiar e descansar\n  C            G\npois ele é a força que não falhará." },
+            { titulo: "FINAL — TODOS — desce e encerra", cifra: "( C / G / D / Em / C / G )\nQue não falhará. Que não falhará. Que não falhará." }
           ]
         }
       ]
     };
 
     let estado = carregarEstado();
+    let perfilPendente = null;
+    let perfilAtual = "";
     let cultoIniciado = false;
     let segundosCulto = 0;
     let intervaloCulto = null;
+    let intervaloRolagem = null;
+    let intervaloMetronomo = null;
 
     function carregarEstado() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return structuredClone(DADOS_PADRAO);
         const p = JSON.parse(raw);
-        if (!Array.isArray(p.musicas) || !Array.isArray(p.estrutura)) {
-          return structuredClone(DADOS_PADRAO);
-        }
-        return p;
-      } catch {
-        return structuredClone(DADOS_PADRAO);
-      }
+        return (Array.isArray(p.musicas) && Array.isArray(p.estrutura)) ? p : structuredClone(DADOS_PADRAO);
+      } catch { return structuredClone(DADOS_PADRAO); }
     }
 
     function salvarEstado() {
@@ -775,9 +772,47 @@
       const el = document.getElementById("statusSalvo");
       el.textContent = "Salvo";
       clearTimeout(window.__salvoTimer);
-      window.__salvoTimer = setTimeout(() => { el.textContent = ""; }, 1300);
+      window.__salvoTimer = setTimeout(() => { el.textContent = ""; }, 1200);
     }
 
+    /* ---------- Acessos / Login ---------- */
+    function pedirPin(perfil) {
+      perfilPendente = perfil;
+      document.getElementById("pinArea").classList.remove("hidden");
+      document.getElementById("pinInput").value = "";
+      document.getElementById("pinErro").textContent = "";
+      document.getElementById("pinInput").focus();
+    }
+
+    function validarPin() {
+      const pin = document.getElementById("pinInput").value.trim();
+      if (pin === PINS[perfilPendente]) {
+        entrarPerfil(perfilPendente);
+      } else {
+        document.getElementById("pinErro").textContent = "PIN incorreto. (Dica padrão: 1111 / 2222 / 3333)";
+      }
+    }
+
+    function entrarPerfil(perfil) {
+      perfilAtual = perfil;
+      const nomes = { adorador: "Adorador (Ministro)", musico: "Músicos", cantor: "Cantores", montagem: "Montagem", equipar: "Equipar" };
+      document.getElementById("perfilAtivoLabel").textContent = "Acesso: " + (nomes[perfil] || perfil);
+      document.getElementById("loginOverlay").classList.add("hidden");
+      document.getElementById("appRoot").classList.remove("hidden");
+      if (perfil === "equipar") trocarAba("equipar");
+      else if (perfil === "cantor") trocarAba("treino");
+      else if (perfil === "montagem") trocarAba("montagem");
+      else trocarAba("estrutura");
+      renderizarTudo();
+    }
+
+    function voltarParaLogin() {
+      document.getElementById("appRoot").classList.add("hidden");
+      document.getElementById("loginOverlay").classList.remove("hidden");
+      document.getElementById("pinArea").classList.add("hidden");
+    }
+
+    /* ---------- Cores ---------- */
     function aplicarCores() {
       const c = estado.cores || DADOS_PADRAO.cores;
       document.documentElement.style.setProperty("--cor-letra", c.letra);
@@ -794,48 +829,33 @@
       salvarEstado();
     }
 
-    function buscarMusica(id) {
-      return estado.musicas.find(m => m.id === id) || null;
-    }
-
-    function musicaAtiva() {
-      return buscarMusica(estado.musicaAtivaId) || estado.musicas[0];
-    }
-
-    function selecionarMusica(id) {
-      if (!id) return;
-      estado.musicaAtivaId = id;
-      salvarEstado();
-      renderizarTudo();
-    }
+    function buscarMusica(id) { return estado.musicas.find(m => m.id === id) || null; }
+    function musicaAtiva() { return buscarMusica(estado.musicaAtivaId) || estado.musicas[0]; }
+    function selecionarMusica(id) { if (!id) return; estado.musicaAtivaId = id; salvarEstado(); renderizarTudo(); }
 
     function trocarAba(aba) {
-      const abas = ["estrutura", "ensaio", "editor", "treino"];
-      abas.forEach(nome => {
+      ["estrutura", "ministro", "montagem", "treino", "equipar"].forEach(nome => {
         const cap = nome.charAt(0).toUpperCase() + nome.slice(1);
         document.getElementById("aba" + cap).classList.toggle("hidden", nome !== aba);
         document.getElementById("tabBtn" + cap).classList.toggle("active", nome === aba);
       });
-      if (aba === "ensaio") renderizarEnsaio();
-      if (aba === "editor") renderizarEditor();
+      if (aba === "ministro") renderizarMinistro();
+      if (aba === "montagem") renderizarMontagem();
       if (aba === "treino") renderizarTreinamento();
+      if (aba === "equipar") carregarEquipar();
     }
 
     /* ---------- Culto ao Vivo / Tempo (somente após iniciar) ---------- */
     function alternarCulto() {
       const btn = document.getElementById("btnIniciarCulto");
-      const controles = document.getElementById("controlesTempoPosInicio");
+      const btnZerar = document.getElementById("btnZerarTempo");
       if (!cultoIniciado) {
         cultoIniciado = true;
         btn.textContent = "■ Encerrar Culto";
         btn.classList.remove("start-culto");
         btn.classList.add("stop-culto");
-        controles.style.display = "flex";
-        if (intervaloCulto) clearInterval(intervaloCulto);
-        intervaloCulto = setInterval(() => {
-          segundosCulto++;
-          atualizarPainelTempo();
-        }, 1000);
+        btnZerar.classList.remove("hidden");
+        intervaloCulto = setInterval(() => { segundosCulto++; atualizarPainelTempo(); }, 1000);
         atualizarPainelTempo();
       } else {
         cultoIniciado = false;
@@ -844,81 +864,95 @@
         btn.textContent = "▶ Iniciar Culto";
         btn.classList.remove("stop-culto");
         btn.classList.add("start-culto");
-        controles.style.display = "none";
+        btnZerar.classList.add("hidden");
         const st = document.getElementById("statusTempo");
         st.textContent = "";
         st.className = "status-tempo oculto";
       }
     }
 
-    function reiniciarCronometro() {
-      segundosCulto = 0;
-      atualizarPainelTempo();
-    }
+    function reiniciarCronometro() { segundosCulto = 0; atualizarPainelTempo(); }
 
     function atualizarPainelTempo() {
       const mm = String(Math.floor(segundosCulto / 60)).padStart(2, "0");
       const ss = String(segundosCulto % 60).padStart(2, "0");
       document.getElementById("cultoTimer").textContent = `${mm}:${ss}`;
-
       const st = document.getElementById("statusTempo");
-      if (!cultoIniciado) {
-        st.textContent = "";
-        st.className = "status-tempo oculto";
-        return;
-      }
+      if (!cultoIniciado) { st.textContent = ""; st.className = "status-tempo oculto"; return; }
+      const dur = Math.max(60, (parseInt(musicaAtiva()?.duracaoMin, 10) || 5) * 60);
+      const rest = dur - segundosCulto;
+      if (rest > 90) { st.textContent = "No tempo"; st.className = "status-tempo ok"; }
+      else if (rest > 0) { st.textContent = `Atenção: faltam ${Math.ceil(rest / 60)} min`; st.className = "status-tempo adiante"; }
+      else { st.textContent = "Avance / Adiante — tempo esgotado"; st.className = "status-tempo avance"; }
+    }
 
-      const m = musicaAtiva();
-      const duracaoSeg = Math.max(60, (parseInt(m?.duracaoMin, 10) || 5) * 60);
-      const restante = duracaoSeg - segundosCulto;
-
-      if (restante > 90) {
-        st.textContent = "No tempo";
-        st.className = "status-tempo ok";
-      } else if (restante > 0) {
-        st.textContent = `Atenção: faltam ${Math.ceil(restante / 60)} min`;
-        st.className = "status-tempo adiante";
+    /* ---------- Auto-rolagem e Metrônomo ---------- */
+    function alternarRolagem() {
+      const btn = document.getElementById("btnRolagem");
+      if (intervaloRolagem) {
+        clearInterval(intervaloRolagem); intervaloRolagem = null;
+        btn.textContent = "↓ Auto-rolagem";
       } else {
-        st.textContent = "Avance / Adiante — tempo esgotado";
-        st.className = "status-tempo avance";
+        intervaloRolagem = setInterval(() => window.scrollBy(0, 1), 60);
+        btn.textContent = "■ Parar rolagem";
       }
     }
 
-    /* ---------- Classificador visual: Letra / Cifra / Direções ---------- */
-    function escapeHtml(str) {
-      return String(str ?? "")
-        .replaceAll("&", "&amp;")
-        .replaceAll("<", "&lt;")
-        .replaceAll(">", "&gt;")
-        .replaceAll('"', "&quot;");
+    let audioCtx = null;
+    function garantirAudioCtx() {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+    }
+
+    function clickMetronomo() {
+      garantirAudioCtx();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(980, audioCtx.currentTime);
+      gain.gain.setValueAtTime(0.18, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.05);
+      osc.connect(gain); gain.connect(audioCtx.destination);
+      osc.start(); osc.stop(audioCtx.currentTime + 0.06);
+    }
+
+    function alternarMetronomo() {
+      const btn = document.getElementById("btnMetronomo");
+      if (intervaloMetronomo) {
+        clearInterval(intervaloMetronomo); intervaloMetronomo = null;
+        btn.textContent = "♩ Metrônomo";
+      } else {
+        const bpm = Math.max(40, Math.min(200, parseInt(document.getElementById("metronomoBpm").value, 10) || 72));
+        clickMetronomo();
+        intervaloMetronomo = setInterval(clickMetronomo, Math.round(60000 / bpm));
+        btn.textContent = "■ Parar";
+      }
+    }
+
+    /* ---------- Classificador de Cores (Letra / Cifra / Direções) ---------- */
+    function escapeHtml(s) {
+      return String(s ?? "").replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
     }
 
     function ehLinhaDeCifra(linha) {
       const limpa = linha.trim();
       if (!limpa) return false;
-      // Remove parênteses, barras e símbolos de repetição
       const semSimbolos = limpa.replace(/[()\/%|•,\-]+/g, " ").trim();
       if (!semSimbolos) return false;
       const tokens = semSimbolos.split(/\s+/);
-      const regexAcorde = /^[A-G][#b]?(m|maj|min|sus|dim|aug|add)?[0-9]*(\/[A-G][#b]?)?$/;
-      const qtdAcordes = tokens.filter(t => regexAcorde.test(t)).length;
-      return qtdAcordes > 0 && (qtdAcordes / tokens.length) >= 0.7;
+      const regex = /^[A-G][#b]?(m|maj|min|sus|dim|aug|add)?[0-9]*(\/[A-G][#b]?)?$/;
+      const acordes = tokens.filter(t => regex.test(t)).length;
+      return acordes > 0 && (acordes / tokens.length) >= 0.7;
     }
 
     function renderizarCifraColorida(texto) {
-      const linhas = String(texto ?? "").split("\n");
-      return linhas.map(linha => {
+      return String(texto ?? "").split("\n").map(linha => {
         const t = linha.trim();
-        // Linha que começa com colchete ou indica direção musical clara
         if (/^\[.*\]$/.test(t) || /^(intro|ponte|transição|transicao|final|refrão|refrao|coro|verso)/i.test(t)) {
           return `<div class="linha-direcao">${escapeHtml(linha)}</div>`;
         }
-        if (ehLinhaDeCifra(linha)) {
-          return `<div class="linha-cifra">${escapeHtml(linha)}</div>`;
-        }
-        // Letra com possíveis marcações inline [CORAL: GLÓRIA] ou (2x)
-        let segura = escapeHtml(linha);
-        segura = segura.replace(/(\[[^\]]+\]|\(\s*\d+x\s*\))/gi, `<span class="tag-direcao">$1</span>`);
+        if (ehLinhaDeCifra(linha)) return `<div class="linha-cifra">${escapeHtml(linha)}</div>`;
+        let segura = escapeHtml(linha).replace(/(\[[^\]]+\]|\(\s*\d+x\s*\))/gi, `<span class="tag-direcao">$1</span>`);
         return `<div class="linha-letra">${segura || "&nbsp;"}</div>`;
       }).join("");
     }
@@ -934,7 +968,7 @@
       atualizarPainelTempo();
     }
 
-    function abrirSlotNaAba(musicaId, aba) {
+    function abrirSlot(musicaId, aba) {
       if (!musicaId) return;
       estado.musicaAtivaId = musicaId;
       salvarEstado();
@@ -942,165 +976,100 @@
     }
 
     function renderizarEstrutura() {
-      const grid = document.getElementById("estruturaGrid");
-      const optionsBase = `<option value="">— Escolher música —</option>` +
+      const opts = `<option value="">— Escolher música —</option>` +
         estado.musicas.map(m => `<option value="${m.id}">${escapeHtml(m.titulo)}${m.tom ? ` (${escapeHtml(m.tom)})` : ""}</option>`).join("");
-
-      grid.innerHTML = estado.estrutura.map((slot, i) => {
+      document.getElementById("estruturaGrid").innerHTML = estado.estrutura.map((slot, i) => {
         const m = buscarMusica(slot.musicaId);
-        const selClass = (m && m.id === estado.musicaAtivaId) ? "selecionado" : "";
         return `
-          <article class="slot-card ${selClass}">
+          <article class="slot-card ${m && m.id === estado.musicaAtivaId ? "selecionado" : ""}">
             <div class="slot-top">
               <span class="slot-label">${escapeHtml(slot.nome)}</span>
-              <span class="slot-badge-pos">FIXO #${i + 1}</span>
+              <span class="slot-badge">FIXO #${i + 1}</span>
             </div>
             <select onchange="definirMusicaNoSlot('${slot.id}', this.value)">
-              ${optionsBase.replace(`value="${slot.musicaId}"`, `value="${slot.musicaId}" selected`)}
+              ${opts.replace(`value="${slot.musicaId}"`, `value="${slot.musicaId}" selected`)}
             </select>
             ${m ? `
               <div class="slot-meta">
                 ${m.autor ? `<strong>${escapeHtml(m.autor)}</strong> • ` : ""}
                 Tom: <strong style="color:var(--cor-cifra);">${escapeHtml(m.tom || "—")}</strong> •
-                ${escapeHtml(m.compasso || "4/4")} •
-                ${escapeHtml(m.bpm || "—")} BPM •
-                ${m.duracaoMin || 5} min
+                ${escapeHtml(m.bpm || "—")} BPM • ${m.duracaoMin || 5} min
               </div>
-              <div class="slot-actions">
-                <button class="primary" onclick="abrirSlotNaAba('${m.id}', 'ensaio')">Ver Cifra</button>
-                <button onclick="abrirSlotNaAba('${m.id}', 'editor')">Editar Blocos</button>
-                <button onclick="abrirSlotNaAba('${m.id}', 'treino')">Piano</button>
+              <div class="toolbar">
+                <button class="primary" onclick="abrirSlot('${m.id}', 'ministro')">Ver Cifra</button>
+                <button onclick="abrirSlot('${m.id}', 'montagem')">Montar</button>
+                <button onclick="abrirSlot('${m.id}', 'treino')">Piano</button>
               </div>
-            ` : `<div class="slot-meta">Selecione uma música para fixar neste momento do culto.</div>`}
+            ` : `<div class="slot-meta">Clique acima para fixar uma música neste momento.</div>`}
           </article>
         `;
       }).join("");
     }
 
-    /* ---------- Visualização / Ensaio ---------- */
-    function renderizarEnsaio() {
-      const container = document.getElementById("ensaioContainer");
+    function renderizarMinistro() {
       const m = musicaAtiva();
-      if (!m) {
-        container.innerHTML = `<p style="color:var(--muted);">Selecione uma música na Estrutura do Culto.</p>`;
-        return;
-      }
-
-      const info = [
-        m.autor ? `Autor: ${escapeHtml(m.autor)}` : null,
-        `Tom: <strong style="color:var(--cor-cifra);">${escapeHtml(m.tom || "—")}</strong>`,
-        `${escapeHtml(m.compasso || "4/4")}`,
-        `${escapeHtml(m.bpm || "—")} BPM`
-      ].filter(Boolean).join(" • ");
-
-      container.innerHTML = `
-        <div class="training-card" style="margin-bottom:14px;">
-          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;">
-            <div>
-              <h2 style="margin:0;color:var(--accent);font-size:1.3rem;">${escapeHtml(m.titulo)}</h2>
-              <p style="margin:4px 0 0;color:var(--muted);font-size:0.9rem;">${info}</p>
-            </div>
-            <button onclick="trocarAba('editor')">Editar esta música</button>
+      document.getElementById("ministroContainer").innerHTML = `
+        <div class="card">
+          <h2 style="margin:0;color:var(--accent);">${escapeHtml(m.titulo)}</h2>
+          <p style="margin:4px 0 0;color:var(--muted);font-size:0.9rem;">
+            ${m.autor ? `Autor: ${escapeHtml(m.autor)} • ` : ""}Tom: <strong style="color:var(--cor-cifra);">${escapeHtml(m.tom || "—")}</strong> • ${escapeHtml(m.compasso || "4/4")} • ${escapeHtml(m.bpm || "—")} BPM
+          </p>
+        </div>
+        ${m.blocos.map((b, i) => `
+          <div class="card">
+            <div class="titulo-direcao">#${i + 1} — ${escapeHtml(b.titulo)}</div>
+            <div class="cifra-render">${renderizarCifraColorida(b.cifra)}</div>
           </div>
-        </div>
-        <div class="blocks">
-          ${m.blocos.map((b, i) => `
-            <article class="block">
-              <div class="titulo-direcao">#${i + 1} — ${escapeHtml(b.titulo)}</div>
-              <div class="cifra-render">${renderizarCifraColorida(b.cifra)}</div>
-            </article>
-          `).join("")}
-        </div>
+        `).join("")}
       `;
     }
 
-    /* ---------- Editor de Música & Blocos ---------- */
-    function popularSelectsMusica() {
-      const html = estado.musicas.map(m =>
-        `<option value="${m.id}" ${m.id === musicaAtiva().id ? "selected" : ""}>${escapeHtml(m.titulo)}</option>`
-      ).join("");
-      document.getElementById("songSelectEditor").innerHTML = html;
+    /* ---------- Montar Blocos (posição numérica direta) ---------- */
+    function popularSelects() {
+      const html = estado.musicas.map(m => `<option value="${m.id}" ${m.id === musicaAtiva().id ? "selected" : ""}>${escapeHtml(m.titulo)}</option>`).join("");
+      document.getElementById("songSelectMontagem").innerHTML = html;
       document.getElementById("songSelectTreino").innerHTML = html;
     }
 
-    function moverBlocoParaPosicao(indiceAtual, novaPosicaoTexto) {
+    function moverBlocoParaPosicao(indiceAtual, val) {
       const blocos = musicaAtiva().blocos;
-      let novaPosicao = parseInt(novaPosicaoTexto, 10) - 1;
-      if (isNaN(novaPosicao)) { renderizarEditor(); return; }
-      if (novaPosicao < 0) novaPosicao = 0;
-      if (novaPosicao >= blocos.length) novaPosicao = blocos.length - 1;
-      if (novaPosicao === indiceAtual) return;
-      const [blocoMovido] = blocos.splice(indiceAtual, 1);
-      blocos.splice(novaPosicao, 0, blocoMovido);
+      let nova = parseInt(val, 10) - 1;
+      if (isNaN(nova)) { renderizarMontagem(); return; }
+      nova = Math.max(0, Math.min(blocos.length - 1, nova));
+      if (nova === indiceAtual) return;
+      const [movido] = blocos.splice(indiceAtual, 1);
+      blocos.splice(nova, 0, movido);
       salvarEstado();
-      renderizarEditor();
+      renderizarMontagem();
     }
 
     function atualizarMeta(campo, valor) {
       musicaAtiva()[campo] = valor;
       salvarEstado();
-      if (campo === "titulo") popularSelectsMusica();
+      if (campo === "titulo") popularSelects();
       renderizarEstrutura();
       if (cultoIniciado) atualizarPainelTempo();
     }
 
-    function atualizarBloco(index, campo, valor) {
-      musicaAtiva().blocos[index][campo] = valor;
-      salvarEstado();
-    }
-
-    function adicionarBloco() {
-      musicaAtiva().blocos.push({ titulo: "NOVO BLOCO", cifra: "" });
-      salvarEstado();
-      renderizarEditor();
-    }
-
-    function duplicarBloco(index) {
-      const blocos = musicaAtiva().blocos;
-      const copia = { ...blocos[index], titulo: blocos[index].titulo + " (cópia)" };
-      blocos.splice(index + 1, 0, copia);
-      salvarEstado();
-      renderizarEditor();
-    }
-
-    function removerBloco(index) {
-      const blocos = musicaAtiva().blocos;
-      if (blocos.length <= 1) return;
-      blocos.splice(index, 1);
-      salvarEstado();
-      renderizarEditor();
-    }
+    function atualizarBloco(i, campo, valor) { musicaAtiva().blocos[i][campo] = valor; salvarEstado(); }
+    function adicionarBloco() { musicaAtiva().blocos.push({ titulo: "NOVO BLOCO", cifra: "" }); salvarEstado(); renderizarMontagem(); }
+    function duplicarBloco(i) { const b = musicaAtiva().blocos; b.splice(i + 1, 0, { ...b[i], titulo: b[i].titulo + " (cópia)" }); salvarEstado(); renderizarMontagem(); }
+    function removerBloco(i) { const b = musicaAtiva().blocos; if (b.length <= 1) return; b.splice(i, 1); salvarEstado(); renderizarMontagem(); }
 
     function novaMusica() {
       const nome = prompt("Nome da música:");
       if (!nome) return;
       const autor = prompt("Autor (opcional):") || "";
       const id = "m-" + Date.now();
-      estado.musicas.push({
-        id,
-        titulo: nome.trim(),
-        autor: autor.trim(),
-        tom: "G",
-        compasso: "4/4",
-        bpm: "72",
-        duracaoMin: 5,
-        blocos: [{ titulo: "INTRO", cifra: "( G / D / Em / C )" }]
-      });
+      estado.musicas.push({ id, titulo: nome.trim(), autor: autor.trim(), tom: "G", compasso: "4/4", bpm: "72", duracaoMin: 5, blocos: [{ titulo: "INTRO", cifra: "( G / D / Em / C )" }] });
       estado.musicaAtivaId = id;
       salvarEstado();
       renderizarTudo();
-      trocarAba("editor");
+      trocarAba("montagem");
     }
 
-    function ajustarAlturasTextarea() {
-      document.querySelectorAll(".cifra-editor").forEach(ta => {
-        ta.style.height = "auto";
-        ta.style.height = Math.max(120, ta.scrollHeight + 8) + "px";
-      });
-    }
-
-    function renderizarEditor() {
-      popularSelectsMusica();
+    function renderizarMontagem() {
+      popularSelects();
       const m = musicaAtiva();
       document.getElementById("metaTitulo").value = m.titulo || "";
       document.getElementById("metaAutor").value = m.autor || "";
@@ -1108,91 +1077,49 @@
       document.getElementById("metaCompasso").value = m.compasso || "";
       document.getElementById("metaBpm").value = m.bpm || "";
       document.getElementById("metaDuracao").value = m.duracaoMin || 5;
-
       const total = m.blocos.length;
       document.getElementById("blocksContainer").innerHTML = m.blocos.map((b, i) => `
-        <article class="block">
+        <article class="card">
           <div class="block-head">
             <div class="block-left">
               <div class="posicao-bloco">
-                <label title="Digite a posição do bloco">#</label>
-                <input
-                  type="number"
-                  min="1"
-                  max="${total}"
-                  value="${i + 1}"
-                  class="input-posicao"
-                  onchange="moverBlocoParaPosicao(${i}, this.value)"
-                  onkeydown="if(event.key==='Enter') this.blur()"
-                />
+                <label>#</label>
+                <input type="number" min="1" max="${total}" value="${i + 1}" class="input-posicao" onchange="moverBlocoParaPosicao(${i}, this.value)" onkeydown="if(event.key==='Enter') this.blur()" />
               </div>
-              <input
-                type="text"
-                class="block-title"
-                value="${escapeHtml(b.titulo)}"
-                oninput="atualizarBloco(${i}, 'titulo', this.value)"
-              />
+              <input type="text" class="block-title" value="${escapeHtml(b.titulo)}" oninput="atualizarBloco(${i}, 'titulo', this.value)" />
             </div>
-            <div class="block-actions">
+            <div class="toolbar">
               <button onclick="duplicarBloco(${i})">Duplicar</button>
               <button class="danger" onclick="removerBloco(${i})">Excluir</button>
             </div>
           </div>
-          <textarea
-            class="cifra-editor"
-            oninput="atualizarBloco(${i}, 'cifra', this.value); ajustarAlturasTextarea();"
-          >${escapeHtml(b.cifra)}</textarea>
+          <textarea class="cifra-editor" oninput="atualizarBloco(${i}, 'cifra', this.value)">${escapeHtml(b.cifra)}</textarea>
         </article>
       `).join("");
-      ajustarAlturasTextarea();
     }
 
-    /* ---------- Piano Interativo (Aba Treinamento) ---------- */
-    let audioCtx = null;
+    /* ---------- Piano Interativo ---------- */
     const NOTAS_PIANO = [
-      { nota: "C3", freq: 130.81, preta: false },
-      { nota: "C#3", freq: 138.59, preta: true },
-      { nota: "D3", freq: 146.83, preta: false },
-      { nota: "D#3", freq: 155.56, preta: true },
-      { nota: "E3", freq: 164.81, preta: false },
-      { nota: "F3", freq: 174.61, preta: false },
-      { nota: "F#3", freq: 185.00, preta: true },
-      { nota: "G3", freq: 196.00, preta: false },
-      { nota: "G#3", freq: 207.65, preta: true },
-      { nota: "A3", freq: 220.00, preta: false },
-      { nota: "A#3", freq: 233.08, preta: true },
-      { nota: "B3", freq: 246.94, preta: false },
-      { nota: "C4", freq: 261.63, preta: false },
-      { nota: "C#4", freq: 277.18, preta: true },
-      { nota: "D4", freq: 293.66, preta: false },
-      { nota: "D#4", freq: 311.13, preta: true },
-      { nota: "E4", freq: 329.63, preta: false },
-      { nota: "F4", freq: 349.23, preta: false },
-      { nota: "F#4", freq: 369.99, preta: true },
-      { nota: "G4", freq: 392.00, preta: false },
-      { nota: "G#4", freq: 415.30, preta: true },
-      { nota: "A4", freq: 440.00, preta: false },
-      { nota: "A#4", freq: 466.16, preta: true },
-      { nota: "B4", freq: 493.88, preta: false },
+      { nota: "C3", freq: 130.81, preta: false }, { nota: "C#3", freq: 138.59, preta: true },
+      { nota: "D3", freq: 146.83, preta: false }, { nota: "D#3", freq: 155.56, preta: true },
+      { nota: "E3", freq: 164.81, preta: false }, { nota: "F3", freq: 174.61, preta: false },
+      { nota: "F#3", freq: 185.00, preta: true }, { nota: "G3", freq: 196.00, preta: false },
+      { nota: "G#3", freq: 207.65, preta: true }, { nota: "A3", freq: 220.00, preta: false },
+      { nota: "A#3", freq: 233.08, preta: true }, { nota: "B3", freq: 246.94, preta: false },
+      { nota: "C4", freq: 261.63, preta: false }, { nota: "C#4", freq: 277.18, preta: true },
+      { nota: "D4", freq: 293.66, preta: false }, { nota: "D#4", freq: 311.13, preta: true },
+      { nota: "E4", freq: 329.63, preta: false }, { nota: "F4", freq: 349.23, preta: false },
+      { nota: "F#4", freq: 369.99, preta: true }, { nota: "G4", freq: 392.00, preta: false },
+      { nota: "G#4", freq: 415.30, preta: true }, { nota: "A4", freq: 440.00, preta: false },
+      { nota: "A#4", freq: 466.16, preta: true }, { nota: "B4", freq: 493.88, preta: false },
       { nota: "C5", freq: 523.25, preta: false }
     ];
-
     const TRIADES = {
-      C: ["C4", "E4", "G4"],
-      D: ["D4", "F#4", "A4"],
-      E: ["E4", "G#4", "B4"],
-      F: ["F4", "A4", "C5"],
-      G: ["G3", "B3", "D4"],
-      A: ["A3", "C#4", "E4"],
-      B: ["B3", "D#4", "F#4"]
+      C: ["C4", "E4", "G4"], D: ["D4", "F#4", "A4"], E: ["E4", "G#4", "B4"],
+      F: ["F4", "A4", "C5"], G: ["G3", "B3", "D4"], A: ["A3", "C#4", "E4"], B: ["B3", "D#4", "F#4"]
     };
 
-    function garantirAudioCtx() {
-      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      if (audioCtx.state === "suspended") audioCtx.resume();
-    }
-
-    function tocarNota(notaObj, duracao = 0.9) {
+    function tocarNota(notaObj, dur = 0.9) {
       garantirAudioCtx();
       const now = audioCtx.currentTime;
       const osc = audioCtx.createOscillator();
@@ -1200,114 +1127,91 @@
       osc.type = "triangle";
       osc.frequency.setValueAtTime(notaObj.freq, now);
       gain.gain.setValueAtTime(0.001, now);
-      gain.gain.exponentialRampToValueAtTime(0.32, now + 0.02);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + duracao);
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
-      osc.start(now);
-      osc.stop(now + duracao + 0.04);
-
+      gain.gain.exponentialRampToValueAtTime(0.3, now + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+      osc.connect(gain); gain.connect(audioCtx.destination);
+      osc.start(now); osc.stop(now + dur + 0.04);
       document.getElementById("notaAtual").textContent = notaObj.nota;
-      const tecla = document.querySelector(`[data-nota="${notaObj.nota}"]`);
-      if (tecla) {
-        tecla.classList.add("active");
-        setTimeout(() => tecla.classList.remove("active"), 380);
-      }
+      const el = document.querySelector(`[data-nota="${notaObj.nota}"]`);
+      if (el) { el.classList.add("active"); setTimeout(() => el.classList.remove("active"), 360); }
     }
 
     function notasDoTomAtual() {
-      const tomRaw = (musicaAtiva()?.tom || "C").trim().toUpperCase();
-      const base = tomRaw.replace(/[^A-G]/g, "").slice(0, 1) || "C";
+      const base = (musicaAtiva()?.tom || "C").trim().toUpperCase().replace(/[^A-G]/g, "").slice(0, 1) || "C";
       return TRIADES[base] || TRIADES.C;
     }
 
     function tocarAcordeDoTom() {
-      notasDoTomAtual().forEach(nome => {
-        const obj = NOTAS_PIANO.find(n => n.nota === nome);
-        if (obj) tocarNota(obj, 1.3);
-      });
+      notasDoTomAtual().forEach(n => { const o = NOTAS_PIANO.find(x => x.nota === n); if (o) tocarNota(o, 1.3); });
     }
 
     function tocarEscalaDoTom() {
-      notasDoTomAtual().forEach((nome, i) => {
-        const obj = NOTAS_PIANO.find(n => n.nota === nome);
-        if (obj) setTimeout(() => tocarNota(obj, 0.7), i * 320);
-      });
+      notasDoTomAtual().forEach((n, i) => { const o = NOTAS_PIANO.find(x => x.nota === n); if (o) setTimeout(() => tocarNota(o, 0.7), i * 320); });
     }
 
     function montarPiano() {
-      const pianoEl = document.getElementById("piano");
-      pianoEl.innerHTML = "";
-      let whiteIndex = 0;
+      const piano = document.getElementById("piano");
+      piano.innerHTML = "";
+      let w = 0;
       NOTAS_PIANO.forEach(item => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.dataset.nota = item.nota;
-        btn.textContent = item.nota.replace(/[0-9]/g, "");
-        if (!item.preta) {
-          btn.className = "key-white";
-          whiteIndex++;
-        } else {
-          btn.className = "key-black";
-          btn.style.left = (whiteIndex * 48) + "px";
-        }
-        btn.addEventListener("pointerdown", () => tocarNota(item));
-        pianoEl.appendChild(btn);
+        const b = document.createElement("button");
+        b.type = "button"; b.dataset.nota = item.nota;
+        b.textContent = item.nota.replace(/[0-9]/g, "");
+        if (!item.preta) { b.className = "key-white"; w++; }
+        else { b.className = "key-black"; b.style.left = (w * 48) + "px"; }
+        b.addEventListener("pointerdown", () => tocarNota(item));
+        piano.appendChild(b);
       });
     }
 
     function renderizarTreinamento() {
-      popularSelectsMusica();
+      popularSelects();
       const m = musicaAtiva();
       document.getElementById("treinoTituloMusica").textContent = `Treinamento — ${m.titulo}`;
-      document.getElementById("treinoMetaMusica").textContent = [
-        m.autor ? `Autor: ${m.autor}` : null,
-        `Tom: ${m.tom || "—"}`,
-        `${m.bpm || "—"} BPM`
-      ].filter(Boolean).join(" • ");
-
-      const acordes = notasDoTomAtual();
-      document.querySelectorAll(".key-white").forEach(el => {
-        el.classList.toggle("in-key", acordes.includes(el.dataset.nota));
-      });
-
+      document.getElementById("treinoMetaMusica").textContent = [m.autor ? `Autor: ${m.autor}` : null, `Tom: ${m.tom || "—"}`, `${m.bpm || "—"} BPM`].filter(Boolean).join(" • ");
+      const ac = notasDoTomAtual();
+      document.querySelectorAll(".key-white").forEach(el => el.classList.toggle("in-key", ac.includes(el.dataset.nota)));
       document.getElementById("treinoBlocos").innerHTML = m.blocos.map(b => `
-        <div style="margin-bottom:14px;">
+        <div style="margin-bottom:12px;">
           <div class="titulo-direcao">${escapeHtml(b.titulo)}</div>
           <div class="cifra-render">${renderizarCifraColorida(b.cifra)}</div>
         </div>
       `).join("");
     }
 
+    /* ---------- Equipar ---------- */
+    function carregarEquipar() {
+      document.getElementById("equiparMidiaNotas").value = estado.equipar?.midia || "";
+      document.getElementById("equiparEstudoNotas").value = estado.equipar?.estudo || "";
+    }
+    function salvarEquipar() {
+      estado.equipar = {
+        midia: document.getElementById("equiparMidiaNotas").value,
+        estudo: document.getElementById("equiparEstudoNotas").value
+      };
+      salvarEstado();
+    }
+
     function exportarJSON() {
       const blob = new Blob([JSON.stringify(estado, null, 2)], { type: "application/json" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
-      a.href = url;
-      a.download = "culto-ao-vivo-estrutura.json";
-      a.click();
+      a.href = url; a.download = "culto-ao-vivo-backup.json"; a.click();
       URL.revokeObjectURL(url);
-    }
-
-    function resetarPadrao() {
-      if (!confirm("Restaurar estrutura e músicas padrão?")) return;
-      estado = structuredClone(DADOS_PADRAO);
-      salvarEstado();
-      renderizarTudo();
     }
 
     function renderizarTudo() {
       aplicarCores();
       renderizarEstrutura();
-      popularSelectsMusica();
-      renderizarEnsaio();
-      renderizarEditor();
+      popularSelects();
+      renderizarMinistro();
+      renderizarMontagem();
       renderizarTreinamento();
+      carregarEquipar();
       atualizarPainelTempo();
     }
 
     montarPiano();
-    renderizarTudo();
   </script>
 </body>
 </html>
