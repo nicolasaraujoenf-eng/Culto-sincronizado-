@@ -3,23 +3,23 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Culto ao Vivo — Biblioteca, Montar Culto &amp; Acessos</title>
+  <title>Culto ao Vivo</title>
   <style>
     :root {
-      --bg: #12100e;
-      --panel: #1b1714;
-      --card: #231e19;
-      --border: #383028;
-      --text: #f3ede4;
-      --muted: #b0a394;
-      --accent: #d4a359;
-      --accent-soft: rgba(212, 163, 89, 0.16);
-      --danger: #d9534f;
-      --ok: #3fa46a;
-      --warn: #e0a83b;
-      --cor-letra: #f3ede4;
-      --cor-cifra: #4ea8de;
-      --cor-direcao: #f08c4b;
+      --bg: #141311;
+      --panel: #1c1916;
+      --card: #24201c;
+      --border: #3a342e;
+      --text: #eae3d7;
+      --muted: #a69b8d;
+      --accent: #b8926a;
+      --accent-soft: rgba(184, 146, 106, 0.14);
+      --danger: #b85d56;
+      --ok: #5c8d73;
+      --warn: #c49a52;
+      --cor-letra: #eae3d7;
+      --cor-cifra: #7aa5b8;
+      --cor-direcao: #c99a6b;
     }
 
     * { box-sizing: border-box; }
@@ -157,8 +157,6 @@
     .bib-field textarea { min-height: 90px; resize: vertical; }
     .bib-field.full { grid-column: 1 / -1; }
     .bib-field textarea.cifra-input { min-height: 180px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
-    .bib-detalhes-mini { font-size: 0.8rem; color: var(--muted); background: #110e0c; border-radius: 8px; padding: 8px; border: 1px solid rgba(255,255,255,0.06); }
-    .bib-detalhes-mini strong { color: var(--text); }
 
     .bloco-culto-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin-bottom: 12px; }
     .bloco-culto-top { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; margin-bottom: 10px; }
@@ -207,13 +205,6 @@
     .status { font-size: 0.8rem; color: var(--ok); }
     .slot-meta { font-size: 0.86rem; color: var(--muted); }
 
-    .sync-config-card {
-      background: #171310; border: 1px solid var(--border); border-radius: 12px;
-      padding: 14px; margin-bottom: 14px;
-    }
-    .sync-config-card h4 { margin: 0 0 8px; color: var(--accent); }
-    .sync-config-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
-
     .transpose-controls {
       display: inline-flex; align-items: center; gap: 6px;
       background: #171310; border: 1px solid var(--border);
@@ -245,7 +236,6 @@
       50% { transform: scale(1.04); opacity: 0.85; }
     }
 
-
     .aviso-tom-cantor {
       display: flex; align-items: center; justify-content: center; gap: 10px;
       padding: 12px 16px; border-radius: 12px; margin-bottom: 12px;
@@ -264,7 +254,6 @@
       0%, 100% { transform: scale(1); opacity: 1; }
       50% { transform: scale(1.015); opacity: 0.9; }
     }
-
   </style>
 </head>
 <body>
@@ -279,7 +268,7 @@
         <button class="perfil-btn" onclick="entrarPerfil('organizador')">📋 Organizador do Culto</button>
         <button class="perfil-btn" onclick="entrarPerfil('midia')">🎬 Mídia (Ao Vivo / A Seguir)</button>
         <button class="perfil-btn" onclick="entrarPerfil('musico')">🎸 Músicos</button>
-        <button class="perfil-btn" onclick="entrarPerfil('cantor')">🎵 Cantores (Treino + Piano)</button>
+        <button class="perfil-btn" onclick="entrarPerfil('cantor')">🎵 Cantores (Treino + Pad)</button>
         <button class="perfil-btn equipar-direct" onclick="entrarPerfil('equipar')">📚 Equipar (Acesso livre)</button>
       </div>
       <div class="pin-area hidden" id="pinArea">
@@ -312,7 +301,7 @@
       <button class="tab-btn" id="tabBtnMinistro" onclick="trocarAba('ministro')">Culto ao Vivo</button>
       <button class="tab-btn" id="tabBtnPregador" onclick="trocarAba('pregador')">Pregação</button>
       <button class="tab-btn" id="tabBtnMidia" onclick="trocarAba('midia')">Mídia (Agora / A Seguir)</button>
-      <button class="tab-btn" id="tabBtnTreino" onclick="trocarAba('treino')">Treinamento (Piano)</button>
+      <button class="tab-btn" id="tabBtnTreino" onclick="trocarAba('treino')">Treinamento (Pad)</button>
       <button class="tab-btn" id="tabBtnEquipar" onclick="trocarAba('equipar')">Equipar</button>
     </nav>
 
@@ -350,14 +339,13 @@
 
       <section class="legenda-cores" id="legendaCoresBar">
         <strong style="color:var(--muted);">Cores:</strong>
-        <label class="legenda-item"><input type="color" id="pickCorLetra" value="#f3ede4" oninput="atualizarCor('letra', this.value)" /><span>Letra</span></label>
-        <label class="legenda-item"><input type="color" id="pickCorCifra" value="#4ea8de" oninput="atualizarCor('cifra', this.value)" /><span>Cifra</span></label>
-        <label class="legenda-item"><input type="color" id="pickCorDirecao" value="#f08c4b" oninput="atualizarCor('direcao', this.value)" /><span>Direções</span></label>
+        <label class="legenda-item"><input type="color" id="pickCorLetra" value="#eae3d7" oninput="atualizarCor('letra', this.value)" /><span>Letra</span></label>
+        <label class="legenda-item"><input type="color" id="pickCorCifra" value="#7aa5b8" oninput="atualizarCor('cifra', this.value)" /><span>Cifra</span></label>
+        <label class="legenda-item"><input type="color" id="pickCorDirecao" value="#c99a6b" oninput="atualizarCor('direcao', this.value)" /><span>Direções</span></label>
       </section>
 
       <!-- ABA 1: ESTRUTURA DO CULTO -->
       <section id="abaEstrutura">
-
         <div class="estrutura-duas-tabelas" id="estruturaGrid"></div>
       </section>
 
@@ -429,7 +417,7 @@
         <div id="montarCultoContainer"></div>
       </section>
 
-      <!-- ABA 4: VISÃO AO VIVO / CIFRA -->
+      <!-- ABA 4: CULTO AO VIVO -->
       <section id="abaMinistro" class="hidden">
         <div id="ministroContainer"></div>
       </section>
@@ -470,17 +458,17 @@
         </div>
       </section>
 
-      <!-- ABA 7: TREINAMENTO (PIANO) -->
+      <!-- ABA 7: TREINAMENTO (PAD) -->
       <section id="abaTreino" class="hidden">
         <div class="card">
           <div class="toolbar" style="justify-content:space-between;margin-bottom:12px;">
             <div>
-              <h3 style="margin:0;color:var(--accent);" id="treinoTituloMusica">Treinamento Vocal — Piano</h3>
+              <h3 style="margin:0;color:var(--accent);" id="treinoTituloMusica">Treinamento Vocal — Pad</h3>
               <p style="margin:4px 0 0;color:var(--muted);font-size:0.88rem;" id="treinoMetaMusica"></p>
             </div>
             <div class="toolbar">
               <select id="songSelectTreino" onchange="pararPianoGuia(); selecionarMusicaAtiva(this.value)"></select>
-              <button class="primary" onclick="tocarAcordeDoTom()">♪ Acorde do Tom</button>
+              <button class="primary" onclick="tocarAcordeDoTom()">♪ Pad do Tom</button>
               <button onclick="tocarEscalaDoTom()">♩ Arpejo</button>
             </div>
           </div>
@@ -492,8 +480,8 @@
         </div>
         <div class="card">
           <div class="toolbar" style="justify-content:space-between;margin-bottom:10px;">
-            <h4 style="margin:0;">Letra &amp; Cifra sincronizada com o Piano (Auto-rolagem)</h4>
-            <span style="font-size:0.8rem;color:var(--muted);">Clique em <strong>↓ Auto-rolagem</strong> para o piano tocar cada estrofe/verso.</span>
+            <h4 style="margin:0;">Letra sincronizada com o Pad (Auto-rolagem)</h4>
+            <span style="font-size:0.8rem;color:var(--muted);">Clique em <strong>↓ Auto-rolagem</strong> para o pad acompanhar os acordes de cada estrofe.</span>
           </div>
           <div id="treinoBlocos"></div>
         </div>
@@ -548,7 +536,7 @@
       duracaoTotalCultoMin: 90,
       duracaoPregacaoMin: 30,
       pregadoTexto: "",
-      cores: { letra: "#f3ede4", cifra: "#4ea8de", direcao: "#f08c4b" },
+      cores: { letra: "#eae3d7", cifra: "#7aa5b8", direcao: "#c99a6b" },
       equipar: { midia: "", estudo: "" },
       resumoEstrutura: {
         ordemCulto: "1. Abertura e Oração\n2. Louvor e Adoração\n3. Oferta / Dízimos\n4. Santa Ceia\n5. Palavra / Pregação\n6. Avisos e Encerramento",
@@ -616,8 +604,6 @@
     let intervaloMetronomo = null;
     let intervaloPianoGuia = null;
 
-    /* ---------- ESPELHAMENTO EM TEMPO REAL (FIREBASE RTDB REST/SSE + FALLBACK) ---------- */
-
     const espelhoCanal = (typeof BroadcastChannel !== "undefined") ? new BroadcastChannel("culto_ao_vivo_espelho_auto") : null;
     if (espelhoCanal) {
       espelhoCanal.onmessage = (ev) => {
@@ -646,10 +632,6 @@
       } catch { return { dbUrl: "", sala: "culto-principal" }; }
     }
 
-    function salvarSyncCfg() {
-      localStorage.setItem(SYNC_CFG_KEY, JSON.stringify(syncCfg));
-    }
-
     function getEndpointRTDB() {
       const base = (syncCfg.dbUrl || "").replace(/\/+$/, "");
       if (!base) return "";
@@ -659,12 +641,7 @@
 
     function atualizarBadgeEspelho(texto, classe = "off") {
       const badge = document.getElementById("syncBadge");
-      const detalhe = document.getElementById("syncDetalheStatus");
-      if (badge) {
-        badge.textContent = texto;
-        badge.className = `sync-pill ${classe}`;
-      }
-      if (detalhe) detalhe.textContent = texto;
+      if (badge) { badge.textContent = texto; badge.className = `sync-pill ${classe}`; }
     }
 
     function ehSeguidorEspelho() {
@@ -702,59 +679,25 @@
         atualizadoEm: agoraBc,
         origem: "ministro"
       };
-      if (espelhoCanal) {
-        try { espelhoCanal.postMessage(payloadAuto); } catch {}
-      }
+      if (espelhoCanal) { try { espelhoCanal.postMessage(payloadAuto); } catch {} }
       const url = getEndpointRTDB();
-      if (!url) {
-        atualizarBadgeEspelho("📡 Espelho automático ativo", "live");
-        return;
-      }
+      if (!url) { atualizarBadgeEspelho("📡 Espelho automático ativo", "live"); return; }
       const agora = Date.now();
       if (!forcar && agora - ultimoEnvioMs < 110) return;
       ultimoEnvioMs = agora;
-
-      const payload = {
-        musicaAtivaId: estado.musicaAtivaId,
-        scrollRatio: obterScrollRatio(),
-        bpm: Number(document.getElementById("metronomoBpm")?.value) || 72,
-        cultoIniciado,
-        transposicaoSemitons,
-        tomDirecao,
-        tomMudouAt,
-        blocoVoltaIdx,
-        blocoVoltaAt,
-        atualizadoEm: agora,
-        origem: "ministro"
-      };
       try {
-        const res = await fetch(url, {
-          method: "PUT",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload)
-        });
-        if (res.ok) {
-          atualizarBadgeEspelho(`📡 Transmitindo (${syncCfg.sala})`, "host");
-        } else {
-          atualizarBadgeEspelho(`⚠️ Erro RTDB (${res.status})`, "off");
-        }
-      } catch {
-        atualizarBadgeEspelho("⚠️ Sem conexão com Firebase RTDB", "off");
-      }
+        const res = await fetch(url, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payloadAuto) });
+        atualizarBadgeEspelho(res.ok ? `📡 Transmitindo (${syncCfg.sala})` : `⚠️ Erro RTDB (${res.status})`, res.ok ? "host" : "off");
+      } catch { atualizarBadgeEspelho("⚠️ Sem conexão com Firebase RTDB", "off"); }
     }
 
     function aplicarPayloadRemoto(data) {
-      if (!data || typeof data !== "object") return;
-      if (!ehSeguidorEspelho() || !seguirMinistroAtivo) return;
+      if (!data || typeof data !== "object" || !ehSeguidorEspelho() || !seguirMinistroAtivo) return;
       const hash = `${data.musicaAtivaId}|${Number(data.scrollRatio || 0).toFixed(3)}|${data.transposicaoSemitons || 0}|${data.tomDirecao || 0}|${data.tomMudouAt || 0}|${data.blocoVoltaIdx}|${data.blocoVoltaAt || 0}|${data.atualizadoEm || 0}`;
       if (hash === ultimoHashRemoto) return;
       ultimoHashRemoto = hash;
-
       let precisaReRender = false;
-      if (data.musicaAtivaId && data.musicaAtivaId !== estado.musicaAtivaId) {
-        estado.musicaAtivaId = data.musicaAtivaId;
-        precisaReRender = true;
-      }
+      if (data.musicaAtivaId && data.musicaAtivaId !== estado.musicaAtivaId) { estado.musicaAtivaId = data.musicaAtivaId; precisaReRender = true; }
       if (typeof data.transposicaoSemitons === "number" && (data.transposicaoSemitons !== transposicaoSemitons || data.tomMudouAt !== tomMudouAt)) {
         tomDirecao = typeof data.tomDirecao === "number" ? data.tomDirecao : (data.transposicaoSemitons > transposicaoSemitons ? 1 : (data.transposicaoSemitons < transposicaoSemitons ? -1 : 0));
         tomMudouAt = Number(data.tomMudouAt || 0);
@@ -775,9 +718,7 @@
         const bpmInput = document.getElementById("metronomoBpm");
         if (bpmInput && document.activeElement !== bpmInput) bpmInput.value = data.bpm;
       }
-      if (typeof data.scrollRatio === "number" && (abaAtual === "ministro" || abaAtual === "midia")) {
-        aplicarScrollRatio(data.scrollRatio);
-      }
+      if (typeof data.scrollRatio === "number" && (abaAtual === "ministro" || abaAtual === "midia")) aplicarScrollRatio(data.scrollRatio);
       atualizarBadgeEspelho(`🔗 Espelhado ao vivo (${syncCfg.sala})`, "live");
     }
 
@@ -789,70 +730,20 @@
     function conectarEspelho() {
       desconectarEspelho();
       const url = getEndpointRTDB();
-      if (!url) {
-        atualizarBadgeEspelho(perfilAtual === "ministro" ? "📡 Espelho automático ativo" : "🔗 Seguindo Ministro automaticamente", "live");
-        return;
-      }
-      if (perfilAtual === "ministro") {
-        publicarEstadoEspelho(true);
-        return;
-      }
-      if (!ehSeguidorEspelho()) {
-        atualizarBadgeEspelho("☁️ Espelho em espera", "off");
-        return;
-      }
-      if (!seguirMinistroAtivo) {
-        atualizarBadgeEspelho("⏸ Espelho pausado (modo local)", "off");
-        return;
-      }
-
-      const buscarUmaVez = async () => {
-        try {
-          const r = await fetch(url, { cache: "no-store" });
-          if (r.ok) aplicarPayloadRemoto(await r.json());
-        } catch {}
-      };
-
+      if (!url) { atualizarBadgeEspelho(perfilAtual === "ministro" ? "📡 Espelho automático ativo" : "🔗 Seguindo Ministro automaticamente", "live"); return; }
+      if (perfilAtual === "ministro") { publicarEstadoEspelho(true); return; }
+      if (!ehSeguidorEspelho() || !seguirMinistroAtivo) { atualizarBadgeEspelho("☁️ Espelho em espera", "off"); return; }
+      const buscarUmaVez = async () => { try { const r = await fetch(url, { cache: "no-store" }); if (r.ok) aplicarPayloadRemoto(await r.json()); } catch {} };
       try {
-        const sseUrl = `${url}?accept=text/event-stream`;
-        sseSource = new EventSource(sseUrl);
-        sseSource.addEventListener("put", (ev) => {
-          try {
-            const parsed = JSON.parse(ev.data);
-            if (parsed && parsed.data) aplicarPayloadRemoto(parsed.data);
-          } catch {}
-        });
-        sseSource.onerror = () => {
-          if (!pollTimer) pollTimer = setInterval(buscarUmaVez, 900);
-        };
-      } catch {
-        pollTimer = setInterval(buscarUmaVez, 900);
-      }
+        sseSource = new EventSource(`${url}?accept=text/event-stream`);
+        sseSource.addEventListener("put", (ev) => { try { const p = JSON.parse(ev.data); if (p && p.data) aplicarPayloadRemoto(p.data); } catch {} });
+        sseSource.onerror = () => { if (!pollTimer) pollTimer = setInterval(buscarUmaVez, 900); };
+      } catch { pollTimer = setInterval(buscarUmaVez, 900); }
       buscarUmaVez();
     }
 
-    function salvarEConectarEspelho() {
-      syncCfg.dbUrl = (document.getElementById("syncDbUrl")?.value || "").trim();
-      syncCfg.sala = (document.getElementById("syncSala")?.value || "culto-principal").trim() || "culto-principal";
-      salvarSyncCfg();
-      conectarEspelho();
-    }
-
-    function forcarEnvioEspelhoAgora() {
-      salvarEConectarEspelho();
-      if (perfilAtual === "ministro") publicarEstadoEspelho(true);
-    }
-
-    function alternarModoEspelhoRemoto() {
-      seguirMinistroAtivo = !seguirMinistroAtivo;
-      const btn = document.getElementById("btnToggleEspelho");
-      if (btn) btn.textContent = seguirMinistroAtivo ? "🔒 Seguir Ministro" : "🔓 Modo Local";
-      conectarEspelho();
-    }
-
     window.addEventListener("scroll", () => {
-      if (perfilAtual !== "ministro" || ignorarScrollRemoto) return;
-      if (abaAtual !== "ministro") return;
+      if (perfilAtual !== "ministro" || ignorarScrollRemoto || abaAtual !== "ministro") return;
       publicarEstadoEspelho(false);
     }, { passive: true });
 
@@ -883,11 +774,8 @@
 
     function validarPin() {
       const pin = document.getElementById("pinInput").value.trim();
-      if (pin === PINS[perfilPendente]) {
-        entrarPerfil(perfilPendente);
-      } else {
-        document.getElementById("pinErro").textContent = "Senha/PIN incorreto para " + NOMES_PERFIL[perfilPendente] + ".";
-      }
+      if (pin === PINS[perfilPendente]) entrarPerfil(perfilPendente);
+      else document.getElementById("pinErro").textContent = "Senha/PIN incorreto para " + NOMES_PERFIL[perfilPendente] + ".";
     }
 
     function aplicarPermissoesPerfil(perfil) {
@@ -901,33 +789,23 @@
         treino: document.getElementById("tabBtnTreino"),
         equipar: document.getElementById("tabBtnEquipar")
       };
-
       Object.values(tabs).forEach(btn => btn.classList.add("hidden"));
       document.getElementById("organizadorProgressBar").classList.add("hidden");
       document.getElementById("legendaCoresBar").classList.add("hidden");
       document.getElementById("cultoExtras").classList.remove("hidden");
       document.getElementById("btnHeaderAddMusica").classList.remove("hidden");
       document.getElementById("btnHeaderExport").classList.remove("hidden");
-      
 
       if (perfil === "ministro") {
-        tabs.estrutura.classList.remove("hidden");
-        tabs.biblioteca.classList.remove("hidden");
-        tabs.montar.classList.remove("hidden");
-        tabs.ministro.classList.remove("hidden");
-        tabs.equipar.classList.remove("hidden");
+        ["estrutura","biblioteca","montar","ministro","equipar"].forEach(k => tabs[k].classList.remove("hidden"));
         document.getElementById("legendaCoresBar").classList.remove("hidden");
         return "estrutura";
       }
       if (perfil === "pregador") {
-        tabs.estrutura.classList.remove("hidden");
-        tabs.pregador.classList.remove("hidden");
+        ["estrutura","pregador"].forEach(k => tabs[k].classList.remove("hidden"));
         document.getElementById("cultoExtras").classList.add("hidden");
         document.getElementById("btnHeaderAddMusica").classList.add("hidden");
         document.getElementById("btnHeaderExport").classList.add("hidden");
-        document.getElementById("textoPregacao").readOnly = false;
-        document.getElementById("inputDuracaoPregacao").disabled = false;
-        document.getElementById("pregacaoSomenteLeituraAviso").classList.add("hidden");
         return "pregador";
       }
       if (perfil === "midia") {
@@ -935,24 +813,17 @@
         document.getElementById("cultoExtras").classList.add("hidden");
         document.getElementById("btnHeaderAddMusica").classList.add("hidden");
         document.getElementById("btnHeaderExport").classList.add("hidden");
-        
         return "midia";
       }
       if (perfil === "organizador") {
-        tabs.estrutura.classList.remove("hidden");
-        tabs.montar.classList.remove("hidden");
+        ["estrutura","montar"].forEach(k => tabs[k].classList.remove("hidden"));
         document.getElementById("organizadorProgressBar").classList.remove("hidden");
         return "estrutura";
       }
-      if (perfil === "equipar") {
-        tabs.equipar.classList.remove("hidden");
-        return "equipar";
-      }
+      if (perfil === "equipar") { tabs.equipar.classList.remove("hidden"); return "equipar"; }
       if (perfil === "cantor") {
-        tabs.treino.classList.remove("hidden");
-        tabs.ministro.classList.remove("hidden");
+        ["treino","ministro"].forEach(k => tabs[k].classList.remove("hidden"));
         document.getElementById("legendaCoresBar").classList.remove("hidden");
-        
         return "treino";
       }
       tabs.ministro.classList.remove("hidden");
@@ -964,8 +835,6 @@
       pararPianoGuia();
       perfilAtual = perfil;
       seguirMinistroAtivo = true;
-      const btnEsp = document.getElementById("btnToggleEspelho");
-      if (btnEsp) btnEsp.textContent = "🔒 Seguir Ministro";
       document.getElementById("perfilAtivoLabel").textContent = "Acesso: " + NOMES_PERFIL[perfil];
       document.getElementById("loginOverlay").classList.add("hidden");
       document.getElementById("appRoot").classList.remove("hidden");
@@ -1026,13 +895,10 @@
         renderizarMinistro();
         iniciarRolagemAutomaticaAoVivo();
         if (perfilAtual === "ministro") publicarEstadoEspelho(true);
-      } else {
-        if (intervaloRolagem) {
-          clearInterval(intervaloRolagem);
-          intervaloRolagem = null;
-          const btnR = document.getElementById("btnRolagem");
-          if (btnR) btnR.textContent = "↓ Auto-rolagem";
-        }
+      } else if (intervaloRolagem) {
+        clearInterval(intervaloRolagem); intervaloRolagem = null;
+        const btnR = document.getElementById("btnRolagem");
+        if (btnR) btnR.textContent = "↓ Auto-rolagem";
       }
       if (aba === "pregador") renderizarPregador();
       if (aba === "midia") renderizarMidia();
@@ -1065,13 +931,12 @@
         cultoIniciado = true; if (!inicioCultoTimestamp) inicioCultoTimestamp = Date.now();
         btn.textContent = "■ Encerrar Culto"; btn.classList.replace("start-culto", "stop-culto"); btnZerar.classList.remove("hidden");
         intervaloCulto = setInterval(() => { segundosCulto++; atualizarPainelTempo(); }, 1000);
-        if (perfilAtual === "ministro") publicarEstadoEspelho(true);
       } else {
         cultoIniciado = false; clearInterval(intervaloCulto); intervaloCulto = null;
         btn.textContent = "▶ Iniciar Culto"; btn.classList.replace("stop-culto", "start-culto"); btnZerar.classList.add("hidden");
         const st = document.getElementById("statusTempo"); st.textContent = ""; st.className = "status-tempo oculto";
-        if (perfilAtual === "ministro") publicarEstadoEspelho(true);
       }
+      if (perfilAtual === "ministro") publicarEstadoEspelho(true);
       atualizarPainelTempo();
     }
 
@@ -1163,21 +1028,58 @@
       });
       return sequencia;
     }
-    function tocarAcordePianoSuave(notasMidi, durSeg = 1.6) {
-      garantirAudioCtx(); const now = audioCtx.currentTime; const midiBaixo = notasMidi[0] - 12;
+
+    let padAtivoNodes = [];
+    function pararPadAtivo() {
+      if (!audioCtx) return;
+      const now = audioCtx.currentTime;
+      padAtivoNodes.forEach(({ osc, gain }) => {
+        try {
+          gain.gain.cancelScheduledValues(now);
+          gain.gain.setValueAtTime(Math.max(0.001, gain.gain.value), now);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.45);
+          osc.stop(now + 0.5);
+        } catch {}
+      });
+      padAtivoNodes = [];
+    }
+
+    function tocarAcordePianoSuave(notasMidi, durSeg = 2.8) {
+      garantirAudioCtx();
+      pararPadAtivo();
+      const now = audioCtx.currentTime;
+      const midiBaixo = notasMidi[0] - 12;
+      const filtro = audioCtx.createBiquadFilter();
+      filtro.type = "lowpass";
+      filtro.frequency.setValueAtTime(950, now);
+      filtro.connect(audioCtx.destination);
+
       [midiBaixo, ...notasMidi].forEach((midi, idx) => {
-        const osc = audioCtx.createOscillator(); const gain = audioCtx.createGain();
-        osc.type = idx === 0 ? "triangle" : "sine"; osc.frequency.setValueAtTime(freqDeMidi(midi), now);
-        gain.gain.setValueAtTime(0.001, now); gain.gain.exponentialRampToValueAtTime(idx === 0 ? 0.14 : 0.18, now + 0.04);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + durSeg);
-        osc.connect(gain); gain.connect(audioCtx.destination); osc.start(now + idx * 0.02); osc.stop(now + durSeg + 0.08);
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = idx === 0 ? "triangle" : "sawtooth";
+        osc.frequency.setValueAtTime(freqDeMidi(midi), now);
+        if (idx > 0) osc.detune.setValueAtTime((idx % 2 === 0 ? 1 : -1) * 4, now);
+        const vol = idx === 0 ? 0.11 : 0.045;
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(vol, now + 0.35);
+        gain.gain.setValueAtTime(vol, now + Math.max(0.45, durSeg - 0.5));
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + durSeg + 0.6);
+        osc.connect(gain);
+        gain.connect(filtro);
+        osc.start(now);
+        osc.stop(now + durSeg + 0.7);
+        padAtivoNodes.push({ osc, gain });
       });
     }
+
     function pararPianoGuia() {
+      pararPadAtivo();
       if (intervaloPianoGuia) { clearInterval(intervaloPianoGuia); intervaloPianoGuia = null; }
       const st = document.getElementById("statusPianoGuia"); if (st) st.textContent = "";
       document.querySelectorAll(".bloco-treino-item.tocando-agora").forEach(el => el.classList.remove("tocando-agora"));
     }
+
     function iniciarPianoGuiaNaRolagem() {
       pararPianoGuia();
       if (perfilAtual !== "cantor" || abaAtual !== "treino") return;
@@ -1189,7 +1091,7 @@
         const passo = seq[idx % seq.length];
         tocarAcordePianoSuave(passo.notasMidi, msPorAcorde / 1000 * 1.15);
         document.getElementById("notaAtual").textContent = `${passo.simbolo} (${passo.blocoTitulo})`;
-        const st = document.getElementById("statusPianoGuia"); if (st) st.textContent = `♪ Piano acompanhando: ${passo.blocoTitulo}`;
+        const st = document.getElementById("statusPianoGuia"); if (st) st.textContent = `♪ Pad acompanhando: ${passo.blocoTitulo}`;
         document.querySelectorAll(".bloco-treino-item").forEach(el => {
           const ativo = Number(el.dataset.blocoIdx) === passo.blocoIdx;
           el.classList.toggle("tocando-agora", ativo);
@@ -1331,6 +1233,27 @@
       const regex = /^[A-G][#b]?(m|maj|min|sus|dim|aug|add)?[0-9]*(\/[A-G][#b]?)?$/;
       return tokens.filter(t => regex.test(t)).length > 0 && (tokens.filter(t => regex.test(t)).length / tokens.length) >= 0.7;
     }
+
+    function renderizarApenasLetra(texto) {
+      return String(texto ?? "").split("\n").filter(linha => !ehLinhaDeCifra(linha)).map(linha => {
+        const t = linha.trim();
+        if (/^\[.*\]$/.test(t) || /^(intro|ponte|transição|transicao|final|refrão|refrao|coro|verso)/i.test(t)) return `<div class="linha-direcao">${escapeHtml(linha)}</div>`;
+        return `<div class="linha-letra">${escapeHtml(linha).replace(/(\[[^\]]+\]|\(\s*\d+x\s*\))/gi, `<span class="tag-direcao">$1</span>`) || "&nbsp;"}</div>`;
+      }).join("");
+    }
+
+    function fatiarBlocosEmEstrofes(blocos) {
+      const estrofes = [];
+      (blocos || []).forEach((b) => {
+        const texto = String(b.cifra || "").replace(/\r\n/g, "\n");
+        const partes = texto.split(/\n\s*\n+/).map(p => p.trim()).filter(Boolean);
+        if (!partes.length) estrofes.push({ titulo: b.titulo || "PARÁGRAFO", cifra: "" });
+        else if (partes.length === 1) estrofes.push({ titulo: b.titulo || "ESTROFE", cifra: partes[0] });
+        else partes.forEach((parte, idx) => estrofes.push({ titulo: `${b.titulo || "ESTROFE"} — Parte ${idx + 1}`, cifra: parte }));
+      });
+      return estrofes;
+    }
+
     function renderizarCifraColorida(texto) {
       return String(texto ?? "").split("\n").map(linha => {
         const t = linha.trim();
@@ -1349,11 +1272,6 @@
       const r = estado.resumoEstrutura || {};
       const musicasAuto = estado.biblioteca.map(m => `${m.titulo} (${m.tom || "—"})`).join("\n");
       const linhasOrdem = (r.ordemCulto || DADOS_PADRAO.resumoEstrutura.ordemCulto).split("\n").map(l => l.trim()).filter(Boolean);
-      const urlInput = document.getElementById("syncDbUrl");
-      const salaInput = document.getElementById("syncSala");
-      if (urlInput && document.activeElement !== urlInput) urlInput.value = syncCfg.dbUrl || "";
-      if (salaInput && document.activeElement !== salaInput) salaInput.value = syncCfg.sala || "culto-principal";
-
       document.getElementById("estruturaGrid").innerHTML = `
         <div class="resumo-tabela-card">
           <h3>Ordem do Culto</h3>
@@ -1453,7 +1371,6 @@
       salvarEstado(); fecharFormMusicaBiblioteca(); renderizarTudo();
     }
 
-
     const ESCALA_SHARP = ["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"];
     const MAPA_FLAT_SHARP = { Db:"C#", Eb:"D#", Gb:"F#", Ab:"G#", Bb:"A#" };
 
@@ -1463,12 +1380,10 @@
       if (idx < 0) return nota;
       return ESCALA_SHARP[(idx + semitons + 120) % 12];
     }
-
     function transporAcorde(acorde, semitons) {
       if (!semitons) return acorde;
       return acorde.replace(/([A-G][#b]?)/g, (m) => transporNota(m, semitons));
     }
-
     function transporTextoCifra(texto, semitons) {
       if (!semitons) return String(texto ?? "");
       return String(texto ?? "").split("\n").map(linha => {
@@ -1486,28 +1401,18 @@
       renderizarMinistro();
       if (perfilAtual === "ministro") publicarEstadoEspelho(true);
     }
-
     function resetarTom() {
-      tomDirecao = 0;
-      tomMudouAt = Date.now();
-      transposicaoSemitons = 0;
+      tomDirecao = 0; tomMudouAt = Date.now(); transposicaoSemitons = 0;
       renderizarMinistro();
       if (perfilAtual === "ministro") publicarEstadoEspelho(true);
     }
-
     function marcarVoltaNoBloco(idx) {
       if (perfilAtual !== "ministro") return;
-      if (blocoVoltaIdx === idx) {
-        blocoVoltaIdx = null;
-        blocoVoltaAt = Date.now();
-      } else {
-        blocoVoltaIdx = idx;
-        blocoVoltaAt = Date.now();
-      }
+      blocoVoltaIdx = (blocoVoltaIdx === idx) ? null : idx;
+      blocoVoltaAt = Date.now();
       renderizarMinistro();
       publicarEstadoEspelho(true);
     }
-
     function iniciarRolagemAutomaticaAoVivo() {
       if (intervaloRolagem) clearInterval(intervaloRolagem);
       intervaloRolagem = setInterval(() => {
@@ -1517,14 +1422,14 @@
       const btn = document.getElementById("btnRolagem");
       if (btn) btn.textContent = "■ Parar rolagem";
     }
-
     function navegarCulto(direcao) {
+      if (perfilAtual !== "ministro") return;
       const lista = estado.biblioteca; if (!lista.length) return;
       let idx = lista.findIndex(m => m.id === estado.musicaAtivaId); if (idx < 0) idx = 0;
       idx = Math.max(0, Math.min(lista.length - 1, idx + direcao));
       estado.musicaAtivaId = lista[idx].id; transposicaoSemitons = 0; tomDirecao = 0; blocoVoltaIdx = null; salvarEstado(); renderizarTudo();
       window.scrollTo({ top: 0, behavior: "smooth" });
-      if (perfilAtual === "ministro") publicarEstadoEspelho(true);
+      publicarEstadoEspelho(true);
     }
 
     function renderizarMinistro() {
@@ -1532,35 +1437,40 @@
       const m = lista[idx] || musicaAtiva();
       const podeVerLinkTreino = perfilAtual === "musico" || perfilAtual === "cantor";
       const ehMinistro = perfilAtual === "ministro";
+      const ehCantor = perfilAtual === "cantor";
       const tomExibido = (m.tom && m.tom !== "—") ? transporAcorde(m.tom, transposicaoSemitons) : "—";
       const labelTransp = transposicaoSemitons === 0 ? "Original" : (transposicaoSemitons > 0 ? `+${transposicaoSemitons} st` : `${transposicaoSemitons} st`);
+      const estrofes = fatiarBlocosEmEstrofes(m.blocos);
       document.getElementById("ministroContainer").innerHTML = `
         <div class="ao-vivo-nav">
-          <button onclick="navegarCulto(-1)" ${idx === 0 ? "disabled" : ""}>← Anterior</button>
+          ${ehMinistro ? `<button onclick="navegarCulto(-1)" ${idx === 0 ? "disabled" : ""}>← Anterior</button>` : `<span style="color:var(--muted);font-size:0.85rem;">🔒 Espelhado pelo Ministro</span>`}
           <span style="color:var(--muted);font-size:0.9rem;">Música <strong style="color:var(--accent);">${idx + 1}</strong> de <strong>${lista.length}</strong></span>
-          <div class="transpose-controls">
+          ${ehMinistro ? `<div class="transpose-controls">
             <button type="button" onclick="alterarTom(-1)" title="Descer meio tom">− Tom</button>
             <span class="transpose-badge" title="Tom atual">${escapeHtml(tomExibido)} (${labelTransp})</span>
             <button type="button" onclick="alterarTom(1)" title="Subir meio tom">+ Tom</button>
             ${transposicaoSemitons !== 0 ? `<button type="button" onclick="resetarTom()" title="Voltar ao tom original">↺</button>` : ""}
-          </div>
-          <button class="primary" onclick="navegarCulto(1)" ${idx >= lista.length - 1 ? "disabled" : ""}>Próxima →</button>
+          </div>` : `<span class="transpose-badge" title="Tom atual">${escapeHtml(tomExibido)} (${labelTransp})</span>`}
+          ${ehMinistro ? `<button class="primary" onclick="navegarCulto(1)" ${idx >= lista.length - 1 ? "disabled" : ""}>Próxima →</button>` : ""}
         </div>
-        ${(perfilAtual === "cantor" && transposicaoSemitons !== 0) ? `<div class="aviso-tom-cantor ${tomDirecao < 0 ? "desceu" : ""}">${tomDirecao < 0 ? "⬇ ATENÇÃO CANTORES: DESCEU O TOM" : "⬆ ATENÇÃO CANTORES: SUBIU O TOM"} — Novo tom: ${escapeHtml(tomExibido)} (${escapeHtml(labelTransp)})</div>` : ""}
+        ${(ehCantor && transposicaoSemitons !== 0) ? `<div class="aviso-tom-cantor ${tomDirecao < 0 ? "desceu" : ""}">${tomDirecao < 0 ? "⬇ ATENÇÃO CANTORES: DESCEU O TOM" : "⬆ ATENÇÃO CANTORES: SUBIU O TOM"} — Novo tom: ${escapeHtml(tomExibido)} (${escapeHtml(labelTransp)})</div>` : ""}
         <div class="card">
           <h2 style="margin:0;color:var(--accent);">${escapeHtml(m.titulo)}</h2>
           <p style="margin:4px 0 0;color:var(--muted);">Autor: ${escapeHtml(m.autor || "—")} • Tom: <strong style="color:var(--cor-cifra);">${escapeHtml(tomExibido)}</strong> • ${escapeHtml(m.bpm || "—")} BPM • Compasso ${escapeHtml(m.compasso || "4/4")}</p>
-          ${ehMinistro ? `<p style="margin:6px 0 0;font-size:0.82rem;color:var(--accent);">💡 Clique em qualquer estrofe abaixo para sinalizar aos cantores e instrumentistas que devem preparar a volta para lá.</p>` : ""}
+          ${ehMinistro ? `<p style="margin:6px 0 0;font-size:0.82rem;color:var(--accent);">💡 Clique em qualquer estrofe/parágrafo abaixo para sinalizar aos cantores e instrumentistas que devem preparar a volta para lá.</p>` : ""}
           ${podeVerLinkTreino && m.linkTreino ? `<p style="margin:8px 0 0;"><strong>Link para treino em casa:</strong> <a href="${escapeHtml(m.linkTreino)}" target="_blank" rel="noopener noreferrer" style="color:var(--ok);word-break:break-all;">${escapeHtml(m.linkTreino)}</a></p>` : ""}
         </div>
-        ${m.blocos.map((b, i) => {
+        ${estrofes.map((b, i) => {
           const marcada = blocoVoltaIdx === i;
+          const conteudoHtml = ehCantor
+            ? renderizarApenasLetra(b.cifra)
+            : renderizarCifraColorida(transporTextoCifra(b.cifra, transposicaoSemitons));
           return `<div class="card bloco-aovivo-card ${ehMinistro ? "clicavel" : ""} ${marcada ? "volta-marcada" : ""}" ${ehMinistro ? `onclick="marcarVoltaNoBloco(${i})"` : ""}>
             <div class="titulo-direcao" style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
               <span>#${i + 1} — ${escapeHtml(b.titulo)}</span>
               ${marcada ? `<span class="sinal-volta-badge">↺ VOLTAR AQUI — PREPARE-SE</span>` : ""}
             </div>
-            <div class="cifra-render">${renderizarCifraColorida(transporTextoCifra(b.cifra, transposicaoSemitons))}</div>
+            <div class="cifra-render">${conteudoHtml}</div>
           </div>`;
         }).join("")}
       `;
@@ -1590,7 +1500,14 @@
       if (el) { el.classList.add("active"); setTimeout(() => el.classList.remove("active"), 360); }
     }
     function notasDoTomAtual() { const base = (musicaAtiva()?.tom || "C").trim().toUpperCase().replace(/[^A-G]/g, "").slice(0, 1) || "C"; return TRIADES[base] || TRIADES.C; }
-    function tocarAcordeDoTom() { notasDoTomAtual().forEach(n => { const o = NOTAS_PIANO.find(x => x.nota === n); if (o) tocarNota(o, 1.3); }); }
+    function tocarAcordeDoTom() {
+      const notas = notasDoTomAtual().map(n => NOTAS_PIANO.find(x => x.nota === n)).filter(Boolean);
+      if (notas.length) {
+        const baseMidi = Math.round(69 + 12 * Math.log2(notas[0].freq / 440));
+        tocarAcordePianoSuave([baseMidi, baseMidi + 4, baseMidi + 7], 3.0);
+        document.getElementById("notaAtual").textContent = `Pad ${musicaAtiva()?.tom || "C"}`;
+      }
+    }
     function tocarEscalaDoTom() { notasDoTomAtual().forEach((n, i) => { const o = NOTAS_PIANO.find(x => x.nota === n); if (o) setTimeout(() => tocarNota(o, 0.7), i * 320); }); }
     function montarPiano() {
       const piano = document.getElementById("piano"); piano.innerHTML = ""; let w = 0;
@@ -1612,7 +1529,7 @@
       const avisoTomHtml = (perfilAtual === "cantor" && transposicaoSemitons !== 0)
         ? `<div class="aviso-tom-cantor ${tomDirecao < 0 ? "desceu" : ""}">${tomDirecao < 0 ? "⬇ ATENÇÃO CANTORES: DESCEU O TOM" : "⬆ ATENÇÃO CANTORES: SUBIU O TOM"} — Novo tom: ${escapeHtml(tomExibidoTreino)} (${escapeHtml(labelTranspTreino)})</div>`
         : "";
-      document.getElementById("treinoBlocos").innerHTML = avisoTomHtml + m.blocos.map((b, i) => `<div class="bloco-treino-item" data-bloco-idx="${i}"><div class="titulo-direcao">#${i + 1} — ${escapeHtml(b.titulo)}</div><div class="cifra-render">${renderizarCifraColorida(transporTextoCifra(b.cifra, transposicaoSemitons))}</div></div>`).join("");
+      document.getElementById("treinoBlocos").innerHTML = avisoTomHtml + m.blocos.map((b, i) => `<div class="bloco-treino-item" data-bloco-idx="${i}"><div class="titulo-direcao">#${i + 1} — ${escapeHtml(b.titulo)}</div><div class="cifra-render">${renderizarApenasLetra(b.cifra)}</div></div>`).join("");
     }
     function adicionarItemEquipar() {
       const titulo = document.getElementById("eqNovoTitulo").value.trim(); const link = document.getElementById("eqNovoLink").value.trim();
@@ -1680,3 +1597,4 @@
   </script>
 </body>
 </html>
+```[cite: 15, 16]
