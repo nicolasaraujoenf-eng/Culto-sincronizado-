@@ -276,10 +276,10 @@
   <div class="login-overlay" id="loginOverlay">
     <div class="login-box">
       <h1>Culto ao Vivo</h1>
-      <p>Somente Pregador e Ministro de Louvor exigem senha</p>
+      <p>Somente Pregador e Adorador exigem senha</p>
       <div class="perfil-grid">
         <button class="perfil-btn locked" onclick="pedirPin('pregador')">✝️ Pregador 🔒</button>
-        <button class="perfil-btn locked" onclick="pedirPin('ministro')">🎤 Ministro de Louvor 🔒</button>
+        <button class="perfil-btn locked" onclick="pedirPin('ministro')">🎤 Adorador 🔒</button>
         <button class="perfil-btn" onclick="entrarPerfil('organizador')">📋 Organizador do Culto</button>
         <button class="perfil-btn" onclick="entrarPerfil('midia')">🎬 Mídia (Ao Vivo / A Seguir)</button>
         <button class="perfil-btn" onclick="entrarPerfil('musico')">🎸 Músicos (Estudo + Ao Vivo)</button>
@@ -369,7 +369,7 @@
         <div class="card">
           <div class="toolbar" style="justify-content:space-between;margin-bottom:12px;">
             <div>
-              <h3 style="margin:0;color:var(--accent);">Biblioteca do Adorador / Ministro</h3>
+              <h3 style="margin:0;color:var(--accent);">Biblioteca do Adorador</h3>
               <span style="color:var(--muted);font-size:0.85rem;">Todas as músicas carregadas e interpretadas de arquivos JSON.</span>
             </div>
             <div class="toolbar">
@@ -545,12 +545,12 @@
   </div>
 
   <script>
-    const STORAGE_KEY = "culto_ao_vivo_biblioteca_v12";
+    const STORAGE_KEY = "culto_ao_vivo_biblioteca_v13";
     const SYNC_CFG_KEY = "culto_ao_vivo_firebase_cfg_v1";
     const PINS = { pregador: "1010", ministro: "1111" };
     const NOMES_PERFIL = {
       pregador: "Pregador",
-      ministro: "Ministro de Louvor",
+      ministro: "Adorador",
       organizador: "Organizador do Culto",
       midia: "Mídia",
       musico: "Músicos",
@@ -800,7 +800,7 @@
       desconectarEspelho();
       const url = getEndpointRTDB();
       if (!url) {
-        atualizarBadgeEspelho(perfilAtual === "ministro" ? "📡 Espelho automático ativo" : "🔗 Seguindo Ministro automaticamente", "live");
+        atualizarBadgeEspelho(perfilAtual === "ministro" ? "📡 Espelho automático ativo" : "🔗 Seguindo Adorador automaticamente", "live");
         return;
       }
       if (perfilAtual === "ministro") {
@@ -856,7 +856,7 @@
     function alternarModoEspelhoRemoto() {
       seguirMinistroAtivo = !seguirMinistroAtivo;
       const btn = document.getElementById("btnToggleEspelho");
-      if (btn) btn.textContent = seguirMinistroAtivo ? "🔒 Seguir Ministro" : "🔓 Modo Local";
+      if (btn) btn.textContent = seguirMinistroAtivo ? "🔒 Seguir Adorador" : "🔓 Modo Local";
       conectarEspelho();
     }
 
@@ -988,7 +988,7 @@
       perfilAtual = perfil;
       seguirMinistroAtivo = true;
       const btnEsp = document.getElementById("btnToggleEspelho");
-      if (btnEsp) btnEsp.textContent = "🔒 Seguir Ministro";
+      if (btnEsp) btnEsp.textContent = "🔒 Seguir Adorador";
       document.getElementById("perfilAtivoLabel").textContent = "Acesso: " + NOMES_PERFIL[perfil];
       document.getElementById("loginOverlay").classList.add("hidden");
       document.getElementById("appRoot").classList.remove("hidden");
@@ -1585,8 +1585,8 @@
             <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
               <label for="resumoOferta">Quem vai fazer a oferta</label>
               ${ehMinistro
-                ? `<label style="font-size:0.78rem;color:var(--muted);display:inline-flex;align-items:center;gap:4px;">Tempo (Ministro): <input type="number" min="0" max="60" value="${tempos.oferta}" style="width:68px;padding:4px 6px;text-align:center;" oninput="salvarResumoEstrutura('tempoOferta', this.value)" /> min</label>`
-                : `<span style="font-size:0.78rem;color:var(--muted);">Tempo: ${tempos.oferta} min (Ministro)</span>`
+                ? `<label style="font-size:0.78rem;color:var(--muted);display:inline-flex;align-items:center;gap:4px;">Tempo (Adorador): <input type="number" min="0" max="60" value="${tempos.oferta}" style="width:68px;padding:4px 6px;text-align:center;" oninput="salvarResumoEstrutura('tempoOferta', this.value)" /> min</label>`
+                : `<span style="font-size:0.78rem;color:var(--muted);">Tempo: ${tempos.oferta} min (Adorador)</span>`
               }
             </div>
             <input id="resumoOferta" type="text" value="${escapeHtml(r.ofertaResponsavel ?? "")}" oninput="salvarResumoEstrutura('ofertaResponsavel', this.value)" />
@@ -1595,8 +1595,8 @@
             <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
               <label for="resumoCeia">Quem vai fazer a ceia</label>
               ${ehMinistro
-                ? `<label style="font-size:0.78rem;color:var(--muted);display:inline-flex;align-items:center;gap:4px;">Tempo (Ministro): <input type="number" min="0" max="60" value="${tempos.ceia}" style="width:68px;padding:4px 6px;text-align:center;" oninput="salvarResumoEstrutura('tempoCeia', this.value)" /> min</label>`
-                : `<span style="font-size:0.78rem;color:var(--muted);">Tempo: ${tempos.ceia} min (Ministro)</span>`
+                ? `<label style="font-size:0.78rem;color:var(--muted);display:inline-flex;align-items:center;gap:4px;">Tempo (Adorador): <input type="number" min="0" max="60" value="${tempos.ceia}" style="width:68px;padding:4px 6px;text-align:center;" oninput="salvarResumoEstrutura('tempoCeia', this.value)" /> min</label>`
+                : `<span style="font-size:0.78rem;color:var(--muted);">Tempo: ${tempos.ceia} min (Adorador)</span>`
               }
             </div>
             <input id="resumoCeia" type="text" value="${escapeHtml(r.ceiaResponsavel ?? "")}" oninput="salvarResumoEstrutura('ceiaResponsavel', this.value)" />
@@ -1787,7 +1787,7 @@
       const estrofes = fatiarBlocosEmEstrofes(m.blocos);
       document.getElementById("ministroContainer").innerHTML = `
         <div class="ao-vivo-nav">
-          ${ehMinistro ? `<button onclick="navegarCulto(-1)" ${idx === 0 ? "disabled" : ""}>← Anterior</button>` : `<span style="color:var(--muted);font-size:0.85rem;">🔒 Espelhado pelo Ministro</span>`}
+          ${ehMinistro ? `<button onclick="navegarCulto(-1)" ${idx === 0 ? "disabled" : ""}>← Anterior</button>` : `<span style="color:var(--muted);font-size:0.85rem;">🔒 Espelhado pelo Adorador</span>`}
           <span style="color:var(--muted);font-size:0.9rem;">Música <strong style="color:var(--accent);">${idx + 1}</strong> de <strong>${lista.length}</strong></span>
           ${ehMinistro ? `<div class="transpose-controls">
             <button type="button" onclick="alterarTom(-1)" title="Descer meio tom">− Tom</button>
