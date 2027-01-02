@@ -139,6 +139,127 @@
     .equipar-item-card { background: #171310; border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin-bottom: 10px; display: flex; flex-direction: column; gap: 6px; }
     .equipar-destaque-ultimo { border-color: var(--ok); background: rgba(92, 141, 115, 0.1); }
 
+    /* Escala */
+    .escala-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+    .escala-bloco {
+      background: #171310;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .escala-bloco h4 {
+      margin: 0 0 2px;
+      color: var(--accent);
+      font-size: 0.98rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 6px;
+    }
+    .escala-field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .escala-field label {
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .escala-field select {
+      width: 100%;
+      padding: 8px 10px;
+      background: #110e0c;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+    .escala-cadastro-box {
+      background: #171310;
+      border: 1px dashed var(--accent);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+    .voluntario-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .voluntario-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 0.82rem;
+    }
+    .voluntario-tag button {
+      background: transparent;
+      border: none;
+      color: var(--danger);
+      padding: 0 2px;
+      font-weight: 800;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    .escala-resumo-card {
+      background: var(--panel);
+      border: 1px solid var(--accent);
+      border-radius: 12px;
+      padding: 16px;
+      margin-top: 18px;
+    }
+    .escala-resumo-card h3 {
+      margin: 0 0 12px;
+      color: var(--accent);
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .escala-resumo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+    .escala-resumo-col {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+    }
+    .escala-resumo-col h5 {
+      margin: 0 0 8px;
+      color: var(--accent);
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .escala-resumo-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      font-size: 0.86rem;
+    }
+    .escala-resumo-item:last-child { border-bottom: none; }
+    .escala-resumo-item small { color: var(--muted); }
+    .escala-resumo-item strong { color: var(--text); text-align: right; }
+
     .bib-import-bar {
       display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
       background: #171310; border: 1px dashed var(--accent); border-radius: 10px; padding: 12px; margin-bottom: 14px;
@@ -276,11 +397,11 @@
   <div class="login-overlay" id="loginOverlay">
     <div class="login-box">
       <h1>Culto ao Vivo</h1>
-      <p>Somente Pregador e Adorador exigem senha</p>
+      <p>Pregador, Adorador e Organizador do Culto exigem senha</p>
       <div class="perfil-grid">
         <button class="perfil-btn locked" onclick="pedirPin('pregador')">✝️ Pregador 🔒</button>
         <button class="perfil-btn locked" onclick="pedirPin('ministro')">🎤 Adorador 🔒</button>
-        <button class="perfil-btn" onclick="entrarPerfil('organizador')">📋 Organizador do Culto</button>
+        <button class="perfil-btn locked" onclick="pedirPin('organizador')">📋 Organizador do Culto 🔒</button>
         <button class="perfil-btn" onclick="entrarPerfil('midia')">🎬 Mídia (Ao Vivo / A Seguir)</button>
         <button class="perfil-btn" onclick="entrarPerfil('musico')">🎸 Músicos (Estudo + Ao Vivo)</button>
         <button class="perfil-btn" onclick="entrarPerfil('cantor')">🎵 Cantores (Treino + Piano)</button>
@@ -317,6 +438,7 @@
       <button class="tab-btn" id="tabBtnPregador" onclick="trocarAba('pregador')">Pregação</button>
       <button class="tab-btn" id="tabBtnMidia" onclick="trocarAba('midia')">Mídia (Agora / A Seguir)</button>
       <button class="tab-btn" id="tabBtnTreino" onclick="trocarAba('treino')">Treinamento (Piano)</button>
+      <button class="tab-btn" id="tabBtnEscala" onclick="trocarAba('escala')">Escala</button>
       <button class="tab-btn" id="tabBtnEquipar" onclick="trocarAba('equipar')">Equipar</button>
     </nav>
 
@@ -502,7 +624,97 @@
         </div>
       </section>
 
-      <!-- ABA 8: EQUIPAR (Acesso totalmente à parte do culto) -->
+      <!-- ABA 8: ESCALA (Adorador e Organizador do Culto) -->
+      <section id="abaEscala" class="hidden">
+        <div class="card">
+          <div class="toolbar" style="justify-content:space-between;margin-bottom:14px;">
+            <div>
+              <h3 style="margin:0;color:var(--accent);">Escala de Serviço do Culto</h3>
+              <span style="color:var(--muted);font-size:0.85rem;">Cadastre a equipe uma vez e depois apenas selecione quem vai servir em cada função.</span>
+            </div>
+            <div class="toolbar">
+              <button type="button" onclick="limparEscalaParaPadrao()">↺ Limpar / Voltar ao Padrão</button>
+              <button type="button" onclick="salvarEscalaComoPadrao()">💾 Salvar como Padrão</button>
+              <button type="button" class="primary" onclick="copiarEscalaWhatsApp()">📋 Copiar para WhatsApp</button>
+            </div>
+          </div>
+
+          <div class="escala-cadastro-box">
+            <strong style="color:var(--accent);display:block;margin-bottom:8px;">Cadastro de Voluntários / Equipe</strong>
+            <div class="toolbar">
+              <input id="novoVoluntarioNome" type="text" placeholder="Nome da pessoa..." style="flex:1;min-width:200px;padding:8px 10px;" onkeydown="if(event.key==='Enter') adicionarVoluntario()" />
+              <select id="novoVoluntarioArea">
+                <option value="Todos">Qualquer área</option>
+                <option value="Liderança">Liderança de Culto</option>
+                <option value="Mídia">Mídia</option>
+                <option value="Apoiadores">Apoiadores</option>
+              </select>
+              <button type="button" class="primary" onclick="adicionarVoluntario()">+ Cadastrar Pessoa</button>
+            </div>
+            <div class="voluntario-tags" id="listaVoluntariosTags"></div>
+          </div>
+
+          <div class="escala-grid">
+            <div class="escala-bloco">
+              <h4>👑 Liderança de Culto</h4>
+              <div class="escala-field">
+                <label for="escOrganizacao">Organização de Culto</label>
+                <select id="escOrganizacao" onchange="atualizarEscala('organizacao', this.value)"></select>
+              </div>
+              <div class="escala-field">
+                <label for="escAdorador">Adorador</label>
+                <select id="escAdorador" onchange="atualizarEscala('adorador', this.value)"></select>
+              </div>
+              <div class="escala-field">
+                <label for="escPregador">Pregador</label>
+                <select id="escPregador" onchange="atualizarEscala('pregador', this.value)"></select>
+              </div>
+            </div>
+
+            <div class="escala-bloco">
+              <h4>🎥 Mídia</h4>
+              <div class="escala-field">
+                <label for="escProjecao">Projeção</label>
+                <select id="escProjecao" onchange="atualizarEscala('projecao', this.value)"></select>
+              </div>
+              <div class="escala-field">
+                <label for="escTransmissao">Transmissão</label>
+                <select id="escTransmissao" onchange="atualizarEscala('transmissao', this.value)"></select>
+              </div>
+              <div class="escala-field">
+                <label for="escSom">Mesa de Som</label>
+                <select id="escSom" onchange="atualizarEscala('som', this.value)"></select>
+              </div>
+            </div>
+
+            <div class="escala-bloco">
+              <h4>🤝 Apoiadores — Área 1</h4>
+              <div class="escala-field">
+                <label for="escApoiador1a">Apoiador 1</label>
+                <select id="escApoiador1a" onchange="atualizarEscala('apoiador1a', this.value)"></select>
+              </div>
+              <div class="escala-field">
+                <label for="escApoiador1b">Apoiador 2</label>
+                <select id="escApoiador1b" onchange="atualizarEscala('apoiador1b', this.value)"></select>
+              </div>
+            </div>
+
+            <div class="escala-bloco">
+              <h4>🙌 Apoiadores — Área 2</h4>
+              <div class="escala-field">
+                <label for="escApoiador2a">Apoiador 1</label>
+                <select id="escApoiador2a" onchange="atualizarEscala('apoiador2a', this.value)"></select>
+              </div>
+              <div class="escala-field">
+                <label for="escApoiador2b">Apoiador 2</label>
+                <select id="escApoiador2b" onchange="atualizarEscala('apoiador2b', this.value)"></select>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ABA 9: EQUIPAR (Acesso totalmente à parte do culto) -->
       <section id="abaEquipar" class="hidden">
         <div class="card equipar-destaque-ultimo" style="margin-bottom:14px;">
           <div class="toolbar" style="justify-content:space-between;margin-bottom:6px;">
@@ -541,13 +753,22 @@
           </div>
         </div>
       </section>
+
+      <!-- QUADRO GLOBAL: QUEM VAI SERVIR (Visível para todos no final da página) -->
+      <section class="escala-resumo-card" id="escalaResumoGlobal">
+        <h3>
+          <span>📋 Quem vai servir hoje</span>
+          <span style="font-size:0.78rem;color:var(--muted);font-weight:500;">Visível para toda a equipe</span>
+        </h3>
+        <div class="escala-resumo-grid" id="escalaResumoConteudo"></div>
+      </section>
     </main>
   </div>
 
   <script>
     const STORAGE_KEY = "culto_ao_vivo_biblioteca_v13";
     const SYNC_CFG_KEY = "culto_ao_vivo_firebase_cfg_v1";
-    const PINS = { pregador: "1010", ministro: "1111" };
+    const PINS = { pregador: "1010", ministro: "1111", organizador: "7777" };
     const NOMES_PERFIL = {
       pregador: "Pregador",
       ministro: "Adorador",
@@ -558,6 +779,19 @@
       equipar: "Equipar"
     };
 
+    const ESCALA_VAZIA = {
+      organizacao: "",
+      adorador: "",
+      pregador: "",
+      projecao: "",
+      transmissao: "",
+      som: "",
+      apoiador1a: "",
+      apoiador1b: "",
+      apoiador2a: "",
+      apoiador2b: ""
+    };
+
     const DADOS_PADRAO = {
       musicaAtivaId: "minha-rocha",
       duracaoTotalCultoMin: 90,
@@ -565,6 +799,9 @@
       pregadoTexto: "",
       cores: { letra: "#eae3d7", cifra: "#7aa5b8", direcao: "#c99a6b" },
       equipar: { midia: "", estudo: "" },
+      voluntarios: [],
+      escalaPadrao: { ...ESCALA_VAZIA },
+      escala: { ...ESCALA_VAZIA },
       resumoEstrutura: {
         ordemCulto: "1. Abertura e Oração\n2. Louvor e Adoração\n3. Oferta / Dízimos\n4. Santa Ceia\n5. Palavra / Pregação\n6. Avisos e Encerramento",
         musicas: "Eu Clamo Cristo + A Ele a Glória (E)\nMinha Rocha (G)",
@@ -875,6 +1112,9 @@
           ? {
               ...structuredClone(DADOS_PADRAO),
               ...p,
+              voluntarios: Array.isArray(p.voluntarios) ? p.voluntarios : [],
+              escalaPadrao: { ...structuredClone(ESCALA_VAZIA), ...(p.escalaPadrao || {}) },
+              escala: { ...structuredClone(ESCALA_VAZIA), ...(p.escala || {}) },
               resumoEstrutura: { ...structuredClone(DADOS_PADRAO.resumoEstrutura), ...(p.resumoEstrutura || {}) }
             }
           : structuredClone(DADOS_PADRAO);
@@ -915,6 +1155,7 @@
         pregador: document.getElementById("tabBtnPregador"),
         midia: document.getElementById("tabBtnMidia"),
         treino: document.getElementById("tabBtnTreino"),
+        escala: document.getElementById("tabBtnEscala"),
         equipar: document.getElementById("tabBtnEquipar")
       };
 
@@ -932,6 +1173,7 @@
         tabs.biblioteca.classList.remove("hidden");
         tabs.montar.classList.remove("hidden");
         tabs.ministro.classList.remove("hidden");
+        tabs.escala.classList.remove("hidden");
         tabs.equipar.classList.remove("hidden");
         document.getElementById("legendaCoresBar").classList.remove("hidden");
         return "estrutura";
@@ -956,6 +1198,7 @@
       }
       if (perfil === "organizador") {
         tabs.estrutura.classList.remove("hidden");
+        tabs.escala.classList.remove("hidden");
         document.getElementById("organizadorProgressBar").classList.remove("hidden");
         document.getElementById("cultoExtras").classList.add("hidden");
         document.getElementById("btnHeaderAddMusica").classList.add("hidden");
@@ -1030,6 +1273,7 @@
 
     function trocarAba(aba) {
       if (aba === "estrutura" && !["pregador","organizador","ministro"].includes(perfilAtual)) return;
+      if (aba === "escala" && !["organizador","ministro"].includes(perfilAtual)) return;
       if (aba === "treino" && !["cantor","musico"].includes(perfilAtual)) return;
       if (aba === "pregador" && perfilAtual !== "pregador") return;
       if (aba === "midia" && perfilAtual !== "midia") return;
@@ -1038,7 +1282,7 @@
       if (aba !== "treino") pararPianoGuia();
       abaAtual = aba;
 
-      ["estrutura", "biblioteca", "montar", "ministro", "pregador", "midia", "treino", "equipar"].forEach(nome => {
+      ["estrutura", "biblioteca", "montar", "ministro", "pregador", "midia", "treino", "escala", "equipar"].forEach(nome => {
         const cap = nome.charAt(0).toUpperCase() + nome.slice(1);
         document.getElementById("aba" + cap).classList.toggle("hidden", nome !== aba);
         document.getElementById("tabBtn" + cap).classList.toggle("active", nome === aba);
@@ -1063,7 +1307,167 @@
       if (aba === "pregador") renderizarPregador();
       if (aba === "midia") renderizarMidia();
       if (aba === "treino") renderizarTreinamento();
+      if (aba === "escala") renderizarEscala();
       if (aba === "equipar") carregarEquipar();
+    }
+
+    /* ---------- ESCALA DE SERVIÇO + CADASTRO DE VOLUNTÁRIOS ---------- */
+
+    function adicionarVoluntario() {
+      const nomeInput = document.getElementById("novoVoluntarioNome");
+      const areaInput = document.getElementById("novoVoluntarioArea");
+      const nome = (nomeInput?.value || "").trim();
+      const area = areaInput?.value || "Todos";
+      if (!nome) return alert("Digite o nome da pessoa para cadastrar.");
+      if (!Array.isArray(estado.voluntarios)) estado.voluntarios = [];
+      const jaExiste = estado.voluntarios.some(v => v.nome.toLowerCase() === nome.toLowerCase());
+      if (jaExiste) return alert("Essa pessoa já está cadastrada.");
+      estado.voluntarios.push({ id: "v-" + Date.now(), nome, area });
+      nomeInput.value = "";
+      salvarEstado();
+      renderizarEscala();
+    }
+
+    function removerVoluntario(id) {
+      if (!confirm("Remover essa pessoa do cadastro?")) return;
+      estado.voluntarios = (estado.voluntarios || []).filter(v => v.id !== id);
+      salvarEstado();
+      renderizarEscala();
+    }
+
+    function atualizarEscala(campo, valor) {
+      if (!estado.escala) estado.escala = { ...ESCALA_VAZIA };
+      estado.escala[campo] = valor;
+      salvarEstado();
+      renderizarResumoEscalaGlobal();
+    }
+
+    function salvarEscalaComoPadrao() {
+      estado.escalaPadrao = { ...(estado.escala || ESCALA_VAZIA) };
+      salvarEstado();
+      alert("Escala atual salva como padrão! Sempre que você clicar em 'Limpar / Voltar ao Padrão', ela voltará para esta configuração.");
+    }
+
+    function limparEscalaParaPadrao() {
+      if (!confirm("Deseja voltar a escala para o modelo padrão salvo?")) return;
+      estado.escala = { ...(estado.escalaPadrao || ESCALA_VAZIA) };
+      salvarEstado();
+      renderizarEscala();
+    }
+
+    function copiarEscalaWhatsApp() {
+      const e = estado.escala || ESCALA_VAZIA;
+      const v = (x) => x ? x : "—";
+      const texto = [
+        "*📋 ESCALA DE SERVIÇO — CULTO*",
+        "",
+        "*👑 Liderança de Culto*",
+        `• Organização de Culto: ${v(e.organizacao)}`,
+        `• Adorador: ${v(e.adorador)}`,
+        `• Pregador: ${v(e.pregador)}`,
+        "",
+        "*🎥 Mídia*",
+        `• Projeção: ${v(e.projecao)}`,
+        `• Transmissão: ${v(e.transmissao)}`,
+        `• Mesa de Som: ${v(e.som)}`,
+        "",
+        "*🤝 Apoiadores — Área 1*",
+        `• Apoiador 1: ${v(e.apoiador1a)}`,
+        `• Apoiador 2: ${v(e.apoiador1b)}`,
+        "",
+        "*🙌 Apoiadores — Área 2*",
+        `• Apoiador 1: ${v(e.apoiador2a)}`,
+        `• Apoiador 2: ${v(e.apoiador2b)}`
+      ].join("\n");
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(texto).then(() => {
+          alert("Escala copiada! É só colar no WhatsApp.");
+        }).catch(() => {
+          prompt("Copie a escala abaixo:", texto);
+        });
+      } else {
+        prompt("Copie a escala abaixo:", texto);
+      }
+    }
+
+    function montarOpcoesVoluntarios(areaAlvo, valorSelecionado) {
+      const lista = Array.isArray(estado.voluntarios) ? estado.voluntarios : [];
+      const filtrados = lista.filter(v => v.area === "Todos" || v.area === areaAlvo);
+      const outros = lista.filter(v => v.area !== "Todos" && v.area !== areaAlvo);
+      let html = `<option value="">— Selecionar —</option>`;
+      if (filtrados.length) {
+        html += filtrados.map(v => `<option value="${escapeHtml(v.nome)}" ${v.nome === valorSelecionado ? "selected" : ""}>${escapeHtml(v.nome)}</option>`).join("");
+      }
+      if (outros.length) {
+        html += `<optgroup label="Outras áreas">` + outros.map(v => `<option value="${escapeHtml(v.nome)}" ${v.nome === valorSelecionado ? "selected" : ""}>${escapeHtml(v.nome)} (${escapeHtml(v.area)})</option>`).join("") + `</optgroup>`;
+      }
+      if (valorSelecionado && !lista.some(v => v.nome === valorSelecionado)) {
+        html += `<option value="${escapeHtml(valorSelecionado)}" selected>${escapeHtml(valorSelecionado)}</option>`;
+      }
+      return html;
+    }
+
+    function renderizarEscala() {
+      const tagsEl = document.getElementById("listaVoluntariosTags");
+      const lista = Array.isArray(estado.voluntarios) ? estado.voluntarios : [];
+      if (tagsEl) {
+        tagsEl.innerHTML = lista.length
+          ? lista.map(v => `<span class="voluntario-tag"><strong>${escapeHtml(v.nome)}</strong> <small style="color:var(--muted);">(${escapeHtml(v.area)})</small> <button type="button" onclick="removerVoluntario('${v.id}')" title="Remover">×</button></span>`).join("")
+          : `<span style="font-size:0.84rem;color:var(--muted);">Nenhuma pessoa cadastrada ainda. Adicione os nomes acima para selecionar nos blocos abaixo.</span>`;
+      }
+
+      const e = estado.escala || ESCALA_VAZIA;
+      const mapaSelects = [
+        { id: "escOrganizacao", campo: "organizacao", area: "Liderança" },
+        { id: "escAdorador", campo: "adorador", area: "Liderança" },
+        { id: "escPregador", campo: "pregador", area: "Liderança" },
+        { id: "escProjecao", campo: "projecao", area: "Mídia" },
+        { id: "escTransmissao", campo: "transmissao", area: "Mídia" },
+        { id: "escSom", campo: "som", area: "Mídia" },
+        { id: "escApoiador1a", campo: "apoiador1a", area: "Apoiadores" },
+        { id: "escApoiador1b", campo: "apoiador1b", area: "Apoiadores" },
+        { id: "escApoiador2a", campo: "apoiador2a", area: "Apoiadores" },
+        { id: "escApoiador2b", campo: "apoiador2b", area: "Apoiadores" }
+      ];
+
+      mapaSelects.forEach(({ id, campo, area }) => {
+        const sel = document.getElementById(id);
+        if (sel) sel.innerHTML = montarOpcoesVoluntarios(area, e[campo] || "");
+      });
+
+      renderizarResumoEscalaGlobal();
+    }
+
+    function renderizarResumoEscalaGlobal() {
+      const box = document.getElementById("escalaResumoConteudo");
+      if (!box) return;
+      const e = estado.escala || ESCALA_VAZIA;
+      const nome = (v) => v ? escapeHtml(v) : `<span style="color:var(--muted);font-weight:400;">A definir</span>`;
+      box.innerHTML = `
+        <div class="escala-resumo-col">
+          <h5>👑 Liderança de Culto</h5>
+          <div class="escala-resumo-item"><small>Organização</small><strong>${nome(e.organizacao)}</strong></div>
+          <div class="escala-resumo-item"><small>Adorador</small><strong>${nome(e.adorador)}</strong></div>
+          <div class="escala-resumo-item"><small>Pregador</small><strong>${nome(e.pregador)}</strong></div>
+        </div>
+        <div class="escala-resumo-col">
+          <h5>🎥 Mídia</h5>
+          <div class="escala-resumo-item"><small>Projeção</small><strong>${nome(e.projecao)}</strong></div>
+          <div class="escala-resumo-item"><small>Transmissão</small><strong>${nome(e.transmissao)}</strong></div>
+          <div class="escala-resumo-item"><small>Mesa de Som</small><strong>${nome(e.som)}</strong></div>
+        </div>
+        <div class="escala-resumo-col">
+          <h5>🤝 Apoiadores — Área 1</h5>
+          <div class="escala-resumo-item"><small>Apoiador 1</small><strong>${nome(e.apoiador1a)}</strong></div>
+          <div class="escala-resumo-item"><small>Apoiador 2</small><strong>${nome(e.apoiador1b)}</strong></div>
+        </div>
+        <div class="escala-resumo-col">
+          <h5>🙌 Apoiadores — Área 2</h5>
+          <div class="escala-resumo-item"><small>Apoiador 1</small><strong>${nome(e.apoiador2a)}</strong></div>
+          <div class="escala-resumo-item"><small>Apoiador 2</small><strong>${nome(e.apoiador2b)}</strong></div>
+        </div>
+      `;
     }
 
     function formatarHora(ms) { return !ms ? "—" : new Date(ms).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }); }
@@ -1908,7 +2312,7 @@
       document.getElementById("inputDuracaoPregacao").value = estado.duracaoPregacaoMin || 30;
       document.getElementById("textoPregacao").value = estado.pregadoTexto || "";
       renderizarEstrutura(); renderizarBiblioteca(); renderizarMontarCulto(); renderizarMinistro();
-      renderizarPregador(); renderizarMidia(); renderizarTreinamento(); carregarEquipar(); atualizarPainelTempo();
+      renderizarPregador(); renderizarMidia(); renderizarTreinamento(); renderizarEscala(); carregarEquipar(); atualizarPainelTempo();
     }
 
     function extrairCifrasGlobais() {
