@@ -172,45 +172,13 @@
       color: var(--muted);
       font-weight: 600;
     }
-    .escala-field select {
+    .escala-field input {
       width: 100%;
       padding: 8px 10px;
       background: #110e0c;
       color: var(--text);
       border: 1px solid var(--border);
       border-radius: 8px;
-    }
-    .escala-cadastro-box {
-      background: #171310;
-      border: 1px dashed var(--accent);
-      border-radius: 12px;
-      padding: 14px;
-      margin-bottom: 16px;
-    }
-    .voluntario-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 10px;
-    }
-    .voluntario-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 4px 10px;
-      font-size: 0.82rem;
-    }
-    .voluntario-tag button {
-      background: transparent;
-      border: none;
-      color: var(--danger);
-      padding: 0 2px;
-      font-weight: 800;
-      font-size: 0.85rem;
-      cursor: pointer;
     }
     .escala-resumo-card {
       background: var(--panel);
@@ -390,6 +358,18 @@
       0%, 100% { transform: scale(1); opacity: 1; }
       50% { transform: scale(1.015); opacity: 0.9; }
     }
+
+    .timeline-row-tipo { display:inline-block; font-size:0.7rem; font-weight:700; padding:1px 6px; border-radius:999px; margin-left:6px; text-transform:uppercase; }
+    .timeline-row-tipo.musica { background:rgba(122,165,184,0.2); color:var(--cor-cifra); }
+    .timeline-row-tipo.momento { background:rgba(184,146,106,0.22); color:var(--accent); }
+    .timeline-row-tipo.pre { background:rgba(166,155,141,0.18); color:var(--muted); }
+    .bloco-culto-card.tipo-momento { border-left: 4px solid var(--accent); }
+    .bloco-culto-card.tipo-musica { border-left: 4px solid var(--cor-cifra); }
+    .btn-move-order { padding:4px 8px; font-weight:700; font-size:0.85rem; }
+    .timeline-divider-row td { background:#171310; color:var(--accent); font-size:0.78rem; font-weight:800; text-transform:uppercase; letter-spacing:0.06em; padding:6px 12px !important; }
+    .hora-col { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; color:var(--accent); font-weight:700; white-space:nowrap; width:64px; }
+    .dur-col { text-align:right; color:var(--muted); font-weight:700; white-space:nowrap; width:58px; }
+
   </style>
 </head>
 <body>
@@ -546,10 +526,12 @@
       <section id="abaMontar" class="hidden">
         <div class="toolbar" style="margin-bottom:12px;justify-content:space-between;">
           <div class="toolbar">
-            <button class="primary" onclick="adicionarBlocoMontarCulto()">+ Adicionar Bloco Vazio</button>
-            <button onclick="limparMontarCulto()">Limpar / Deixar em Branco</button>
+            <button class="primary" onclick="adicionarBlocoMontarCulto('musica')">+ Canção (6m)</button>
+            <button onclick="adicionarBlocoMontarCulto('momento')">+ Momento</button>
+            <button onclick="salvarMontagemComoPadrao()">💾 Salvar Padrão</button>
+            <button onclick="limparMontarCultoParaPadrao()">↺ Padrão</button>
           </div>
-          <span style="color:var(--muted);font-size:0.85rem;">Use a lupa 🔍 de cada bloco para buscar e puxar uma música da biblioteca.</span>
+          <span style="color:var(--muted);font-size:0.84rem;">Tudo o que você ordenar ou alterar aqui atualiza a <strong>Estrutura do Culto</strong> automaticamente.</span>
         </div>
         <div id="montarCultoContainer"></div>
       </section>
@@ -630,7 +612,7 @@
           <div class="toolbar" style="justify-content:space-between;margin-bottom:14px;">
             <div>
               <h3 style="margin:0;color:var(--accent);">Escala de Serviço do Culto</h3>
-              <span style="color:var(--muted);font-size:0.85rem;">Cadastre a equipe uma vez e depois apenas selecione quem vai servir em cada função.</span>
+              <span style="color:var(--muted);font-size:0.85rem;">Digite o nome de quem vai servir em cada função.</span>
             </div>
             <div class="toolbar">
               <button type="button" onclick="limparEscalaParaPadrao()">↺ Limpar / Voltar ao Padrão</button>
@@ -639,35 +621,20 @@
             </div>
           </div>
 
-          <div class="escala-cadastro-box">
-            <strong style="color:var(--accent);display:block;margin-bottom:8px;">Cadastro de Voluntários / Equipe</strong>
-            <div class="toolbar">
-              <input id="novoVoluntarioNome" type="text" placeholder="Nome da pessoa..." style="flex:1;min-width:200px;padding:8px 10px;" onkeydown="if(event.key==='Enter') adicionarVoluntario()" />
-              <select id="novoVoluntarioArea">
-                <option value="Todos">Qualquer área</option>
-                <option value="Liderança">Liderança de Culto</option>
-                <option value="Mídia">Mídia</option>
-                <option value="Apoiadores">Apoiadores</option>
-              </select>
-              <button type="button" class="primary" onclick="adicionarVoluntario()">+ Cadastrar Pessoa</button>
-            </div>
-            <div class="voluntario-tags" id="listaVoluntariosTags"></div>
-          </div>
-
           <div class="escala-grid">
             <div class="escala-bloco">
               <h4>👑 Liderança de Culto</h4>
               <div class="escala-field">
                 <label for="escOrganizacao">Organização de Culto</label>
-                <select id="escOrganizacao" onchange="atualizarEscala('organizacao', this.value)"></select>
+                <input type="text" id="escOrganizacao" placeholder="Nome..." oninput="atualizarEscala('organizacao', this.value)" />
               </div>
               <div class="escala-field">
                 <label for="escAdorador">Adorador</label>
-                <select id="escAdorador" onchange="atualizarEscala('adorador', this.value)"></select>
+                <input type="text" id="escAdorador" placeholder="Nome..." oninput="atualizarEscala('adorador', this.value)" />
               </div>
               <div class="escala-field">
                 <label for="escPregador">Pregador</label>
-                <select id="escPregador" onchange="atualizarEscala('pregador', this.value)"></select>
+                <input type="text" id="escPregador" placeholder="Nome..." oninput="atualizarEscala('pregador', this.value)" />
               </div>
             </div>
 
@@ -675,15 +642,15 @@
               <h4>🎥 Mídia</h4>
               <div class="escala-field">
                 <label for="escProjecao">Projeção</label>
-                <select id="escProjecao" onchange="atualizarEscala('projecao', this.value)"></select>
+                <input type="text" id="escProjecao" placeholder="Nome..." oninput="atualizarEscala('projecao', this.value)" />
               </div>
               <div class="escala-field">
                 <label for="escTransmissao">Transmissão</label>
-                <select id="escTransmissao" onchange="atualizarEscala('transmissao', this.value)"></select>
+                <input type="text" id="escTransmissao" placeholder="Nome..." oninput="atualizarEscala('transmissao', this.value)" />
               </div>
               <div class="escala-field">
                 <label for="escSom">Mesa de Som</label>
-                <select id="escSom" onchange="atualizarEscala('som', this.value)"></select>
+                <input type="text" id="escSom" placeholder="Nome..." oninput="atualizarEscala('som', this.value)" />
               </div>
             </div>
 
@@ -691,11 +658,11 @@
               <h4>🤝 Apoiadores — Área 1</h4>
               <div class="escala-field">
                 <label for="escApoiador1a">Apoiador 1</label>
-                <select id="escApoiador1a" onchange="atualizarEscala('apoiador1a', this.value)"></select>
+                <input type="text" id="escApoiador1a" placeholder="Nome..." oninput="atualizarEscala('apoiador1a', this.value)" />
               </div>
               <div class="escala-field">
                 <label for="escApoiador1b">Apoiador 2</label>
-                <select id="escApoiador1b" onchange="atualizarEscala('apoiador1b', this.value)"></select>
+                <input type="text" id="escApoiador1b" placeholder="Nome..." oninput="atualizarEscala('apoiador1b', this.value)" />
               </div>
             </div>
 
@@ -703,11 +670,11 @@
               <h4>🙌 Apoiadores — Área 2</h4>
               <div class="escala-field">
                 <label for="escApoiador2a">Apoiador 1</label>
-                <select id="escApoiador2a" onchange="atualizarEscala('apoiador2a', this.value)"></select>
+                <input type="text" id="escApoiador2a" placeholder="Nome..." oninput="atualizarEscala('apoiador2a', this.value)" />
               </div>
               <div class="escala-field">
                 <label for="escApoiador2b">Apoiador 2</label>
-                <select id="escApoiador2b" onchange="atualizarEscala('apoiador2b', this.value)"></select>
+                <input type="text" id="escApoiador2b" placeholder="Nome..." oninput="atualizarEscala('apoiador2b', this.value)" />
               </div>
             </div>
           </div>
@@ -766,7 +733,7 @@
   </div>
 
   <script>
-    const STORAGE_KEY = "culto_ao_vivo_biblioteca_v13";
+    const STORAGE_KEY = "culto_ao_vivo_biblioteca_v14";
     const SYNC_CFG_KEY = "culto_ao_vivo_firebase_cfg_v1";
     const PINS = { pregador: "1010", ministro: "1111", organizador: "7777" };
     const NOMES_PERFIL = {
@@ -829,10 +796,39 @@
         { id: "slot-5", nome: "05. Ministração / Pregação", musicaId: "" },
         { id: "slot-6", nome: "06. Encerramento", musicaId: "" }
       ],
+      horaInicioCulto: "10:00",
+      preCulto: [
+        { id: "pre-1", inicio: "08:00", fim: "09:00", nome: "Montagem de som", duracaoMin: 60 },
+        { id: "pre-2", inicio: "09:00", fim: "09:40", nome: "Passagem de som", duracaoMin: 40 },
+        { id: "pre-3", inicio: "09:40", fim: "10:00", nome: "Música ambiente", duracaoMin: 20 }
+      ],
+      montarCultoPadrao: [
+        { id: "p-1", tipo: "musica", label: "Canção 1", duracaoMin: 6, musicaId: null, exigeNome: false, responsavel: "" },
+        { id: "p-2", tipo: "musica", label: "Canção 2", duracaoMin: 6, musicaId: null, exigeNome: false, responsavel: "" },
+        { id: "p-3", tipo: "musica", label: "Canção 3", duracaoMin: 6, musicaId: null, exigeNome: false, responsavel: "" },
+        { id: "p-4", tipo: "musica", label: "Preparação p/ ceia", duracaoMin: 6, musicaId: null, exigeNome: false, responsavel: "" },
+        { id: "p-5", tipo: "momento", label: "Ceia", duracaoMin: 8, musicaId: null, exigeNome: true, responsavel: "" },
+        { id: "p-6", tipo: "musica", label: "Música de ceia", duracaoMin: 6, musicaId: null, exigeNome: false, responsavel: "" },
+        { id: "p-7", tipo: "momento", label: "Oferta", duracaoMin: 4, musicaId: null, exigeNome: true, responsavel: "" },
+        { id: "p-8", tipo: "musica", label: "Canção de oferta", duracaoMin: 6, musicaId: null, exigeNome: false, responsavel: "" },
+        { id: "p-9", tipo: "momento", label: "Avisos", duracaoMin: 1.5, musicaId: null, exigeNome: false, responsavel: "" },
+        { id: "p-10", tipo: "momento", label: "Preparação p/ pregação", duracaoMin: 2, musicaId: null, exigeNome: false, responsavel: "" },
+        { id: "p-11", tipo: "momento", label: "Pregação", duracaoMin: 35, musicaId: null, exigeNome: true, responsavel: "" },
+        { id: "p-12", tipo: "musica", label: "Canção final", duracaoMin: 6, musicaId: null, exigeNome: false, responsavel: "" }
+      ],
       montarCultoBlocos: [
-        { id: "b-1", musicaId: null },
-        { id: "b-2", musicaId: null },
-        { id: "b-3", musicaId: null }
+        { id: "p-1", tipo: "musica", label: "Canção 1", duracaoMin: 6, musicaId: null, exigeNome: false, responsavel: "" },
+        { id: "p-2", tipo: "musica", label: "Canção 2", duracaoMin: 6, musicaId: null, exigeNome: false, responsavel: "" },
+        { id: "p-3", tipo: "musica", label: "Canção 3", duracaoMin: 6, musicaId: null, exigeNome: false, responsavel: "" },
+        { id: "p-4", tipo: "musica", label: "Preparação p/ ceia", duracaoMin: 6, musicaId: null, exigeNome: false, responsavel: "" },
+        { id: "p-5", tipo: "momento", label: "Ceia", duracaoMin: 8, musicaId: null, exigeNome: true, responsavel: "" },
+        { id: "p-6", tipo: "musica", label: "Música de ceia", duracaoMin: 6, musicaId: null, exigeNome: false, responsavel: "" },
+        { id: "p-7", tipo: "momento", label: "Oferta", duracaoMin: 4, musicaId: null, exigeNome: true, responsavel: "" },
+        { id: "p-8", tipo: "musica", label: "Canção de oferta", duracaoMin: 6, musicaId: null, exigeNome: false, responsavel: "" },
+        { id: "p-9", tipo: "momento", label: "Avisos", duracaoMin: 1.5, musicaId: null, exigeNome: false, responsavel: "" },
+        { id: "p-10", tipo: "momento", label: "Preparação p/ pregação", duracaoMin: 2, musicaId: null, exigeNome: false, responsavel: "" },
+        { id: "p-11", tipo: "momento", label: "Pregação", duracaoMin: 35, musicaId: null, exigeNome: true, responsavel: "" },
+        { id: "p-12", tipo: "musica", label: "Canção final", duracaoMin: 6, musicaId: null, exigeNome: false, responsavel: "" }
       ],
       biblioteca: [
         {
@@ -1311,29 +1307,7 @@
       if (aba === "equipar") carregarEquipar();
     }
 
-    /* ---------- ESCALA DE SERVIÇO + CADASTRO DE VOLUNTÁRIOS ---------- */
-
-    function adicionarVoluntario() {
-      const nomeInput = document.getElementById("novoVoluntarioNome");
-      const areaInput = document.getElementById("novoVoluntarioArea");
-      const nome = (nomeInput?.value || "").trim();
-      const area = areaInput?.value || "Todos";
-      if (!nome) return alert("Digite o nome da pessoa para cadastrar.");
-      if (!Array.isArray(estado.voluntarios)) estado.voluntarios = [];
-      const jaExiste = estado.voluntarios.some(v => v.nome.toLowerCase() === nome.toLowerCase());
-      if (jaExiste) return alert("Essa pessoa já está cadastrada.");
-      estado.voluntarios.push({ id: "v-" + Date.now(), nome, area });
-      nomeInput.value = "";
-      salvarEstado();
-      renderizarEscala();
-    }
-
-    function removerVoluntario(id) {
-      if (!confirm("Remover essa pessoa do cadastro?")) return;
-      estado.voluntarios = (estado.voluntarios || []).filter(v => v.id !== id);
-      salvarEstado();
-      renderizarEscala();
-    }
+    /* ---------- ESCALA DE SERVIÇO ---------- */
 
     function atualizarEscala(campo, valor) {
       if (!estado.escala) estado.escala = { ...ESCALA_VAZIA };
@@ -1391,49 +1365,24 @@
       }
     }
 
-    function montarOpcoesVoluntarios(areaAlvo, valorSelecionado) {
-      const lista = Array.isArray(estado.voluntarios) ? estado.voluntarios : [];
-      const filtrados = lista.filter(v => v.area === "Todos" || v.area === areaAlvo);
-      const outros = lista.filter(v => v.area !== "Todos" && v.area !== areaAlvo);
-      let html = `<option value="">— Selecionar —</option>`;
-      if (filtrados.length) {
-        html += filtrados.map(v => `<option value="${escapeHtml(v.nome)}" ${v.nome === valorSelecionado ? "selected" : ""}>${escapeHtml(v.nome)}</option>`).join("");
-      }
-      if (outros.length) {
-        html += `<optgroup label="Outras áreas">` + outros.map(v => `<option value="${escapeHtml(v.nome)}" ${v.nome === valorSelecionado ? "selected" : ""}>${escapeHtml(v.nome)} (${escapeHtml(v.area)})</option>`).join("") + `</optgroup>`;
-      }
-      if (valorSelecionado && !lista.some(v => v.nome === valorSelecionado)) {
-        html += `<option value="${escapeHtml(valorSelecionado)}" selected>${escapeHtml(valorSelecionado)}</option>`;
-      }
-      return html;
-    }
-
     function renderizarEscala() {
-      const tagsEl = document.getElementById("listaVoluntariosTags");
-      const lista = Array.isArray(estado.voluntarios) ? estado.voluntarios : [];
-      if (tagsEl) {
-        tagsEl.innerHTML = lista.length
-          ? lista.map(v => `<span class="voluntario-tag"><strong>${escapeHtml(v.nome)}</strong> <small style="color:var(--muted);">(${escapeHtml(v.area)})</small> <button type="button" onclick="removerVoluntario('${v.id}')" title="Remover">×</button></span>`).join("")
-          : `<span style="font-size:0.84rem;color:var(--muted);">Nenhuma pessoa cadastrada ainda. Adicione os nomes acima para selecionar nos blocos abaixo.</span>`;
-      }
-
       const e = estado.escala || ESCALA_VAZIA;
-      const mapaSelects = [
-        { id: "escOrganizacao", campo: "organizacao", area: "Liderança" },
-        { id: "escAdorador", campo: "adorador", area: "Liderança" },
-        { id: "escPregador", campo: "pregador", area: "Liderança" },
-        { id: "escProjecao", campo: "projecao", area: "Mídia" },
-        { id: "escTransmissao", campo: "transmissao", area: "Mídia" },
-        { id: "escSom", campo: "som", area: "Mídia" },
-        { id: "escApoiador1a", campo: "apoiador1a", area: "Apoiadores" },
-        { id: "escApoiador1b", campo: "apoiador1b", area: "Apoiadores" },
-        { id: "escApoiador2a", campo: "apoiador2a", area: "Apoiadores" },
-        { id: "escApoiador2b", campo: "apoiador2b", area: "Apoiadores" }
+      const mapaInputs = [
+        { id: "escOrganizacao", campo: "organizacao" },
+        { id: "escAdorador", campo: "adorador" },
+        { id: "escPregador", campo: "pregador" },
+        { id: "escProjecao", campo: "projecao" },
+        { id: "escTransmissao", campo: "transmissao" },
+        { id: "escSom", campo: "som" },
+        { id: "escApoiador1a", campo: "apoiador1a" },
+        { id: "escApoiador1b", campo: "apoiador1b" },
+        { id: "escApoiador2a", campo: "apoiador2a" },
+        { id: "escApoiador2b", campo: "apoiador2b" }
       ];
 
-      mapaSelects.forEach(({ id, campo, area }) => {
-        const sel = document.getElementById(id);
-        if (sel) sel.innerHTML = montarOpcoesVoluntarios(area, e[campo] || "");
+      mapaInputs.forEach(({ id, campo }) => {
+        const inp = document.getElementById(id);
+        if (inp && document.activeElement !== inp) inp.value = e[campo] || "";
       });
 
       renderizarResumoEscalaGlobal();
@@ -1878,52 +1827,80 @@
       return { tempos, total };
     }
 
+    function horaParaMinutos(hhmm) {
+      const [h, m] = String(hhmm || "10:00").split(":").map(x => parseInt(x, 10) || 0);
+      return h * 60 + m;
+    }
+
+    function minutosParaHora(minTotal) {
+      const wrapped = ((Math.round(minTotal) % 1440) + 1440) % 1440;
+      const h = Math.floor(wrapped / 60);
+      const m = wrapped % 60;
+      return `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}`;
+    }
+
     function montarHtmlOrdemCulto(r) {
-      const { tempos, total } = calcularTemposEstrutura(r);
-      const musicasTexto = (r.musicas || "").trim();
-      const ofertaResp = (r.ofertaResponsavel || "").trim();
-      const ceiaResp = (r.ceiaResponsavel || "").trim();
-      const pregador = (r.pregadorNome || "").trim();
-      const avisosTexto = (r.avisos || "").trim();
-      const etapaAtualIdx = Math.max(0, Math.min(5, Number(r.etapaAtualIdx) || 0));
-      const proximoIdx = etapaAtualIdx < 5 ? etapaAtualIdx + 1 : -1;
-
-      const linhas = [
-        { num: 1, nome: "Abertura e Oração", detalhe: "", min: tempos.abertura },
-        { num: 2, nome: "Louvor e Adoração", detalhe: musicasTexto ? musicasTexto.split("\n").map(l => l.trim()).filter(Boolean).join(" • ") : "", min: tempos.louvor },
-        { num: 3, nome: "Oferta / Dízimos", detalhe: ofertaResp ? `Responsável: ${ofertaResp}` : "", min: tempos.oferta },
-        { num: 4, nome: "Santa Ceia", detalhe: ceiaResp ? `Responsável: ${ceiaResp}` : "", min: tempos.ceia },
-        { num: 5, nome: "Palavra / Pregação", detalhe: pregador ? `Pregador: ${pregador}` : "", min: tempos.pregacao },
-        { num: 6, nome: "Avisos e Encerramento", detalhe: avisosTexto ? avisosTexto.split("\n").map(l => l.trim()).filter(Boolean).join(" • ") : "", min: tempos.avisos }
-      ];
-
+      const blocos = Array.isArray(estado.montarCultoBlocos) ? estado.montarCultoBlocos : [];
+      const pre = Array.isArray(estado.preCulto) ? estado.preCulto : DADOS_PADRAO.preCulto;
+      let cursorMin = horaParaMinutos(estado.horaInicioCulto || "10:00");
+      const etapaAtualIdx = Math.max(0, Math.min(Math.max(0, blocos.length - 1), Number(r.etapaAtualIdx) || 0));
+      const proximoIdx = etapaAtualIdx < blocos.length - 1 ? etapaAtualIdx + 1 : -1;
       const podeAvancar = perfilAtual === "organizador" || perfilAtual === "ministro";
+
+      const linhasPre = pre.map(p => `
+        <tr>
+          <td class="hora-col" style="color:var(--muted);font-weight:500;">${escapeHtml(p.inicio)}</td>
+          <td><span style="color:var(--muted);">${escapeHtml(p.nome)}</span></td>
+          <td class="dur-col">${p.duracaoMin}m</td>
+        </tr>
+      `).join("");
+
+      let totalCultoMin = 0;
+      const linhasCulto = blocos.map((b, idx) => {
+        const horaStr = minutosParaHora(cursorMin);
+        const dur = Number(b.duracaoMin) || (b.tipo === "musica" ? 6 : 5);
+        cursorMin += dur;
+        totalCultoMin += dur;
+
+        const m = b.musicaId ? buscarMusica(b.musicaId) : null;
+        const tituloPrincipal = b.tipo === "musica"
+          ? `${escapeHtml(b.label || "Canção")}${m ? ` — <span style="color:var(--cor-cifra);">${escapeHtml(m.titulo)}</span>` : ""}`
+          : escapeHtml(b.label || "Momento");
+        const detalheResp = (b.responsavel && b.responsavel.trim())
+          ? `<span style="color:var(--muted);font-size:0.82rem;"> (${escapeHtml(b.responsavel.trim())})</span>`
+          : (b.exigeNome ? `<span style="color:var(--warn);font-size:0.78rem;"> (A definir)</span>` : "");
+        const detalheTom = m ? `<span style="color:var(--muted);font-size:0.78rem;"> • Tom ${escapeHtml(m.tom || "—")}</span>` : "";
+
+        const ehAgora = idx === etapaAtualIdx;
+        const ehProximo = idx === proximoIdx;
+        const trClass = ehAgora ? "linha-agora" : (ehProximo ? "linha-proximo" : "");
+
+        return `
+          <tr class="${trClass}" ${podeAvancar ? `style="cursor:pointer;" onclick="definirEtapaAtual(${idx})" title="Clique para marcar como momento atual"` : ""}>
+            <td class="hora-col">${horaStr}</td>
+            <td>
+              <strong>${tituloPrincipal}</strong>${detalheTom}${detalheResp}
+              ${ehAgora ? `<span class="badge-agora">Agora</span>` : ""}
+              ${ehProximo ? `<span class="badge-proximo">A seguir</span>` : ""}
+            </td>
+            <td class="dur-col">${String(dur).replace(".", ",")}m</td>
+          </tr>`;
+      }).join("");
+
+      const horaFimStr = minutosParaHora(horaParaMinutos(estado.horaInicioCulto || "10:00") + totalCultoMin);
 
       return `
         <table class="resumo-tabela-fixa">
           <tbody>
-            ${linhas.map((item, idx) => {
-              const ehAgora = idx === etapaAtualIdx;
-              const ehProximo = idx === proximoIdx;
-              const trClass = ehAgora ? "linha-agora" : (ehProximo ? "linha-proximo" : "");
-              return `
-              <tr class="${trClass}" ${podeAvancar ? `style="cursor:pointer;" onclick="definirEtapaAtual(${idx})" title="Clique para marcar como momento atual"` : ""}>
-                <td>
-                  <strong>${item.num}. ${escapeHtml(item.nome)}</strong>
-                  ${ehAgora ? `<span class="badge-agora">Agora</span>` : ""}
-                  ${ehProximo ? `<span class="badge-proximo">A seguir</span>` : ""}
-                  ${item.detalhe ? `<div style="font-size:0.84rem;color:var(--muted);margin-top:3px;">${escapeHtml(item.detalhe)}</div>` : ""}
-                </td>
-                <td style="text-align:right;white-space:nowrap;color:var(--accent);font-weight:700;vertical-align:top;">
-                  ${item.min} min
-                </td>
-              </tr>`;
-            }).join("")}
+            <tr class="timeline-divider-row"><td colspan="3">Pré-Culto</td></tr>
+            ${linhasPre}
+            <tr class="timeline-divider-row"><td colspan="3">Culto (${escapeHtml(estado.horaInicioCulto || "10:00")} – ${horaFimStr})</td></tr>
+            ${linhasCulto}
           </tbody>
         </table>
         <div style="margin-top:10px;padding:10px 12px;border-radius:10px;background:#171310;border:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-          <span style="color:var(--muted);font-size:0.88rem;">Tempo total estipulado:</span>
-          <strong style="color:var(--ok);font-size:1.05rem;">${total} min (${Math.floor(total/60)}h${String(total%60).padStart(2,"0")})</strong>
+          <span style="color:var(--muted);font-size:0.85rem;">Duração total do culto:</span>
+          <strong style="color:var(--ok);font-size:1rem;">${String(totalCultoMin).replace(".", ",")} min (até ${horaFimStr})</strong>
         </div>
       `;
     }
@@ -1965,74 +1942,116 @@
       grid.className = "estrutura-duas-tabelas";
       const ehMinistro = perfilAtual === "ministro";
 
+      const blocos = Array.isArray(estado.montarCultoBlocos) ? estado.montarCultoBlocos : [];
+      const blocosResponsaveis = blocos
+        .map((b, idx) => ({ b, idx }))
+        .filter(({ b }) => b.exigeNome || (b.responsavel && b.responsavel.trim()));
+      const blocosMusicas = blocos
+        .map((b, idx) => ({ b, idx }))
+        .filter(({ b }) => b.tipo === "musica");
+
       grid.innerHTML = `
         <div class="resumo-tabela-card">
-          <h3>Ordem do Culto</h3>
+          <div class="toolbar" style="justify-content:space-between;">
+            <h3 style="border:none;padding:0;margin:0;">Cronograma do Culto</h3>
+            ${ehMinistro ? `<div class="toolbar">
+              <button type="button" onclick="limparMontarCultoParaPadrao()" style="padding:4px 10px;font-size:0.8rem;">↺ Padrão</button>
+              <button type="button" class="primary" onclick="salvarMontagemComoPadrao()" style="padding:4px 10px;font-size:0.8rem;">Salvar Padrão</button>
+            </div>` : ""}
+          </div>
           <div id="ordemCultoDinamica">${montarHtmlOrdemCulto(r)}</div>
         </div>
         <div class="resumo-tabela-card">
-          <h3>Detalhes do Culto</h3>
-          <div class="resumo-campo">
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-              <label for="resumoTempoAbertura">Abertura e Oração (tempo em min)</label>
-              <input id="resumoTempoAbertura" type="number" min="0" max="120" value="${tempos.abertura}" style="width:80px;text-align:center;" oninput="salvarResumoEstrutura('tempoAbertura', this.value)" />
+          <h3>Responsáveis</h3>
+          ${blocosResponsaveis.map(({ b, idx }) => `
+            <div class="resumo-campo" style="flex-direction:row;align-items:center;justify-content:space-between;gap:10px;">
+              <label style="min-width:110px;">${escapeHtml(b.label)}</label>
+              <input type="text" placeholder="Nome..." value="${escapeHtml(b.responsavel || "")}" oninput="atualizarCampoBloco(${idx}, 'responsavel', this.value)" style="flex:1;" />
             </div>
-          </div>
-          <div class="resumo-campo">
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-              <label for="resumoMusicas">Músicas</label>
-              <label style="font-size:0.78rem;color:var(--muted);display:inline-flex;align-items:center;gap:4px;">Tempo: <input type="number" min="0" max="120" value="${tempos.louvor}" style="width:68px;padding:4px 6px;text-align:center;" oninput="salvarResumoEstrutura('tempoLouvor', this.value)" /> min</label>
-            </div>
-            <textarea id="resumoMusicas" oninput="salvarResumoEstrutura('musicas', this.value)">${escapeHtml(r.musicas || "")}</textarea>
-          </div>
-          <div class="resumo-campo">
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-              <label for="resumoOferta">Quem vai fazer a oferta</label>
-              ${ehMinistro
-                ? `<label style="font-size:0.78rem;color:var(--muted);display:inline-flex;align-items:center;gap:4px;">Tempo (Adorador): <input type="number" min="0" max="60" value="${tempos.oferta}" style="width:68px;padding:4px 6px;text-align:center;" oninput="salvarResumoEstrutura('tempoOferta', this.value)" /> min</label>`
-                : `<span style="font-size:0.78rem;color:var(--muted);">Tempo: ${tempos.oferta} min (Adorador)</span>`
-              }
-            </div>
-            <input id="resumoOferta" type="text" value="${escapeHtml(r.ofertaResponsavel ?? "")}" oninput="salvarResumoEstrutura('ofertaResponsavel', this.value)" />
-          </div>
-          <div class="resumo-campo">
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-              <label for="resumoCeia">Quem vai fazer a ceia</label>
-              ${ehMinistro
-                ? `<label style="font-size:0.78rem;color:var(--muted);display:inline-flex;align-items:center;gap:4px;">Tempo (Adorador): <input type="number" min="0" max="60" value="${tempos.ceia}" style="width:68px;padding:4px 6px;text-align:center;" oninput="salvarResumoEstrutura('tempoCeia', this.value)" /> min</label>`
-                : `<span style="font-size:0.78rem;color:var(--muted);">Tempo: ${tempos.ceia} min (Adorador)</span>`
-              }
-            </div>
-            <input id="resumoCeia" type="text" value="${escapeHtml(r.ceiaResponsavel ?? "")}" oninput="salvarResumoEstrutura('ceiaResponsavel', this.value)" />
-          </div>
-          <div class="resumo-campo">
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-              <label for="resumoPregador">Nome do pregador</label>
-              <span style="font-size:0.78rem;color:var(--muted);">Tempo: ${tempos.pregacao} min (Pregador)</span>
-            </div>
-            <input id="resumoPregador" type="text" value="${escapeHtml(r.pregadorNome ?? "")}" oninput="salvarResumoEstrutura('pregadorNome', this.value)" />
-          </div>
-          <div class="resumo-campo">
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-              <label for="resumoAvisos">Avisos</label>
-              <label style="font-size:0.78rem;color:var(--muted);display:inline-flex;align-items:center;gap:4px;">Tempo: <input type="number" min="0" max="60" value="${tempos.avisos}" style="width:68px;padding:4px 6px;text-align:center;" oninput="salvarResumoEstrutura('tempoAvisos', this.value)" /> min</label>
-            </div>
-            <textarea id="resumoAvisos" oninput="salvarResumoEstrutura('avisos', this.value)">${escapeHtml(r.avisos ?? "")}</textarea>
-          </div>
+          `).join("") || `<span style="color:var(--muted);font-size:0.84rem;">Nenhum momento com responsável na montagem.</span>`}
+
+          <h3 style="margin-top:12px;">Canções (6 min cada)</h3>
+          ${blocosMusicas.map(({ b, idx }) => {
+            const m = b.musicaId ? buscarMusica(b.musicaId) : null;
+            return `
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 10px;background:#171310;border:1px solid var(--border);border-radius:8px;font-size:0.88rem;">
+              <span style="color:var(--muted);">${escapeHtml(b.label)}</span>
+              <strong style="color:${m ? "var(--cor-cifra)" : "var(--muted)"};text-align:right;">${m ? `${escapeHtml(m.titulo)} (${escapeHtml(m.tom || "—")})` : "—"}</strong>
+            </div>`;
+          }).join("")}
         </div>
       `;
       atualizarTabelaOrdemAoVivo();
     }
 
-    function adicionarBlocoMontarCulto() { estado.montarCultoBlocos.push({ id: "b-" + Date.now(), musicaId: null }); salvarEstado(); renderizarMontarCulto(); }
-    function limparMontarCulto() { estado.montarCultoBlocos = estado.montarCultoBlocos.map(b => ({ ...b, musicaId: null })); salvarEstado(); renderizarMontarCulto(); }
+    function sincronizarEstruturaDaMontagem() {
+      atualizarTabelaOrdemAoVivo();
+      if (abaAtual === "estrutura") renderizarEstrutura();
+      renderizarMidia();
+      atualizarPainelTempo();
+    }
+
+    function atualizarCampoBloco(i, campo, valor) {
+      if (!estado.montarCultoBlocos[i]) return;
+      if (campo === "duracaoMin") {
+        estado.montarCultoBlocos[i].duracaoMin = Math.max(0.5, parseFloat(String(valor).replace(",", ".")) || 6);
+      } else {
+        estado.montarCultoBlocos[i][campo] = valor;
+      }
+      salvarEstado();
+      atualizarTabelaOrdemAoVivo();
+    }
+
+    function adicionarBlocoMontarCulto(tipo = "musica") {
+      if (tipo === "momento") {
+        estado.montarCultoBlocos.push({ id: "b-" + Date.now(), tipo: "momento", label: "Novo momento", duracaoMin: 5, musicaId: null, exigeNome: true, responsavel: "" });
+      } else {
+        const num = estado.montarCultoBlocos.filter(b => b.tipo === "musica").length + 1;
+        estado.montarCultoBlocos.push({ id: "b-" + Date.now(), tipo: "musica", label: "Canção " + num, duracaoMin: 6, musicaId: null, exigeNome: false, responsavel: "" });
+      }
+      salvarEstado();
+      renderizarMontarCulto();
+      sincronizarEstruturaDaMontagem();
+    }
+
+    function salvarMontagemComoPadrao() {
+      estado.montarCultoPadrao = structuredClone(estado.montarCultoBlocos);
+      salvarEstado();
+      alert("Montagem atual salva como padrão base!");
+    }
+
+    function limparMontarCultoParaPadrao() {
+      if (!confirm("Voltar a montagem e a estrutura para o padrão base?")) return;
+      estado.montarCultoBlocos = structuredClone(estado.montarCultoPadrao || DADOS_PADRAO.montarCultoPadrao);
+      salvarEstado();
+      renderizarMontarCulto();
+      sincronizarEstruturaDaMontagem();
+    }
+
+    function moverBlocoDelta(i, delta) {
+      const nova = i + delta;
+      if (nova < 0 || nova >= estado.montarCultoBlocos.length) return;
+      const [movido] = estado.montarCultoBlocos.splice(i, 1);
+      estado.montarCultoBlocos.splice(nova, 0, movido);
+      salvarEstado();
+      renderizarMontarCulto();
+      sincronizarEstruturaDaMontagem();
+    }
+
     function moverBlocoCultoParaPosicao(i, val) {
       const blocos = estado.montarCultoBlocos; let nova = parseInt(val, 10) - 1;
       if (isNaN(nova)) { renderizarMontarCulto(); return; }
       nova = Math.max(0, Math.min(blocos.length - 1, nova)); if (nova === i) return;
-      const [movido] = blocos.splice(i, 1); blocos.splice(nova, 0, movido); salvarEstado(); renderizarMontarCulto();
+      const [movido] = blocos.splice(i, 1); blocos.splice(nova, 0, movido);
+      salvarEstado(); renderizarMontarCulto(); sincronizarEstruturaDaMontagem();
     }
-    function removerBlocoCulto(i) { if (estado.montarCultoBlocos.length <= 1) return; estado.montarCultoBlocos.splice(i, 1); salvarEstado(); renderizarMontarCulto(); }
+
+    function removerBlocoCulto(i) {
+      if (estado.montarCultoBlocos.length <= 1) return;
+      estado.montarCultoBlocos.splice(i, 1);
+      salvarEstado(); renderizarMontarCulto(); sincronizarEstruturaDaMontagem();
+    }
+
     function abrirBuscaBloco(i) { buscaAbertaIndex = (buscaAbertaIndex === i) ? null : i; renderizarMontarCulto(); document.getElementById("buscaInput-" + i)?.focus(); }
     function filtrarBuscaBloco(i, termo) {
       const box = document.getElementById("buscaResultados-" + i); if (!box) return;
@@ -2043,16 +2062,60 @@
     }
     function puxarMusicaParaBloco(i, musicaId) {
       estado.montarCultoBlocos[i].musicaId = musicaId; estado.musicaAtivaId = musicaId; buscaAbertaIndex = null;
-      salvarEstado(); renderizarMontarCulto(); renderizarMidia(); atualizarPainelTempo();
+      salvarEstado(); renderizarMontarCulto(); sincronizarEstruturaDaMontagem();
       if (perfilAtual === "ministro") publicarEstadoEspelho(true);
     }
-    function limparBlocoCulto(i) { estado.montarCultoBlocos[i].musicaId = null; salvarEstado(); renderizarMontarCulto(); }
+    function limparBlocoCulto(i) {
+      estado.montarCultoBlocos[i].musicaId = null;
+      salvarEstado(); renderizarMontarCulto(); sincronizarEstruturaDaMontagem();
+    }
 
     function renderizarMontarCulto() {
       const total = estado.montarCultoBlocos.length;
       document.getElementById("montarCultoContainer").innerHTML = estado.montarCultoBlocos.map((bloco, i) => {
-        const m = buscarMusica(bloco.musicaId); const aberta = buscaAbertaIndex === i;
-        return `<article class="bloco-culto-card"><div class="bloco-culto-top"><div class="toolbar" style="flex:1;"><div class="posicao-bloco"><label>#</label><input type="number" min="1" max="${total}" value="${i + 1}" class="input-posicao" onchange="moverBlocoCultoParaPosicao(${i}, this.value)" /></div><div class="search-box"><div class="search-input-wrap"><button type="button" onclick="abrirBuscaBloco(${i})" style="border:none;background:transparent;padding:4px;">🔍</button><input id="buscaInput-${i}" placeholder="Pesquisar música na biblioteca..." onfocus="filtrarBuscaBloco(${i}, this.value)" oninput="filtrarBuscaBloco(${i}, this.value)" /></div><div class="search-results ${aberta ? "" : "hidden"}" id="buscaResultados-${i}"></div></div></div><div class="toolbar">${m ? `<button onclick="limparBlocoCulto(${i})">Esvaziar</button>` : ""}<button class="danger" onclick="removerBlocoCulto(${i})">Excluir</button></div></div>${m ? `<div class="card" style="margin:0;background:#171310;"><strong style="color:var(--accent);">${escapeHtml(m.titulo)}</strong><div class="slot-meta">Tom ${escapeHtml(m.tom || "—")} • ${escapeHtml(m.bpm || "—")} BPM</div></div>` : `<div class="bloco-vazio-aviso">Bloco em branco — use a lupa 🔍 para puxar uma música da biblioteca.</div>`}</article>`;
+        const ehMusica = bloco.tipo === "musica";
+        const m = ehMusica ? buscarMusica(bloco.musicaId) : null;
+        const aberta = buscaAbertaIndex === i;
+        return `
+        <article class="bloco-culto-card ${ehMusica ? "tipo-musica" : "tipo-momento"}">
+          <div class="bloco-culto-top">
+            <div class="toolbar" style="flex:1;flex-wrap:wrap;">
+              <div class="posicao-bloco">
+                <input type="number" min="1" max="${total}" value="${i + 1}" class="input-posicao" onchange="moverBlocoCultoParaPosicao(${i}, this.value)" title="Posição na ordem" />
+              </div>
+              <button type="button" class="btn-move-order" onclick="moverBlocoDelta(${i}, -1)" ${i === 0 ? "disabled" : ""} title="Subir">↑</button>
+              <button type="button" class="btn-move-order" onclick="moverBlocoDelta(${i}, 1)" ${i === total - 1 ? "disabled" : ""} title="Descer">↓</button>
+              <input type="text" value="${escapeHtml(bloco.label || "")}" oninput="atualizarCampoBloco(${i}, 'label', this.value)" style="padding:6px 10px;font-weight:700;min-width:150px;background:#14110e;color:${ehMusica ? "var(--cor-cifra)" : "var(--accent)"};" />
+              <label style="font-size:0.78rem;color:var(--muted);display:inline-flex;align-items:center;gap:4px;">
+                <input type="number" step="0.5" min="0.5" max="120" value="${bloco.duracaoMin || (ehMusica ? 6 : 5)}" onchange="atualizarCampoBloco(${i}, 'duracaoMin', this.value)" style="width:60px;padding:4px 6px;text-align:center;" /> min
+              </label>
+              <span class="timeline-row-tipo ${ehMusica ? "musica" : "momento"}">${ehMusica ? "Canção" : "Momento"}</span>
+            </div>
+            <div class="toolbar">
+              ${ehMusica && m ? `<button type="button" onclick="limparBlocoCulto(${i})">Esvaziar</button>` : ""}
+              <button type="button" class="danger" onclick="removerBlocoCulto(${i})">Excluir</button>
+            </div>
+          </div>
+
+          ${ehMusica ? `
+            <div class="search-box" style="margin-bottom:${m ? "8px" : "0"};">
+              <div class="search-input-wrap">
+                <button type="button" onclick="abrirBuscaBloco(${i})" style="border:none;background:transparent;padding:4px;">🔍</button>
+                <input id="buscaInput-${i}" placeholder="Pesquisar música na biblioteca..." onfocus="filtrarBuscaBloco(${i}, this.value)" oninput="filtrarBuscaBloco(${i}, this.value)" />
+              </div>
+              <div class="search-results ${aberta ? "" : "hidden"}" id="buscaResultados-${i}"></div>
+            </div>
+            ${m ? `<div style="padding:8px 12px;background:#171310;border:1px solid var(--border);border-radius:8px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+              <strong style="color:var(--accent);">${escapeHtml(m.titulo)}</strong>
+              <span class="slot-meta">Tom ${escapeHtml(m.tom || "—")} • ${escapeHtml(m.bpm || "—")} BPM</span>
+            </div>` : ""}
+          ` : `
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+              <label style="font-size:0.84rem;color:var(--muted);">Responsável:</label>
+              <input type="text" placeholder="Nome de quem vai conduzir..." value="${escapeHtml(bloco.responsavel || "")}" oninput="atualizarCampoBloco(${i}, 'responsavel', this.value)" style="flex:1;min-width:200px;padding:7px 10px;background:#14110e;" />
+            </div>
+          `}
+        </article>`;
       }).join("");
     }
 
